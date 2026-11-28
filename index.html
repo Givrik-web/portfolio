@@ -115,6 +115,11 @@
   .service .feat{margin-top:4px}
   .addon{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 28px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-size:.92rem}
   .addon b{color:var(--text)}
+  .launch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-24px 0 34px;padding:16px 22px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(212,168,75,.16),rgba(212,168,75,.04));border:1px solid rgba(212,168,75,.5)}
+  .launch .tag{font-family:'Bebas Neue';font-size:1.9rem;line-height:1;color:#111;background:linear-gradient(135deg,var(--gold),var(--gold2));padding:6px 12px 3px;border-radius:10px}
+  .launch p{flex:1;min-width:220px;font-size:.95rem;color:var(--text)}
+  .launch p span{color:var(--muted)}
+  .old{display:block;font-family:'Inter';font-size:.85rem;color:var(--muted);text-decoration:line-through;margin-bottom:4px}
 
   /* ÉTAPES */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
@@ -367,10 +372,11 @@
       <h2>Ce que je peux faire pour vous.</h2>
       <p>Des prix clairs, sans surprise. Chaque projet commence par un appel gratuit pour comprendre votre commerce.</p>
     </div>
+    <div class="launch reveal"><span class="tag">−40 %</span><p><b>Prix de lancement pour les 5 premiers clients.</b> <span>Et je vous montre une première version à votre nom avant que vous payiez quoi que ce soit.</span></p></div>
     <div class="services">
       <div class="service reveal">
         <h3>Site vitrine</h3>
-        <div class="price">500 $<small>et plus</small></div>
+        <div class="price"><span class="old">500 $</span>300 $<small>et plus</small></div>
         <p>Pour être trouvé sur Google et faire bonne impression.</p>
         <ul class="feat">
           <li><svg width="16" height="16"><use href="#check"/></svg>Design sur mesure, adapté au téléphone</li>
@@ -380,7 +386,7 @@
       </div>
       <div class="service pop reveal">
         <h3>Site + réservation ou commande</h3>
-        <div class="price">1 500 $<small>et plus</small></div>
+        <div class="price"><span class="old">1 500 $</span>900 $<small>et plus</small></div>
         <p>Pour recevoir des clients pendant que vous travaillez.</p>
         <ul class="feat">
           <li><svg width="16" height="16"><use href="#check"/></svg>Tout le site vitrine</li>
@@ -390,7 +396,7 @@
       </div>
       <div class="service reveal">
         <h3>Chatbot IA</h3>
-        <div class="price">300 $<small>et plus</small></div>
+        <div class="price"><span class="old">300 $</span>180 $<small>et plus</small></div>
         <p>Pour répondre aux questions de vos clients 24 h sur 24.</p>
         <ul class="feat">
           <li><svg width="16" height="16"><use href="#check"/></svg>Horaires, prix, allergies, adresse…</li>
