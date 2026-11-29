@@ -20,6 +20,8 @@ Givrik s'adresse surtout aux barbiers, salons de beauté, onglerie et cils, rest
 - [Lustre Auto](https://lustre.givrik.com/) : esthétique automobile, prix selon le véhicule et réservation
 - [Granit & Bois](https://granit.givrik.com/) : rénovation, estimation instantanée et demande de soumission
 - [Le Comptoir du Quartier](https://comptoir.givrik.com/) : restaurant, commande à table par code QR et écran cuisine
+- Quartiers MTL : boutique Shopify d'affiches des quartiers de Montréal (démo privée, captures sur givrik.com)
+
 
 ## Contact
 
