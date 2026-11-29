@@ -1,0 +1,32 @@
+# Givrik
+
+> Givrik est une petite entreprise de Montréal (Québec, Canada) qui crée des sites web sur mesure pour les commerces locaux : sites vitrines, réservation en ligne, commande en ligne et par code QR, et chatbots IA. Sites bilingues (français et anglais) possibles.
+
+Givrik s'adresse surtout aux barbiers, salons de beauté, onglerie et cils, restaurants, lave-autos et entrepreneurs en rénovation. Chaque site est codé sur mesure (pas un gabarit), rapide sur téléphone, en ligne sur le nom de domaine du client, avec HTTPS et une page de confidentialité conforme à la Loi 25 du Québec.
+
+## Services et prix
+
+- Site vitrine : à partir de 500 $
+- Site avec réservation ou commande en ligne : à partir de 1 500 $
+- Chatbot IA : à partir de 300 $
+- Entretien et hébergement : 50 $ par mois
+- Offre de lancement : −40 % pour les 5 premiers commerces
+
+## Démos (commerces fictifs)
+
+- [Le Fade Club](https://fadeclub.givrik.com/) : barbershop, choix du barbier, réservation en ligne et agenda
+- [Éclat Beauté](https://eclat.givrik.com/) : salon d'ongles et de cils avec réservation
+- [Lustre Auto](https://lustre.givrik.com/) : esthétique automobile, prix selon le véhicule et réservation
+- [Granit & Bois](https://granit.givrik.com/) : rénovation, estimation instantanée et demande de soumission
+- [Le Comptoir du Quartier](https://comptoir.givrik.com/) : restaurant, commande à table par code QR et écran cuisine
+
+## Contact
+
+- Site : https://givrik.com/
+- Courriel : contact@givrik.com
+- Instagram : https://www.instagram.com/givrik.web/
+- Zone desservie : Montréal et environs
+
+## English
+
+Givrik is a small Montreal web business building custom websites for local shops: showcase sites, online booking, online and QR table ordering, and AI chatbots, in French and English. Contact: contact@givrik.com.
