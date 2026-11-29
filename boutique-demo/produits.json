@@ -1,0 +1,24 @@
+{
+  "boutique": {
+    "nom": "Quartiers MTL",
+    "slogan": "Affiches minimalistes des quartiers de Montréal",
+    "accueil": "Ton quartier, sur ton mur. Des affiches graphiques imprimées à Montréal, une pour chaque coin de la ville qu'on aime.",
+    "a_propos": "Quartiers MTL est une boutique de démonstration créée par Givrik. Chaque affiche réinterprète un quartier de Montréal en formes simples et en couleurs franches : les escaliers du Plateau, le canal de Saint-Henri, les ruelles vertes de Villeray.",
+    "livraison": "Livraison au Québec en 3 à 5 jours ouvrables. Livraison gratuite dès 75 $ d'achat. Affiches roulées dans un tube rigide.",
+    "retours": "Retour accepté dans les 30 jours si l'affiche est intacte. Une affiche abîmée à la livraison est remplacée sans frais.",
+    "note_demo": "Boutique fictive : aucune commande réelle n'est traitée."
+  },
+  "collection": "Quartiers de Montréal",
+  "variantes": [ { "format": "30 × 40 cm", "prix": 35 }, { "format": "50 × 70 cm", "prix": 49 } ],
+  "produits": [
+    { "fichier": "01-plateau", "titre": "Affiche Plateau", "description": "Les escaliers extérieurs du Plateau, en sept marches de couleur. Une affiche joyeuse pour une entrée, un bureau ou un premier appartement." },
+    { "fichier": "02-mile-end", "titre": "Affiche Mile End", "description": "Des cercles qui se croisent comme les cafés, les ateliers et les boulangeries du Mile End. Fond bleu nuit, couleurs chaudes." },
+    { "fichier": "03-villeray", "titre": "Affiche Villeray", "description": "Les arbres des ruelles vertes de Villeray, dessinés en formes simples. Une affiche douce et lumineuse pour un salon ou une chambre." },
+    { "fichier": "04-saint-henri", "titre": "Affiche Saint-Henri", "description": "Le canal de Lachine au coucher du soleil, les vieilles cheminées en silhouette. Des tons cuivre et sable sur fond brun." },
+    { "fichier": "05-hochelaga", "titre": "Affiche Hochelaga", "description": "Un grand soleil qui se lève sur Hochelaga. Une affiche franche et chaleureuse, en rouge, orange et bleu ardoise." },
+    { "fichier": "06-vieux-montreal", "titre": "Affiche Vieux-Montréal", "description": "Les arches de pierre du Vieux-Montréal en quatre couleurs. Une affiche élégante pour un bureau ou une salle à manger." },
+    { "fichier": "07-rosemont", "titre": "Affiche Rosemont", "description": "Des bandes rythmées comme les rues de Rosemont, en corail, turquoise et bleu profond. Énergique et moderne." },
+    { "fichier": "08-verdun", "titre": "Affiche Verdun", "description": "Les vagues du fleuve le long de la promenade de Verdun. Une affiche fraîche en bleu canard, sable et orange." }
+  ],
+  "commun": "Impression mate sur papier 200 g. Cadre non inclus. Conçue et imprimée à Montréal (boutique de démonstration)."
+}
