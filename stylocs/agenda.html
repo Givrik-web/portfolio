@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Agenda — Sty'Locs</title>
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root{--bg:#0d0b09;--bg2:#15120e;--card:#1c1813;--line:#332b20;--gold:#c9a55a;--gold2:#e3c585;--text:#f6f0e6;--muted:#ada391;--green:#4ade80;--red:#f87171}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  button{font-family:inherit;cursor:pointer}
+  h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+
+  /* Connexion */
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;width:min(400px,100%);display:grid;gap:14px}
+  .login h1{font-size:2.4rem}
+  .login h1 span{color:var(--gold2)}
+  .login .lg{background:#fff;border-radius:16px;padding:10px;width:150px;margin-bottom:6px}
+  .login .lg img{width:100%;display:block}
+  .hlogo{background:#fff;border-radius:10px;padding:3px 6px;height:40px}
+  .hlogo img{height:34px;display:block}
+  .demo{background:rgba(201,165,90,.12);border:1px solid rgba(201,165,90,.4);color:#fecaca;font-size:.82rem;padding:10px 12px;border-radius:10px}
+  .login p{color:var(--muted);font-size:.9rem;margin-top:-8px}
+  input{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem}
+  input:focus{outline:none;border-color:var(--gold)}
+  .btn{padding:14px;border-radius:50px;border:none;background:var(--gold);color:#fff;font-weight:600;font-size:1rem}
+  .err{color:var(--red);font-size:.88rem;min-height:1.2em}
+
+  /* Agenda */
+  .app{display:none}
+  header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(13,11,9,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+  header h1{font-size:1.8rem}
+  header h1 span{color:var(--gold)}
+  .live{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
+  .live.off i{background:var(--red);box-shadow:0 0 10px var(--red)}
+  @keyframes blink{50%{opacity:.3}}
+  .spacer{flex:1}
+  .hbtn{padding:9px 14px;border-radius:50px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:.85rem}
+  .hbtn:hover{border-color:var(--gold)}
+
+  main{max-width:900px;margin:auto;padding:24px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stat b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:2.4rem;color:#fff;display:block;line-height:1}
+  .stat small{color:var(--muted);font-size:.8rem}
+
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px}
+  .day{flex:0 0 74px;padding:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);text-align:center;position:relative;transition:.2s}
+  .day small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase}
+  .day b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:1.6rem;font-weight:800;line-height:1.1}
+  .day .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;padding:0 5px}
+  .day.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .day.on small{color:#fff}
+  .day.on .n{background:#fff;color:var(--gold)}
+
+  .team{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+  .tm{flex:0 0 auto;padding:9px 16px;border-radius:50px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.88rem}
+  .tm.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+  .tm .c{opacity:.7;margin-left:4px}
+  .chip{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:50px;background:rgba(201,165,90,.15);color:var(--gold);margin-right:6px}
+  .day-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .day-title h2{font-size:2rem}
+  .day-title span{color:var(--muted);font-size:.9rem}
+
+  .list{display:grid;gap:12px}
+  .empty{color:var(--muted);text-align:center;padding:50px 20px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+  .rdv{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:18px;animation:in .4s cubic-bezier(.3,1.4,.5,1)}
+  .rdv.new{animation:in .4s cubic-bezier(.3,1.4,.5,1),flash 1s 3}
+  .rdv.terminee{border-left-color:var(--green);opacity:.6}
+  .rdv.absent{border-left-color:var(--red);opacity:.6}
+  .rdv.next{box-shadow:0 0 0 1px var(--gold)}
+  @keyframes in{from{opacity:0;transform:scale(.95)}}
+  @keyframes flash{50%{box-shadow:0 0 0 3px var(--gold)}}
+  .time{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:2.2rem;line-height:1;color:#fff}
+  .time small{display:block;font-family:'Inter';font-size:.75rem;color:var(--muted)}
+  .who b{font-size:1.05rem;display:block}
+  .who .svc{color:var(--muted);font-size:.88rem}
+  .who a{color:var(--text);font-size:.88rem}
+  .badge{display:inline-block;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:50px;margin-left:6px;vertical-align:middle}
+  .badge.terminee{background:rgba(74,222,128,.15);color:var(--green)}
+  .badge.absent{background:rgba(248,113,113,.15);color:var(--red)}
+  .badge.next{background:rgba(201,165,90,.18);color:var(--gold)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .act{padding:8px 12px;border-radius:50px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:.8rem;transition:.2s}
+  .act.done:hover{border-color:var(--green);color:var(--green)}
+  .act.abs:hover{border-color:var(--red);color:var(--red)}
+  .act.del:hover,.act.del.sure{border-color:var(--red);color:#fff;background:var(--red)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;padding:14px 24px;border-radius:50px;font-weight:600;transition:transform .4s cubic-bezier(.3,1.4,.5,1);z-index:20;width:max-content;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* Sty'Locs */
+  body{font-family:'Jost','Inter',system-ui,sans-serif}
+  h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-style:normal;text-transform:none}
+  .stat b,.day b,.time{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
+  .time small{font-family:'Jost',sans-serif}
+  .login .lg,.hlogo{background:#000;padding:0;border-radius:50%;overflow:hidden}
+  .login .lg{width:120px;height:120px}
+  .hlogo{width:42px;height:42px}
+  .hlogo img{height:42px;width:42px}
+  .btn,.day.on,.tm.on,.day .n,.toast{color:#16120b}
+  .day.on small{color:#16120b}
+  .demo{color:#f1dfb5}
+  .who .pay{font-size:.84rem;color:var(--muted)}
+  .who .pay i{font-style:normal}
+  .who .pay .ok{color:var(--green)}
+  .who .pay .no{color:var(--red)}
+  .who .pay b{color:var(--gold2);font-weight:600}
+  .hbtn.pause.on{background:var(--gold);color:#16120b;border-color:var(--gold)}
+  .pause-bar{margin-bottom:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(201,165,90,.5);background:rgba(201,165,90,.08);font-size:.92rem}
+  .pause-bar small{color:var(--muted)}
+  @media (max-width:640px){
+    .rdv{grid-template-columns:82px 1fr;gap:12px}
+    .time{font-size:1.75rem}
+    header{padding:12px 16px}
+    .actions{grid-column:1/-1;justify-content:flex-start}
+    .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+    .stat{padding:12px}.stat b{font-size:1.8rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="login-form">
+    <div class="lg"><img src="img/logo.png" alt="Sty'Locs"></div>
+    <h1>Sty'Locs <span>Agenda</span></h1>
+    <p>Accès réservé à Sty'Locs</p>
+    <div class="demo" id="demo-note" hidden>Version de démo : entre n'importe quel courriel et mot de passe.</div>
+    <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
+    <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit">Se connecter</button>
+      <a href="index.html" style="display:block;text-align:center;margin-top:14px;font-size:.85rem;color:inherit;opacity:.7">← Retour au site</a>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <header>
+    <span class="hlogo"><img src="img/logo.png" alt="Sty'Locs"></span>
+    <h1>Mon <span style="color:var(--gold2)">agenda</span></h1>
+    <span class="live" id="live"><i></i><span>En direct</span></span>
+    <span class="spacer"></span>
+    <button class="hbtn pause" id="pause">⏸ Mettre les réservations en pause</button>
+    <button class="hbtn" id="sound">🔔 Son activé</button>
+    <a class="hbtn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Voir le site</a>
+    <button class="hbtn" id="logout">Déconnexion</button>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="stat"><b id="s-today">0</b><small>RDV aujourd'hui</small></div>
+      <div class="stat"><b id="s-money">0 $</b><small>Comptant à recevoir aujourd'hui</small></div>
+      <div class="stat"><b id="s-week">0 $</b><small>Dépôts reçus (à venir)</small></div>
+    </div>
+    <div class="pause-bar" id="pause-bar" hidden></div>
+    <div class="days" id="days"></div>
+    <div class="day-title"><h2 id="day-name"></h2><span id="day-count"></span></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+
+  /* Même configuration que sur index.html */
+  const firebaseConfig = {
+    apiKey: "A_REMPLACER",
+    authDomain: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: ""
+  };
+  const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
+  let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch,
+      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut;
+  if (!DEMO) {
+    ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"));
+    ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
+    ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
+  } else {
+    // Mode démo : les rendez-vous viennent de ce navigateur (localStorage), aucune vraie connexion
+    const KEY = 'sl-resas', read = () => JSON.parse(localStorage.getItem(KEY) || '[]');
+    const save = all => { localStorage.setItem(KEY, JSON.stringify(all)); window.dispatchEvent(new StorageEvent('storage', { key: KEY })); };
+    let authCb = null;
+    initializeApp = getFirestore = getAuth = () => ({});
+    collection = query = where = orderBy = () => null;
+    doc = (db, col, id) => ({ col, id });
+    signInWithEmailAndPassword = async () => { sessionStorage.setItem('sl-in', '1'); authCb && authCb({}); };
+    signOut = async () => { sessionStorage.removeItem('sl-in'); authCb && authCb(null); };
+    onAuthStateChanged = (a, cb) => { authCb = cb; setTimeout(() => cb(sessionStorage.getItem('sl-in') ? {} : null)); };
+    onSnapshot = (q, cb) => {
+      let prev = null;
+      const emit = () => {
+        const today = new Date(); today.setHours(0,0,0,0);
+        const t = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+        const list = read().filter(r => r.date >= t).sort((a, b) => a.date.localeCompare(b.date));
+        const docs = list.map(r => ({ id: r.id, data: () => r }));
+        const changes = prev ? docs.filter(d => !prev.has(d.id)).map(d => ({ type: 'added', doc: d })) : [];
+        prev = new Set(docs.map(d => d.id));
+        cb({ docs, docChanges: () => changes });
+      };
+      const h = e => { if (e.key === KEY) emit(); };
+      window.addEventListener('storage', h); emit();
+      return () => window.removeEventListener('storage', h);
+    };
+    updateDoc = async (ref, data) => save(read().map(r => r.id === ref.id ? { ...r, ...data } : r));
+    writeBatch = () => { const del = []; return { delete: ref => { if (ref.col === 'reservations') del.push(ref.id); }, commit: async () => save(read().filter(r => !del.includes(r.id))) }; };
+  }
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  // Même liste que sur le site client (index.html)
+  // Mêmes horaires que sur le site (index.html)
+  const SCHEDULE = {0:null,1:null,2:[10,18],3:[10,18],4:[10,18],5:[10,18],6:[9,17]};
+  if (DEMO) document.getElementById('demo-note').hidden = false;
+
+  /* ---------- Connexion ---------- */
+  $('#login-form').onsubmit = async e => {
+    e.preventDefault(); $('#err').textContent = '';
+    try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#pass').value); }
+    catch { $('#err').textContent = 'Courriel ou mot de passe incorrect.'; }
+  };
+  $('#logout').onclick = () => signOut(auth);
+  let unsub = null;
+  onAuthStateChanged(auth, user => {
+    $('#login').style.display = user ? 'none' : 'grid';
+    $('#app').style.display = user ? 'block' : 'none';
+    if (unsub) { unsub(); unsub = null; }
+    if (user) listen();
+  });
+
+  /* ---------- Son ---------- */
+  let soundOn = true, audio;
+  $('#sound').onclick = () => { soundOn = !soundOn; $('#sound').textContent = soundOn ? '🔔 Son activé' : '🔕 Son coupé'; if (soundOn) beep(); };
+  function beep(){
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [0, .18].forEach((t, i) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.frequency.value = [660, 990][i];
+        g.gain.setValueAtTime(.25, audio.currentTime + t);
+        g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .25);
+        o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .25);
+      });
+    } catch {}
+  }
+
+  /* ---------- Réservations en direct ---------- */
+  let resas = [], first = true, selected = ymd(new Date()), added = [];
+  function listen(){
+    const q = query(collection(db, 'reservations'), where('date', '>=', ymd(new Date())), orderBy('date'));
+    unsub = onSnapshot(q, snap => {
+      $('#live').classList.remove('off'); $('#live span').textContent = 'En direct';
+      added = first ? [] : snap.docChanges().filter(c => c.type === 'added').map(c => c.doc.id);
+      resas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (first && !resas.some(r => r.date === selected && r.status === 'confirmee')) { const nx = resas.filter(r => r.status === 'confirmee').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0]; if (nx) selected = nx.date; }
+      render();
+      if (added.length) {
+        beep();
+        const r = resas.find(x => x.id === added[added.length - 1]);
+        const d = new Date(r.date + 'T00:00');
+        toast(`🌱 Nouveau RDV : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${qcT(r.time)} · dépôt ${r.deposit || 25} $ reçu`);
+      }
+      first = false;
+    }, err => {
+      console.error(err);
+      $('#live').classList.add('off'); $('#live span').textContent = 'Connexion perdue';
+    });
+  }
+
+  function render(){
+    const today = ymd(new Date());
+    draw(today);
+  }
+  function draw(today){
+    const active = r => r.status !== 'absent';
+    // Statistiques
+    const todays = resas.filter(r => r.date === today && active(r));
+    $('#s-today').textContent = todays.length;
+    $('#s-money').textContent = todays.filter(r => r.status === 'confirmee').reduce((s, r) => s + Number(r.balance ?? r.price ?? 0), 0) + ' $';
+    $('#s-week').textContent = resas.filter(r => r.status === 'confirmee' && r.depositPaid).reduce((s, r) => s + Number(r.deposit || 0), 0) + ' $';
+
+    // Barre des 14 jours
+    const days = Array.from({length: 28}, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
+    $('#days').innerHTML = days.map((d, i) => {
+      const key = ymd(d), n = resas.filter(r => r.date === key && r.status === 'confirmee').length;
+      return `<button class="day${key === selected ? ' on' : ''}" data-date="${key}" ${SCHEDULE[d.getDay()] ? '' : 'style="opacity:.35"'}>
+        <small>${i === 0 ? 'Auj.' : i === 1 ? 'Dem.' : JOURS[d.getDay()]}</small><b>${d.getDate()}</b>${n ? `<span class="n">${n}</span>` : ''}</button>`;
+    }).join('');
+
+    // Liste du jour choisi
+    const sd = new Date(selected + 'T00:00');
+    $('#day-name').textContent = selected === today ? "Aujourd'hui" : sd.toLocaleDateString('fr-CA', {weekday:'long', day:'numeric', month:'long'});
+    const list = resas.filter(r => r.date === selected).sort((a, b) => a.time.localeCompare(b.time));
+    $('#day-count').textContent = SCHEDULE[sd.getDay()]
+      ? `${list.filter(active).length} rendez-vous · ${SCHEDULE[sd.getDay()][0]} h – ${SCHEDULE[sd.getDay()][1]} h`
+      : 'Fermé';
+    const nowT = `${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}`;
+    const next = selected === today ? list.find(r => r.status === 'confirmee' && r.time >= nowT) : null;
+
+    $('#list').innerHTML = list.length ? list.map(r => {
+      const end = (() => { const m = Number(r.time.slice(0,2)) * 60 + Number(r.time.slice(3)) + Number(r.duration || 30); return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; })();
+      const badge = r.status === 'terminee' ? '<span class="badge terminee">Terminé</span>'
+                  : r.status === 'absent' ? '<span class="badge absent">Absent</span>'
+                  : next && next.id === r.id ? '<span class="badge next">Prochain</span>' : '';
+      const actions = r.status === 'confirmee'
+        ? `<button class="act done" data-id="${r.id}" data-s="terminee">✓ Terminé</button>
+           <button class="act abs" data-id="${r.id}" data-s="absent">Absent</button>
+           <button class="act del" data-del="${r.id}">Annuler</button>`
+        : `<button class="act" data-id="${r.id}" data-s="confirmee">↺ Rétablir</button>`;
+      return `<article class="rdv ${r.status}${next && next.id === r.id ? ' next' : ''}${added.includes(r.id) ? ' new' : ''}">
+        <div class="time">${esc(qcT(r.time))}<small>→ ${qcT(end)}</small></div>
+        <div class="who"><b>${esc(r.name)}${badge}</b>
+          <span class="svc">${esc(r.service)} · ${Number(r.price)} $ · #${esc(r.ref)}</span><br>
+          <span class="pay">${r.depositPaid ? `<i class="ok">Dépôt ${Number(r.deposit)} $ payé ✓</i>` : '<i class="no">Dépôt non payé</i>'} · <b>${r.status === 'absent' ? 'Absent : dépôt conservé' : `Reste ${Number(r.balance ?? r.price)} $ comptant`}</b></span><br>
+          <a href="tel:${esc(r.phone)}">📞 ${esc(r.phone)}</a></div>
+        <div class="actions">${actions}</div>
+      </article>`;
+    }).join('') : `<div class="empty">${SCHEDULE[sd.getDay()] ? 'Aucun rendez-vous pour ce jour.' : 'Fermé ce jour-là.'}</div>`;
+  }
+
+  $('#days').onclick = e => {
+    const b = e.target.closest('.day'); if (!b) return;
+    selected = b.dataset.date; added = []; render();
+  };
+
+  /* ---------- Actions ---------- */
+  document.addEventListener('click', async e => {
+    // Changer le statut
+    const s = e.target.closest('[data-s]');
+    if (s) {
+      s.disabled = true;
+      try { await updateDoc(doc(db, 'reservations', s.dataset.id), { status: s.dataset.s }); }
+      catch (err) { console.error(err); toast('Erreur : action impossible.'); s.disabled = false; }
+      return;
+    }
+    // Annuler (2 clics pour confirmer) : supprime le RDV et libère ses créneaux
+    const d = e.target.closest('[data-del]');
+    if (d) {
+      if (!d.classList.contains('sure')) {
+        d.classList.add('sure'); d.textContent = 'Confirmer ?';
+        setTimeout(() => { d.classList.remove('sure'); d.textContent = 'Annuler'; }, 3000);
+        return;
+      }
+      const r = resas.find(x => x.id === d.dataset.del);
+      try {
+        const batch = writeBatch(db);
+        batch.delete(doc(db, 'reservations', r.id));
+        (r.slots || [r.time]).forEach(t => batch.delete(doc(db, 'busy', r.barber ? `${r.date}_${r.barber}_${t}` : `${r.date}_${t}`)));
+        await batch.commit();
+        toast('Rendez-vous annulé, le créneau est de nouveau libre.');
+      } catch (err) { console.error(err); toast('Erreur : annulation impossible.'); }
+    }
+  });
+
+  setInterval(() => { added = []; if (resas.length) render(); }, 60000);
+
+  /* ---------- Pause des réservations (le site affiche alors la liste de réouverture) ---------- */
+  const getPause = () => { try { return JSON.parse(localStorage.getItem('sl-pause')) === true; } catch { return false; } };
+  function drawPause(){
+    const p = getPause(), wait = (() => { try { return JSON.parse(localStorage.getItem('sl-reopen') || '[]'); } catch { return []; } })();
+    $('#pause').textContent = p ? '▶ Rouvrir les réservations' : '⏸ Mettre les réservations en pause';
+    $('#pause').classList.toggle('on', p);
+    $('#pause-bar').hidden = !p;
+    $('#pause-bar').innerHTML = p ? `⏸ Réservations en pause : le site affiche « Je ne prends pas de nouveaux clients pour le moment ».<br><small>${wait.length} personne${wait.length > 1 ? 's' : ''} attend${wait.length > 1 ? 'ent' : ''} la réouverture${wait.length ? ' : ' + wait.map(w => esc(w.name)).join(', ') : ''}. Quand tu rouvres, ${wait.length > 1 ? 'elles reçoivent' : 'elle reçoit'} un texto (démo).</small>` : '';
+  }
+  $('#pause').onclick = () => {
+    const p = !getPause();
+    localStorage.setItem('sl-pause', JSON.stringify(p));
+    window.dispatchEvent(new StorageEvent('storage', { key: 'sl-pause' }));
+    drawPause(); toast(p ? 'Réservations en pause sur le site.' : 'Réservations rouvertes 🌱');
+  };
+  addEventListener('storage', e => { if (e.key === 'sl-pause' || e.key === 'sl-reopen') drawPause(); });
+  drawPause();
+
+  function toast(t){
+    const el = $('#toast'); el.textContent = t; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
