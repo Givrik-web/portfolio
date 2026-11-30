@@ -370,15 +370,6 @@
   .policy-ok{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
   .policy-ok.err{border-color:#f87171}
   .opt[hidden]{display:none}
-  .coif{margin-top:12px}
-  .coif[hidden]{display:none}
-  .coif-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .coif-row button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);text-align:left;cursor:pointer;font-family:inherit;transition:.25s}
-  .coif-row button b{display:block;font-size:.9rem}
-  .coif-row button small{color:var(--muted);font-size:.78rem}
-  .coif-row button:hover{border-color:var(--blue2)}
-  .coif-row button.on{border-color:var(--red);background:rgba(201,165,90,.12)}
-  .coif-note{margin-top:10px;font-size:.8rem;color:var(--blue2);position:relative}
   .preview{color:#16120b;background:linear-gradient(90deg,#b8924a,#e3c585,#b8924a)}
   .services{grid-template-columns:repeat(3,1fr)}
   .pay-line span:last-child{white-space:nowrap;text-align:right}
@@ -494,18 +485,16 @@
       <h2>Réserver en 3 étapes</h2>
     </div>
     <div class="steps3">
-      <div class="st reveal"><span>1</span><h3>Choisis ton service et ton heure</h3><p>Avec ou sans coiffure, puis une vraie place libre, jusqu'à 8 semaines à l'avance.</p></div>
-      <div class="st reveal"><span>2</span><h3>Paie le dépôt de 25 $</h3><p>Par carte, Apple Pay ou Google Pay. Non remboursable. Pas de dépôt = pas de rendez-vous.</p></div>
+      <div class="st reveal"><span>1</span><h3>Choisis ton service et ton heure</h3><p>Tu vois seulement les vraies places libres, jusqu'à 8 semaines à l'avance.</p></div>
+      <div class="st reveal"><span>2</span><h3>Paie le dépôt de 25 $</h3><p>Par carte, Apple Pay ou Google Pay. Ta place est confirmée tout de suite.</p></div>
       <div class="st reveal"><span>3</span><h3>Le reste, comptant le jour même</h3><p>Le dépôt est déduit du total. Tu paies le reste comptant à ton rendez-vous.</p></div>
     </div>
     <div class="policy reveal">
       <h3>Politique de réservation</h3>
       <ul>
-        <li>Un dépôt de <b>25 $</b> est obligatoire pour réserver. <b>Pas de dépôt = pas de rendez-vous.</b></li>
-        <li>Le dépôt est <b>non remboursable</b>, même si tu annules ou si tu ne viens pas.</li>
+        <li>Un dépôt de <b>25 $</b> est obligatoire pour réserver. Il est <b>non remboursable</b>.</li>
         <li>Le dépôt est <b>déduit</b> du prix de ton service. Le reste se paie <b>comptant</b> le jour du rendez-vous.</li>
-        <li>Tu peux <b>déplacer</b> ton rendez-vous jusqu'à 48 h avant : ton dépôt est reporté (jamais remboursé).</li>
-        <li>En réservant, précise ton service <b>avec ou sans coiffure</b>.</li>
+        <li>Tu peux <b>déplacer</b> ton rendez-vous jusqu'à 48 h avant : ton dépôt suit.</li>
         <li>Service à domicile : <b>aucun invité supplémentaire</b>, s'il te plaît.</li>
       </ul>
     </div>
@@ -558,9 +547,7 @@
       </div>
       <form id="form" novalidate>
         <div class="my-rdv" id="my-rdv" hidden></div>
-        <div><span class="step"><b>1.</b> Ton service</span><div class="svc-grid" id="svc-grid"></div>
-          <div class="coif" id="coif" hidden><span class="step">Avec ou sans coiffure ? <em class="ahead">important de le préciser</em></span>
-            <div class="coif-row"><button type="button" data-c="sans"><b>Sans coiffure</b><small id="coif-sans"></small></button><button type="button" data-c="avec"><b>Avec coiffure</b><small id="coif-avec"></small></button></div></div></div>
+        <div><span class="step"><b>1.</b> Ton service</span><div class="svc-grid" id="svc-grid"></div></div>
         <div class="barber-grid" id="barber-grid" hidden></div>
         <div>
           <span class="step"><b>2.</b> Le jour et l'heure <em class="ahead">jusqu'à 8 semaines à l'avance</em></span>
@@ -577,7 +564,7 @@
           <label class="opt"><input type="checkbox" id="r-sms" checked><span>Envoyez-moi un rappel par texto la veille de mon rendez-vous. <small>Seulement pour ce rendez-vous. Réponds STOP pour arrêter.</small></span></label>
         </div>
         <div class="summary" id="summary" hidden></div>
-        <label class="opt policy-ok" id="policy-row"><input type="checkbox" id="r-policy"><span>J'accepte la politique : le dépôt de 25 $ est <b>non remboursable</b> (même si j'annule ou ne viens pas). Il est déduit du total et le reste se paie comptant. Aucun invité supplémentaire.</span></label>
+        <label class="opt policy-ok" id="policy-row"><input type="checkbox" id="r-policy"><span>J'accepte la politique : le dépôt de 25 $ est <b>non remboursable</b>, il est déduit du total et le reste se paie comptant. Aucun invité supplémentaire.</span></label>
         <button class="btn" type="submit" id="book-btn" style="width:100%">Payer le dépôt de 25 $ et réserver</button>
         <p class="privacy-note" style="color:var(--muted);font-size:.78rem;text-align:center;margin-top:-4px">Tes coordonnées servent seulement à gérer ton rendez-vous.</p>
         <div class="form-err" id="form-err"></div>
@@ -595,7 +582,7 @@
           <button class="btn ghost" id="c-manage" type="button">Déplacer ou annuler</button>
         </div>
         <div class="manage" id="manage" hidden>
-          <p id="manage-text">Tu peux déplacer ton rendez-vous jusqu'à 48 h avant : ton dépôt est reporté. Si tu annules, le dépôt de 25 $ n'est pas remboursé.</p>
+          <p id="manage-text">Tu peux déplacer ton rendez-vous jusqu'à 48 h avant : ton dépôt suit. Si tu annules, le dépôt de 25 $ n'est pas remboursé.</p>
           <div class="c-actions">
             <button class="btn ghost" id="c-move" type="button">Déplacer</button>
             <button class="btn danger" id="c-cancel" type="button">Annuler le rendez-vous</button>
@@ -626,7 +613,7 @@
       <button type="button" id="pay-x" aria-label="Fermer">✕</button>
     </div>
     <div class="pay-body" id="pay-body"></div>
-    <p class="pay-note">🔒 <b>Démo :</b> aucun paiement réel, aucune carte demandée. Sur le vrai site, ce bouton ouvre la page de paiement sécurisée Stripe (carte, Apple Pay, Google Pay) et l'argent va directement dans ton compte.</p>
+    <p class="pay-note" id="pay-note">🔒 <b>Démo :</b> aucun paiement réel, aucune carte demandée. Sur le vrai site, ce bouton ouvre la page de paiement sécurisée Stripe (carte, Apple Pay, Google Pay) et l'argent va directement dans ton compte.</p>
     <button type="button" class="btn" id="pay-go" style="width:100%">Payer 25,00 $ (démo)</button>
     <button type="button" class="pay-back" id="pay-cancel">Retour</button>
   </div>
@@ -659,8 +646,9 @@
      ========================================================= */
   const BARBER = { id:'stylocs', name:"Sty'Locs" };
   const SERVICES = [
-    { id:'retwist',   icon:'🌱', name:'Retwist',             desc:'Entretien des racines, avec ou sans coiffure (petal bun, barrel twist, updo…).', coiffure:true, combo:true, price:90,  dur:150 },
-    { id:'interlocks',icon:'🪡', name:'Interlocks',          desc:'Retwist à l’outil, tient plus longtemps. Avec ou sans coiffure.',             coiffure:true, price:110, dur:180 },
+    { id:'retwist',   icon:'🌱', name:'Retwist',             desc:'Entretien des racines au palm roll ou à la twist, finition propre.',          price:90,  dur:150 },
+    { id:'style',     icon:'🌸', name:'Retwist + coiffure',  desc:'Retwist et coiffure au choix : petal bun, barrel twist, updo…', combo:true, price:120, dur:210 },
+    { id:'interlocks',icon:'🪡', name:'Interlocks',          desc:'Retwist à l’outil, tient plus longtemps entre deux rendez-vous.',             price:110, dur:180 },
     { id:'starter',   icon:'✨', name:'Starter locs',        desc:'Le départ de tes locs : comb coils, two strands ou interlocks.',              price:180, dur:240 },
     { id:'repair',    icon:'🧵', name:'Réparation de locs',  desc:'Locs abîmées, amincies ou cassées : on les répare.', from:true,               price:40,  dur:60 },
     { id:'detox',     icon:'💧', name:'Détox & soin',        desc:'Lavage clarifiant, soin du cuir chevelu et hydratation des locs.',            price:45,  dur:60 }
@@ -668,14 +656,12 @@
   // 0 = dimanche … 6 = samedi ; null = fermé ; [ouverture, fermeture] en heures
   const schedule = {0:null, 1:null, 2:[10,18], 3:[10,18], 4:[10,18], 5:[10,18], 6:[9,17]};
   const PHONE = '';
-  const COIF = { price:30, dur:60 };   // supplément « avec coiffure »
-  const withCoif = (s, c) => c === 'avec'
-    ? { ...s, baseId: s.id, coif: 'avec', name: s.name + ' avec coiffure', price: s.price + COIF.price, dur: s.dur + COIF.dur }
-    : { ...s, baseId: s.id, coif: 'sans', name: s.name + ' sans coiffure' };
   const INSTA = '_stylocs';
   const ADDRESS = 'Montréal, à domicile';
   const DEPOSIT = 25;        // dépôt obligatoire, non remboursable, déduit du total
-  const MOVE_HOURS = 48;     // on peut déplacer jusqu'à 48 h avant (le dépôt suit)
+  const MOVE_HOURS = 48;
+  // Lien de paiement Stripe (mode test). Vide = paiement simulé dans la page.
+  const STRIPE_LINK = 'https://book.stripe.com/test_6oU8wRedD4QM1za62N7Re00';     // on peut déplacer jusqu'à 48 h avant (le dépôt suit)
   const money = n => `${Number(n)} $`;
   const money2 = n => `${Number(n).toFixed(2).replace('.', ',')} $`;
   const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r}` : `${h} h`) : `${r} min`; };
@@ -700,7 +686,6 @@
       <h3>${s.name}</h3>
       <p>${s.desc}</p>
       <div class="price"><b>${s.from ? '<span class="from">dès</span>' : ''}${s.price} $</b><small>${fmtDur(s.dur)}</small></div>
-      ${s.coiffure ? `<div class="coif-note">Avec coiffure : +${COIF.price} $ · +${fmtDur(COIF.dur)}</div>` : ''}
     </div>`).join('');
   document.querySelectorAll('.service').forEach(card => card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
@@ -792,20 +777,7 @@
   el('svc-grid').onclick = e => {
     const b = e.target.closest('.svc'); if (!b) return;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === b));
-    sel.base = SERVICES.find(s => s.id === b.dataset.svc); sel.coif = null;
-    el('coif').hidden = !sel.base.coiffure;
-    document.querySelectorAll('#coif button').forEach(x => x.classList.remove('on'));
-    if (sel.base.coiffure) {
-      el('coif-sans').textContent = `${sel.base.price} $ · ${fmtDur(sel.base.dur)}`;
-      el('coif-avec').textContent = `${sel.base.price + COIF.price} $ · ${fmtDur(sel.base.dur + COIF.dur)}`;
-    }
-    sel.service = sel.base.coiffure ? null : sel.base;
-    sel.time = null; renderBarbers(); renderSlots();
-  };
-  el('coif').onclick = e => {
-    const b = e.target.closest('[data-c]'); if (!b || !sel.base) return;
-    document.querySelectorAll('#coif button').forEach(x => x.classList.toggle('on', x === b));
-    sel.coif = b.dataset.c; sel.service = withCoif(sel.base, sel.coif);
+    sel.service = SERVICES.find(s => s.id === b.dataset.svc);
     sel.time = null; renderBarbers(); renderSlots();
   };
 
@@ -851,7 +823,7 @@
   function renderSlots(){
     const box = el('slots'), wl = el('waitlist');
     renderSummary();
-    if (!sel.service) { box.innerHTML = `<span class="hint">${sel.base && sel.base.coiffure ? 'Précise d\'abord : avec ou sans coiffure ?' : 'Choisis d\'abord ton service.'}</span>`; wl.innerHTML = ''; return; }
+    if (!sel.service) { box.innerHTML = '<span class="hint">Choisis d\'abord ton service.</span>'; wl.innerHTML = ''; return; }
     if (!sel.date) { box.innerHTML = '<span class="hint">Choisis un jour.</span>'; wl.innerHTML = ''; return; }
     if (!loaded) { box.innerHTML = '<span class="hint">Chargement des disponibilités…</span>'; return; }
     const d = new Date(sel.date + 'T00:00'), [open, close] = schedule[d.getDay()];
@@ -939,7 +911,7 @@
     const resa = {
       barber: who.id, barberName: who.name, ref: Math.random().toString(36).slice(2, 6).toUpperCase(),
       name: name.slice(0, 60), phone: phone.slice(0, 20), service: service.name, price: service.price, duration: service.dur,
-      date, time, slots: need, smsReminder: !!sms, baseId: service.baseId || service.id, coif: service.coif || null,
+      date, time, slots: need, smsReminder: !!sms,
       deposit: DEPOSIT, depositPaid: true, balance: Math.max(service.price - DEPOSIT, 0), payRef: depositRef || ('pi_demo_' + Math.random().toString(36).slice(2, 8))
     };
     if (!window.book) throw new Error('offline');
@@ -952,7 +924,7 @@
   }
 
   // Dépôt en ligne (démo) : sur le vrai site, Stripe Checkout s'ouvre ici
-  function askDeposit(service, date, time){
+  function askDeposit(service, date, time, ctx){
     return new Promise(resolve => {
       const rest = Math.max(service.price - DEPOSIT, 0);
       el('pay-body').innerHTML = `
@@ -961,11 +933,20 @@
         <div class="pay-line"><span>Reste comptant le jour même</span><span>${money2(rest)}</span></div>
         <div class="pay-line total"><span>Dépôt à payer maintenant<small>Non remboursable · déduit du total</small></span><span>${money2(DEPOSIT)}</span></div>`;
       const pay = el('pay'), go = el('pay-go');
-      go.disabled = false; go.innerHTML = `Payer ${money2(DEPOSIT)} (démo)`;
+      go.disabled = false; go.innerHTML = STRIPE_LINK ? `Payer ${money2(DEPOSIT)} avec Stripe` : `Payer ${money2(DEPOSIT)} (démo)`;
+      el('pay-note').innerHTML = STRIPE_LINK
+        ? '🔒 Paiement sécurisé par <b>Stripe</b>, en <b>mode test</b> : aucun vrai argent. Pour essayer : carte <b>4242 4242 4242 4242</b>, n\'importe quelle date future et n\'importe quel code CVC.'
+        : '🔒 <b>Démo :</b> aucun paiement réel, aucune carte demandée. Sur le vrai site, ce bouton ouvre la page de paiement sécurisée Stripe (carte, Apple Pay, Google Pay) et l\'argent va directement dans ton compte.';
       pay.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => go.focus(), 50);
       const close = ok => { pay.hidden = true; document.body.style.overflow = ''; go.onclick = el('pay-cancel').onclick = el('pay-x').onclick = null; resolve(ok); };
       el('pay-cancel').onclick = el('pay-x').onclick = () => close(false);
       go.onclick = () => {
+        if (STRIPE_LINK) {
+          go.disabled = true; go.innerHTML = '<span class="spin"></span>Ouverture de Stripe…';
+          store.set('sl-pending', { service, date, time, ...ctx, at: Date.now() });
+          location.href = STRIPE_LINK + (STRIPE_LINK.includes('?') ? '&' : '?') + 'client_reference_id=stylocs_' + Date.now();
+          return;
+        }
         go.disabled = true; go.innerHTML = '<span class="spin"></span>Paiement en cours…';
         setTimeout(() => close('pi_demo_' + Math.random().toString(36).slice(2, 8)), 1300);
       };
@@ -981,7 +962,7 @@
     el('r-name').classList.toggle('err', !name);
     el('r-phone').classList.toggle('err', phone.replace(/\D/g, '').length < 10);
     let msg = '';
-    if (!sel.service) msg = sel.base && sel.base.coiffure ? 'Précise si c\'est avec ou sans coiffure.' : 'Choisis un service.';
+    if (!sel.service) msg = 'Choisis un service.';
     else if (!sel.date) msg = 'Choisis un jour.';
     else if (!sel.time) msg = 'Choisis une heure.';
     else if (!name || phone.replace(/\D/g, '').length < 10) msg = 'Entre ton nom et un numéro de cellulaire valide.';
@@ -989,7 +970,7 @@
     if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
     const btn = el('book-btn');
     let depositRef = moving ? moving.payRef : null;
-    if (!moving) { depositRef = await askDeposit(sel.service, sel.date, sel.time); if (!depositRef) return; }
+    if (!moving) { depositRef = await askDeposit(sel.service, sel.date, sel.time, { barber: sel.barber, name, phone, sms: el('r-sms').checked }); if (!depositRef) return; }
     btn.disabled = true; btn.textContent = 'Réservation en cours…';
     submitting = true;
     try {
@@ -1082,11 +1063,9 @@
     if (hoursBefore(current) < MOVE_HOURS) { el('manage-text').textContent = `Ton rendez-vous est dans moins de ${MOVE_HOURS} h : il ne peut plus être déplacé en ligne. Écris à Sty'Locs sur Instagram @${INSTA} pour voir ce qui est possible.`; return; }
     moving = current; setBookLabel();
     el('confirm').style.display = 'none'; el('form').style.display = 'grid';
-    const base = SERVICES.find(x => x.id === current.baseId) || SERVICES[0];
-    document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x.dataset.svc === base.id));
-    sel.base = base; sel.coif = current.coif; el('coif').hidden = !base.coiffure;
-    document.querySelectorAll('#coif button').forEach(x => x.classList.toggle('on', x.dataset.c === current.coif));
-    sel.service = base.coiffure ? withCoif(base, current.coif || 'sans') : base; sel.barber = current.barber; sel.time = null;
+    const s = SERVICES.find(x => x.name === current.service);
+    document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x.dataset.svc === s.id));
+    sel.service = s; sel.barber = current.barber; sel.time = null;
     el('r-name').value = current.name; el('r-phone').value = current.phone;
     renderBarbers(); refreshDays();
     el('form').scrollIntoView({ behavior: 'smooth' });
@@ -1118,11 +1097,35 @@
   el('my-rdv').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.verify input')) { e.preventDefault(); e.target.nextElementSibling.click(); } });
   renderMine();
 
+  // Retour de la page Stripe (?depot=ok&session=…) : la réservation payée est créée
+  let resumed = false;
+  async function resumePaid(){
+    if (resumed) return; resumed = true;
+    const q = new URLSearchParams(location.search);
+    if (q.get('depot') !== 'ok') return;
+    history.replaceState(null, '', location.pathname + '#reserver');
+    const p = store.get('sl-pending', null); store.set('sl-pending', null);
+    const err = el('form-err');
+    if (!p || Date.now() - p.at > 36e5) {
+      err.textContent = "Ton dépôt est payé, mais la réservation n'a pas été retrouvée sur cet appareil. Écris à Sty'Locs sur Instagram avec ton reçu Stripe.";
+      err.style.display = 'block'; el('reserver').scrollIntoView(); return;
+    }
+    try {
+      const resa = await makeBooking({ ...p, depositRef: q.get('session') || 'stripe_test' });
+      showConfirm(resa);
+    } catch (ex) {
+      err.textContent = "Ton dépôt est payé, mais cette place vient d'être prise. Choisis une autre heure : ton dépôt sera reporté.";
+      err.style.display = 'block'; el('reserver').scrollIntoView();
+    }
+  }
+  // Retour arrière depuis Stripe sans payer : on referme la fenêtre de paiement
+  addEventListener('pageshow', e => { if (e.persisted) { el('pay').hidden = true; document.body.style.overflow = ''; } });
+
   // Disponibilités des 14 prochains jours, en direct (attend que Firebase soit chargé)
   (function startWatch(){
     if (!window.watchBusyRange) return setTimeout(startWatch, 150);
     window.watchBusyRange(dates[0], dates[dates.length - 1], map => {
-      busyAll = map; loaded = true;
+      busyAll = map; loaded = true; resumePaid();
       renderBarbers(); renderSlots();
       if (chatState.waitingData) { chatState.waitingData = false; proposeSlots(); }
     });
@@ -1156,11 +1159,10 @@
 
   const svcPrice = id => SERVICES.find(s => s.id === id).price;
   const answers = [
-    { keys: ['depot','dépôt','acompte','rembours','deposit'], text: `Pour réserver, il faut un dépôt de ${DEPOSIT} $, payé en ligne (carte, Apple Pay ou Google Pay). Il est non remboursable, mais il est déduit du total : le reste se paie comptant le jour du rendez-vous. Pas de dépôt = pas de rendez-vous.` },
-    { keys: ['coiffure','petal','bun','barrel','updo'], text: `Tu peux ajouter une coiffure à ton retwist ou à tes interlocks (petal bun, barrel twist, updo…) : +${COIF.price} $ et environ 1 h de plus. Précise-le bien en réservant.` },
+    { keys: ['depot','dépôt','acompte','rembours','deposit'], text: `Pour réserver, il faut un dépôt de ${DEPOSIT} $, payé en ligne (carte, Apple Pay ou Google Pay). Il est non remboursable, mais il est déduit du total : le reste se paie comptant le jour du rendez-vous.` },
     { keys: ['comptant','cash','interac','paie','payer','paiement','carte'], text: `Le dépôt de ${DEPOSIT} $ se paie en ligne en réservant. Le reste se paie comptant le jour du rendez-vous.` },
     { keys: ['horaire','heure d','heures','ouvert','ferm','quand'], text: `Horaires : ${hoursText}. On peut réserver jusqu'à 8 semaines à l'avance. Écris par exemple « samedi matin » et je te trouve une place.` },
-    { keys: ['prix','combien','tarif','coût','cout','$'], text: SERVICES.map(s => `${s.name} ${s.from ? 'dès ' : ''}${s.price} $ (${fmtDur(s.dur)})`).join(', ') + `. Avec coiffure : +${COIF.price} $. Dépôt de ${DEPOSIT} $ à la réservation, déduit du total.` },
+    { keys: ['prix','combien','tarif','coût','cout','$'], text: SERVICES.map(s => `${s.name} ${s.from ? 'dès ' : ''}${s.price} $ (${fmtDur(s.dur)})`).join(', ') + `. Dépôt de ${DEPOSIT} $ à la réservation, déduit du total.` },
     { keys: ['adresse','où','ou est','situé','metro','métro','parking','stationnement','domicile'], text: "C'est à Montréal, à domicile. L'adresse exacte t'est envoyée par texto avec la confirmation de ton rendez-vous." },
     { keys: ['invit','ami','enfant','accompagn','amener'], text: "C'est un service à domicile : aucun invité supplémentaire, s'il te plaît. Merci de venir seul·e 🙏" },
     { keys: ['starter','commencer','debut','début','depart','départ','nouvelle'], text: "Pour démarrer tes locs, choisis « Starter locs » (environ 4 h). Viens avec les cheveux propres et démêlés. On choisit ensemble la méthode : comb coils, two strands ou interlocks." },
@@ -1210,10 +1212,8 @@
     else if (t.includes('midi')) { w.from = 690; w.to = 810; }
     if (t.includes('soir')) w.from = Math.max(w.from || 0, 1020);
     const b = BARBERS.find(b => new RegExp('\\b' + b.id + '\\b').test(t)); if (b) w.barber = b.id;
-    if (/sans coiffure|pas de coiffure/.test(t)) w.coif = 'sans';
-    else if (/coiffure|petal|bun|barrel|updo/.test(t)) w.coif = 'avec';
-    if (/interlock|crochet/.test(t)) w.service = 'interlocks';
-    else if (/coiffure|petal|bun|barrel|updo/.test(t)) w.service = 'retwist';
+    if (/coiffure|petal|bun|barrel|updo|style/.test(t)) w.service = 'style';
+    else if (/interlock|crochet/.test(t)) w.service = 'interlocks';
     else if (/starter|depart|debut|commencer/.test(t)) w.service = 'starter';
     else if (/repar|cass|abim/.test(t)) w.service = 'repair';
     else if (/detox|soin|lavage|shampo/.test(t)) w.service = 'detox';
@@ -1229,17 +1229,8 @@
     chatState.service = chatState.want.service ? SERVICES.find(s => s.id === chatState.want.service) : null;
     if (!chatState.service) {
       chatState.step = 'service';
-      botSay("Avec plaisir ! C'est pour quel service ?", SERVICES.map(s => ({ label: `${s.name} · ${s.from ? 'dès ' : ''}${s.price} $`, fn: () => { chatState.service = s; chooseCoifThen(); } })));
-    } else chooseCoifThen();
-  }
-  function chooseCoifThen(){
-    const s = chatState.service;
-    if (!s.coiffure || s.coif) { proposeSlots(); return; }
-    if (chatState.want.coif) { chatState.service = withCoif(s, chatState.want.coif); proposeSlots(); return; }
-    botSay(`${s.name} : avec ou sans coiffure ? C'est important de le préciser.`, [
-      { label: `Sans coiffure · ${s.price} $`, fn: () => { chatState.service = withCoif(s, 'sans'); proposeSlots(); } },
-      { label: `Avec coiffure · ${s.price + COIF.price} $`, fn: () => { chatState.service = withCoif(s, 'avec'); proposeSlots(); } }
-    ]);
+      botSay("Avec plaisir ! C'est pour quel service ?", SERVICES.map(s => ({ label: `${s.name} · ${s.from ? 'dès ' : ''}${s.price} $`, fn: () => { chatState.service = s; proposeSlots(); } })));
+    } else proposeSlots();
   }
   function proposeSlots(){
     if (!loaded) { chatState.waitingData = true; botSay('Je regarde les disponibilités…'); return; }
@@ -1285,7 +1276,7 @@
   function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)}. C'est à quel nom ?`); }
   async function finishBooking(sms){
     chatState.step = null;
-    const depositRef = await askDeposit(chatState.service, chatState.pick.date, chatState.pick.time);
+    const depositRef = await askDeposit(chatState.service, chatState.pick.date, chatState.pick.time, { barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms });
     if (!depositRef) { botSay(`Pas de souci. Ta place n'est pas réservée tant que le dépôt n'est pas payé.`, [{ label: `Payer le dépôt de ${DEPOSIT} $`, fn: () => finishBooking(sms) }]); return; }
     try {
       const r = await makeBooking({ service: chatState.service, date: chatState.pick.date, time: chatState.pick.time, barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms, depositRef });
@@ -1313,7 +1304,7 @@
     const found = answers.find(a => a.keys.some(k => lower.includes(k)));
     botSay(found ? found.text : `Bonne question ! Pour ça, écris à Sty'Locs sur Instagram @${INSTA}. Sinon, je peux te trouver une place : écris par exemple « retwist samedi matin ».`);
   }
-  function send(text){ if (!text.trim()) return; msgs.querySelectorAll('.choices button').forEach(b => b.disabled = true); add(text, 'user'); input.value = ''; reply(text); }
+  function send(text){ if (!text.trim()) return; add(text, 'user'); input.value = ''; reply(text); }
 
   el('chat-toggle').onclick = () => {
     chat.classList.toggle('open');
