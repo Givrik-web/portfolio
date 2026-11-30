@@ -661,7 +661,7 @@
   const DEPOSIT = 25;        // dépôt obligatoire, non remboursable, déduit du total
   const MOVE_HOURS = 48;
   // Lien de paiement Stripe (mode test). Vide = paiement simulé dans la page.
-  const STRIPE_LINK = 'https://book.stripe.com/test_6oU8wRedD4QM1za62N7Re00';     // on peut déplacer jusqu'à 48 h avant (le dépôt suit)
+  const STRIPE_LINK = '';     // on peut déplacer jusqu'à 48 h avant (le dépôt suit)
   const money = n => `${Number(n)} $`;
   const money2 = n => `${Number(n).toFixed(2).replace('.', ',')} $`;
   const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r}` : `${h} h`) : `${r} min`; };
