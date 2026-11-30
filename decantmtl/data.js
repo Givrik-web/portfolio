@@ -44,12 +44,39 @@ const DM_SEED = [
   { brand: 'Dior', name: 'Miss Dior Eau de Parfum', genre: 'femme', famille: 'floral', notes: 'Rose, muguet, musc', price: 27, stock: true, nouveau: false, pop: 6 },
   { brand: 'Kilian', name: 'Love, Don’t Be Shy', genre: 'femme', famille: 'gourmand', notes: 'Guimauve, fleur d’oranger, vanille', price: 44, stock: true, nouveau: true, pop: 5 }
 ];
+/* ---------- Gestion : données d'exemple pour la démo ---------- */
+function dmSeedGestion(perfumes){
+  let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const day = d => Date.now() - d * 864e5;
+  const P = n => perfumes.find(p => p.name === n) || perfumes[0];
+  const achats = [
+    ['Sauvage Eau de Parfum', 100, 120, 118], ['Bleu de Chanel Eau de Parfum', 100, 140, 112], ['Aventus', 100, 300, 104],
+    ['Layton', 125, 250, 96], ['Baccarat Rouge 540', 70, 265, 90], ['Eros', 100, 85, 88], ['Libre', 90, 140, 70],
+    ['Sauvage Eau de Parfum', 100, 120, 64], ['La Vie est Belle', 100, 130, 61], ['Ombré Leather', 100, 180, 55],
+    ['Baccarat Rouge 540', 70, 265, 40], ['Sauvage Eau de Parfum', 100, 120, 30], ['Y Eau de Parfum', 100, 120, 26], ['Eros', 100, 85, 20], ['Aventus', 50, 175, 14]
+  ].map(([n, ml, cost, d], i) => ({ id: 'a' + i, perfumeId: P(n).id, brand: P(n).brand, name: P(n).name, ml, cost, supplier: i % 3 ? 'Sephora' : 'Hudson’s Bay', date: day(d) }));
+  const best = ['Sauvage Eau de Parfum', 'Baccarat Rouge 540', 'Aventus', 'Eros', 'Bleu de Chanel Eau de Parfum', 'Layton', 'Libre', 'La Vie est Belle', 'Ombré Leather', 'Y Eau de Parfum'];
+  const ventes = [];
+  for (let i = 0; i < 70; i++) {
+    const d = Math.floor(rnd() * 115) + 1, k = 1 + Math.floor(rnd() * 2), items = [];
+    for (let j = 0; j < k; j++) { const p = P(best[Math.floor(Math.pow(rnd(), 1.6) * best.length)]); const ex = items.find(x => x.perfumeId === p.id); if (ex) ex.qty++; else items.push({ perfumeId: p.id, brand: p.brand, name: p.name, qty: 1, price: p.price }); }
+    const sub = items.reduce((s, x) => s + x.qty * x.price, 0), discount = rnd() < .22 ? (sub >= 60 ? 10 : 5) : 0;
+    ventes.push({ id: 's' + i, date: day(d), channel: rnd() < .7 ? 'Instagram' : 'En personne', client: '', items, discount, total: sub - discount, note: '' });
+  }
+  const depenses = [
+    ['Flacons vides 10 ml (lot de 100)', 'Flacons et étiquettes', 65, 117], ['Étiquettes imprimées', 'Flacons et étiquettes', 28, 110], ['Seringues et entonnoirs', 'Matériel', 19, 109],
+    ['Flacons vides 10 ml (lot de 100)', 'Flacons et étiquettes', 65, 50], ['Pub Instagram', 'Publicité', 40, 35], ['Essence livraisons', 'Livraison', 30, 12]
+  ].map(([note, category, amount, d], i) => ({ id: 'e' + i, note, category, amount, date: day(d) }));
+  return { achats, ventes, depenses };
+}
 const DM_SETTINGS_DEFAULT = {
   deliveryFee: 5,           // frais de livraison à Montréal
   freeFrom: 60,             // livraison gratuite dès ce montant (0 = jamais)
   zone: 'Île de Montréal',
   pickup: 'Montréal, adresse exacte envoyée par message',
-  delay: '24 h'             // délai pour contacter le client
+  delay: '24 h',            // délai pour contacter le client
+  mlPerDecant: 10.5,        // ml utilisés par décant (10 ml + perte au transvasement)
+  lowStock: 30              // alerte « à racheter » sous ce nombre de ml
 };
 
 /* ---------- Petits outils ---------- */
@@ -107,6 +134,8 @@ function dmResizePhoto(file, max = 600){
    DB.watchSettings(cb) · DB.saveSettings(s)
    DB.placeOrder(o) · DB.watchOrders(cb) · DB.updateOrder(id, data)
    DB.signIn(email, pass) · DB.signOut() · DB.onAuth(cb)
+   DB.watchCol(nom, cb) · DB.addDoc(nom, data) · DB.delDoc(nom, id)
+     (achats, ventes, depenses, journal : réservés à l'équipe)
    ========================================================= */
 window.DB = (() => {
   if (DM_DEMO) {
@@ -116,8 +145,12 @@ window.DB = (() => {
     if (!localStorage.getItem(K.p)) localStorage.setItem(K.p, JSON.stringify(DM_SEED.map((p, i) => ({ ...p, id: 'p' + (i + 1), createdAt: Date.now() - (DM_SEED.length - i) * 864e5 }))));
     const watch = (k, d, cb) => { cb(read(k, d)); const h = e => { if (e.key === k) cb(read(k, d)); }; addEventListener('storage', h); return () => removeEventListener('storage', h); };
     let authCb = null;
+    if (!localStorage.getItem('dm-ventes')) { const g = dmSeedGestion(read(K.p, [])); localStorage.setItem('dm-achats', JSON.stringify(g.achats)); localStorage.setItem('dm-ventes', JSON.stringify(g.ventes)); localStorage.setItem('dm-depenses', JSON.stringify(g.depenses)); }
     return {
       demo: true,
+      watchCol: (name, cb) => watch('dm-' + name, [], cb),
+      addDoc: async (name, data) => { const all = read('dm-' + name, []); const id = dmId(); all.unshift({ ...data, id }); write('dm-' + name, all); return id; },
+      delDoc: async (name, id) => write('dm-' + name, read('dm-' + name, []).filter(x => x.id !== id)),
       watchPerfumes: cb => watch(K.p, [], cb),
       savePerfume: async p => { const all = read(K.p, []); const id = p.id || dmId(); const i = all.findIndex(x => x.id === id); const v = { ...p, id, createdAt: p.createdAt || Date.now() }; if (i >= 0) all[i] = v; else all.unshift(v); write(K.p, all); return id; },
       deletePerfume: async id => write(K.p, read(K.p, []).filter(x => x.id !== id)),
@@ -142,6 +175,9 @@ window.DB = (() => {
   const later = fn => (...a) => { let un = null, stop = false; ready.then(x => { if (!stop) un = fn(x, ...a); }); return () => { stop = true; un && un(); }; };
   return {
     demo: false,
+    watchCol: later(({ fs, db }, name, cb) => fs.onSnapshot(fs.collection(db, name), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))))),
+    addDoc: async (name, data) => { const { fs, db } = await ready; const ref = await fs.addDoc(fs.collection(db, name), data); return ref.id; },
+    delDoc: async (name, id) => { const { fs, db } = await ready; await fs.deleteDoc(fs.doc(db, name, id)); },
     watchPerfumes: later(({ fs, db }, cb) => fs.onSnapshot(fs.collection(db, 'perfumes'), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))))),
     savePerfume: async p => { const { fs, db } = await ready; const { id, ...data } = p; const ref = id ? fs.doc(db, 'perfumes', id) : fs.doc(fs.collection(db, 'perfumes')); await fs.setDoc(ref, { ...data, createdAt: data.createdAt || Date.now() }); return ref.id; },
     deletePerfume: async id => { const { fs, db } = await ready; await fs.deleteDoc(fs.doc(db, 'perfumes', id)); },

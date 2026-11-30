@@ -130,6 +130,75 @@
   .settings .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .settings p{color:var(--muted);font-size:.85rem}
 
+
+  /* Gestion */
+  .g-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .g-nav{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:50px;padding:4px;overflow-x:auto;max-width:100%}
+  .g-nav button{border:0;background:none;padding:8px 15px;border-radius:50px;font-size:.84rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .g-nav button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .g-add{display:flex;gap:6px;flex-wrap:wrap}
+  .g-period{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px;align-content:start}
+  .kpi small{font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+  .kpi b{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.1}
+  .kpi span{font-size:.76rem;color:var(--muted)}
+  .kpi.pos b{color:var(--ok)}.kpi.neg b{color:var(--err)}
+  .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+  .g-card.wide{grid-column:1/-1}
+  .g-card h3{font-size:1.25rem;margin-bottom:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .g-card h3 small{font-family:var(--sans);font-size:.74rem;color:var(--muted);font-weight:500}
+  .legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:-4px 0 6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .legend .in{background:#141414}.legend .out{background:#c9b08a}
+  .mchart{display:flex;gap:6px;align-items:stretch;padding-top:22px}
+  .mc{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
+  .mc-bars{height:170px;width:100%;display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
+  .mb{width:min(34px,40%);border-radius:4px 4px 0 0;position:relative}
+  .mb.in{background:#141414}.mb.out{background:#c9b08a}
+  .mb span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted);padding-bottom:3px;white-space:nowrap}
+  .mc b{font-size:.8rem;margin-top:4px}
+  .mc small{font-size:.72rem;font-weight:700}.mc small.p{color:var(--ok)}.mc small.n{color:var(--err)}
+  .top,.low{list-style:none;display:grid;gap:10px}
+  .top li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 28px;gap:10px;align-items:center}
+  .top li b,.low li b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top li small,.low li small,.tbl small{display:block;font-size:.72rem;color:var(--muted)}
+  .top .tb{height:8px;border-radius:4px;background:var(--soft2);overflow:hidden}
+  .top .tb i{display:block;height:100%;background:var(--gold);border-radius:4px}
+  .top em{font-style:normal;font-weight:700;text-align:right}
+  .low li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .low li:last-child{border:0;padding:0}
+  .low li > span{font-size:.8rem;font-weight:600;white-space:nowrap;color:var(--gold-d)}
+  .vide{color:var(--err)!important;font-weight:700}
+  .muted{color:var(--muted);font-size:.85rem}
+  .g-help{margin-bottom:12px}
+  .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .g-card .tbl-wrap{border:0;border-radius:0}
+  .tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .tbl th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:last-child{text-align:right}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:50px;background:var(--soft2);white-space:nowrap}
+  .pill.site{background:#141414;color:#fff}.pill.ok{background:#e3f0e8;color:var(--ok)}.pill.warn{background:#f6e6d6;color:#9a5a1e}
+  .histo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px}
+  .histo h4{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .ev{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:baseline;padding:7px 0;font-size:.88rem;border-bottom:1px solid var(--soft2)}
+  .ev i{width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
+  .ev time{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .t-commande i{background:var(--gold)}.t-vente i{background:var(--ok)}.t-achat i{background:var(--blue)}.t-depense i{background:var(--err)}.t-statut i{background:var(--ink)}
+  .sl{display:grid;grid-template-columns:1fr 64px 86px 38px;gap:6px;margin-bottom:6px;align-items:center}
+  .sl.head span{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.05em}
+  .sl input,.sl select{padding:9px 10px}
+  .sl .sl-x{padding:8px 0}
+  .vt{display:grid;align-content:end;justify-items:end}
+  .vt small{font-size:.72rem;color:var(--muted)}
+  .vt b{font-family:var(--serif);font-size:1.8rem;font-weight:500}
+  .o-disc{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+  .o-disc .price-in{flex:1}
+  .o-disc input{padding:7px 24px 7px 10px;font-size:.85rem}
+
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:50px;font-size:.88rem;font-weight:600;z-index:60;transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center;visibility:hidden}
   .toast.on{transform:translate(-50%,0);visibility:visible}
 
@@ -144,6 +213,22 @@
     .prow{grid-template-columns:48px 1fr 92px;grid-template-areas:"th nm pr" "th st ed";row-gap:8px}
     .prow .th{grid-area:th}.prow .nm{grid-area:nm}.prow .price-in{grid-area:pr}.prow .toggle{grid-area:st}.prow .ed{grid-area:ed;justify-self:end}
     .form{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:1.5rem}
+    .g-grid{grid-template-columns:1fr}
+    .g-head{flex-direction:column;align-items:stretch}
+    .g-add .btn{flex:1}
+    .tbl{font-size:.8rem}.tbl th,.tbl td{padding:9px 8px}
+    .sl{grid-template-columns:1fr 54px 70px 34px}
+    .tbl.stack thead{display:none}
+    .tbl.stack tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+    .tbl.stack tr:last-child{border:0}
+    .tbl.stack td{border:0;padding:0;text-align:left}
+    .tbl.stack td.m{order:1;flex:1;min-width:0}.tbl.stack td.t{order:2;font-size:1rem}
+    .tbl.stack td.x{order:3;flex:1 1 100%;color:var(--ink)}.tbl.stack td.x[data-l]::before{content:attr(data-l) " : ";color:var(--muted)}
+    .tbl.stack td.x:empty{display:none}
+    .tbl.stack td.d{order:4;flex:1;font-size:.76rem;color:var(--muted)}.tbl.stack td.a{order:5}
+    .tbl.stack td.a:empty{display:none}
+    .mc-bars{height:140px;gap:2px}.mb span{font-size:.6rem}.mc b{font-size:.72rem}.mc small{font-size:.64rem}
   }
 </style>
 </head>
@@ -153,7 +238,7 @@
   <form id="login-form">
     <a class="logo"><b>DECANT</b><span>MTL</span></a>
     <h1>Espace équipe</h1>
-    <p>Commandes, parfums et prix. Réservé à l'équipe DecantMTL.</p>
+    <p>Commandes, parfums, ventes et dépenses. Réservé à l'équipe DecantMTL.</p>
     <div class="demo" id="demo-note" hidden>Version de démo : entre n'importe quel courriel et mot de passe.</div>
     <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
     <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
@@ -176,8 +261,9 @@
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="orders" aria-selected="true">Commandes<span class="n" id="n-new" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="gestion" aria-selected="false">Gestion</button>
       <button class="tab" role="tab" data-tab="perfumes" aria-selected="false">Parfums</button>
-      <button class="tab" role="tab" data-tab="settings" aria-selected="false">Livraison</button>
+      <button class="tab" role="tab" data-tab="settings" aria-selected="false">Réglages</button>
     </div>
   </header>
 
@@ -197,6 +283,24 @@
         <button class="chip" data-f="all" aria-pressed="false">Toutes</button>
       </div>
       <div class="orders" id="orders"></div>
+    </section>
+
+    <section class="panel" id="p-gestion" hidden>
+      <div class="g-head">
+        <div class="g-nav" id="g-nav" role="tablist" aria-label="Gestion">
+          <button data-g="dash" aria-selected="true">Tableau de bord</button>
+          <button data-g="ventes" aria-selected="false">Ventes</button>
+          <button data-g="achats" aria-selected="false">Achats</button>
+          <button data-g="depenses" aria-selected="false">Dépenses</button>
+          <button data-g="histo" aria-selected="false">Historique</button>
+        </div>
+        <div class="g-add" id="g-add">
+          <button class="btn sm" data-new="vente">+ Vente</button>
+          <button class="btn ghost sm" data-new="achat">+ Achat</button>
+          <button class="btn ghost sm" data-new="depense">+ Dépense</button>
+        </div>
+      </div>
+      <div id="g-body"></div>
     </section>
 
     <section class="panel" id="p-perfumes" hidden>
@@ -219,6 +323,12 @@
         <label>Zone de livraison<input id="st-zone" maxlength="60"></label>
         <label>Ramassage (affiché sur le site)<input id="st-pick" maxlength="100"></label>
         <label>Délai pour contacter le client<input id="st-delay" maxlength="20" placeholder="24 h"></label>
+        <h2 style="margin-top:8px">Calculs de la gestion</h2>
+        <div class="two">
+          <label>ml utilisés par décant<input type="number" id="st-ml" min="5" max="20" step="0.5"></label>
+          <label>Alerte « à racheter » sous (ml)<input type="number" id="st-low" min="0" step="5"></label>
+        </div>
+        <p>Un décant de 10 ml prend un peu plus que 10 ml avec la perte au transvasement : 10,5 ml par défaut.</p>
         <div><button class="btn" type="submit">Enregistrer</button></div>
       </form>
     </section>
@@ -261,6 +371,19 @@
   </div>
 </div>
 
+<div class="modal" id="gmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+    <h2 id="gm-title">Vente rapide</h2>
+    <div id="gm-body"></div>
+    <div class="err" id="gm-err" style="margin-top:10px"></div>
+    <div class="sheet-actions">
+      <span style="flex:1"></span>
+      <button class="btn ghost" id="gm-cancel">Annuler</button>
+      <button class="btn" id="gm-save">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
@@ -269,6 +392,240 @@
   const STATUTS = { nouvelle: 'Nouvelle', contactee: 'Contactée', confirmee: 'Confirmée', remise: 'Remise', annulee: 'Annulée' };
   let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null;
   if (DB.demo) el('demo-note').hidden = false;
+
+  /* =========================================================
+     GESTION : achats, ventes, dépenses, tableau de bord, historique
+     ========================================================= */
+  let achats = [], ventes = [], depenses = [], journal = [], gView = 'dash', gPeriod = 'mois', hFilter = 'tout', hShow = 60;
+  const log = (type, text) => DB.addDoc('journal', { at: Date.now(), type, text }).catch(() => {});
+  const dayStr = ms => new Date(ms).toLocaleDateString('fr-CA', { day: 'numeric', month: 'short', year: 'numeric' });
+  const toInput = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const fromInput = v => !v || v === toInput(Date.now()) ? Date.now() : new Date(v + 'T12:00').getTime();
+  const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+  function startGestion(){
+    DB.watchCol('achats', l => { achats = l; renderGestion(); });
+    DB.watchCol('ventes', l => { ventes = l; renderGestion(); });
+    DB.watchCol('depenses', l => { depenses = l; renderGestion(); });
+    DB.watchCol('journal', l => { journal = l; if (gView === 'histo') renderGestion(); });
+  }
+
+  // Toutes les ventes : commandes du site remises + ventes ajoutées à la main
+  function allSales(){
+    const site = orders.filter(o => o.status === 'remise').map(o => ({ id: 'o' + o.id, site: true, date: o.createdAt, channel: 'Site', client: o.name,
+      items: o.items.map(i => ({ perfumeId: i.id, brand: i.brand, name: i.name, qty: i.qty, price: i.price })), discount: Number(o.discount || 0),
+      total: Number(o.subtotal) + Number(o.deliveryFee || 0) - Number(o.discount || 0) }));
+    return [...site, ...ventes].sort((a, b) => b.date - a.date);
+  }
+  function inPeriod(ms){
+    if (gPeriod === 'tout') return true;
+    if (gPeriod === '30') return Date.now() - ms < 30 * 864e5;
+    const d = new Date(ms), n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+  }
+  // Stock par parfum : ml achetés − décants vendus × ml par décant
+  function stockRows(){
+    const sold = {}; allSales().forEach(s => s.items.forEach(i => { sold[i.perfumeId] = (sold[i.perfumeId] || 0) + i.qty; }));
+    const per = Number(settings.mlPerDecant) || 10.5;
+    return perfumes.map(p => {
+      const buys = achats.filter(a => a.perfumeId === p.id), ml = buys.reduce((s, a) => s + Number(a.ml), 0), cost = buys.reduce((s, a) => s + Number(a.cost), 0);
+      const n = sold[p.id] || 0, left = ml - n * per, unit = ml ? cost / ml * per : null;
+      return { p, ml, cost, n, left, unit, margin: unit != null ? (p.price - unit) / p.price : null, buys: buys.length };
+    });
+  }
+
+  document.getElementById('g-nav').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; gView = b.dataset.g; document.querySelectorAll('#g-nav [data-g]').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderGestion(); };
+  document.getElementById('g-add').onclick = e => { const b = e.target.closest('[data-new]'); if (b) openForm(b.dataset.new); };
+
+  function renderGestion(){
+    const box = document.getElementById('g-body'); if (!box || document.getElementById('p-gestion').hidden && !window.__testAll) return;
+    if (gView === 'dash') box.innerHTML = dashHTML();
+    if (gView === 'ventes') box.innerHTML = ventesHTML();
+    if (gView === 'achats') box.innerHTML = achatsHTML();
+    if (gView === 'depenses') box.innerHTML = depensesHTML();
+    if (gView === 'histo') box.innerHTML = histoHTML();
+  }
+
+  // ---------- Tableau de bord ----------
+  function dashHTML(){
+    const sales = allSales(), S = sales.filter(s => inPeriod(s.date));
+    const entre = S.reduce((s, x) => s + x.total, 0), nDec = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0), rabais = S.reduce((s, x) => s + (x.discount || 0), 0);
+    const achat = achats.filter(a => inPeriod(a.date)).reduce((s, a) => s + Number(a.cost), 0), autres = depenses.filter(d => inPeriod(d.date)).reduce((s, d) => s + Number(d.amount), 0);
+    const depense = achat + autres, profit = entre - depense, depuis = sales.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0);
+    const rows = stockRows(), unitOf = id => (rows.find(r => r.p.id === id) || {}).unit;
+    const cogs = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty * (unitOf(i.perfumeId) || 0), 0), 0);
+    const marge = entre - cogs;
+    // Meilleurs vendeurs
+    const top = {}; S.forEach(x => x.items.forEach(i => { const t = top[i.perfumeId] = top[i.perfumeId] || { name: i.name, brand: i.brand, qty: 0, rev: 0 }; t.qty += i.qty; t.rev += i.qty * i.price; }));
+    const topL = Object.values(top).sort((a, b) => b.qty - a.qty).slice(0, 5), maxQ = topL[0] ? topL[0].qty : 1;
+    const low = rows.filter(r => r.buys && r.left < (Number(settings.lowStock) || 30)).sort((a, b) => a.left - b.left);
+    const label = { mois: 'ce mois-ci', '30': 'ces 30 derniers jours', tout: 'depuis le début' }[gPeriod];
+    return `
+      <div class="g-period" role="group" aria-label="Période">${[['mois', 'Ce mois'], ['30', '30 jours'], ['tout', 'Depuis le début']].map(([k, l]) => `<button class="chip" data-period="${k}" aria-pressed="${gPeriod === k}">${l}</button>`).join('')}</div>
+      <div class="kpis">
+        <div class="kpi"><small>Argent entré</small><b>${dmMoney(entre)}</b><span>${S.length} vente${S.length > 1 ? 's' : ''} ${label}</span></div>
+        <div class="kpi"><small>Argent dépensé</small><b>${dmMoney(depense)}</b><span>${dmMoney(achat)} en parfums · ${dmMoney(autres)} autres</span></div>
+        <div class="kpi ${profit >= 0 ? 'pos' : 'neg'}"><small>Profit (entré − dépensé)</small><b>${profit < 0 ? '−' : ''}${dmMoney(Math.abs(profit))}</b><span>Marge sur les décants vendus : ${dmMoney(Math.round(marge))}</span></div>
+        <div class="kpi"><small>Décants vendus</small><b>${nDec}</b><span>${depuis} depuis le début · ${dmMoney(rabais)} de rabais</span></div>
+      </div>
+      <div class="g-grid">
+        <div class="g-card wide"><h3>Entrées et dépenses par mois</h3>${monthChart(sales)}</div>
+        <div class="g-card"><h3>Meilleurs vendeurs <small>${label}</small></h3>${topL.length ? `<ol class="top">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+        <div class="g-card"><h3>À racheter <small>moins de ${settings.lowStock || 30} ml</small></h3>${low.length ? `<ul class="low">${low.map(r => `<li><div><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></div><span class="${r.left <= 0 ? 'vide' : ''}">${r.left <= 0 ? 'Vide' : r.left < (settings.mlPerDecant || 10.5) ? `${Math.round(r.left)} ml · presque vide` : `${Math.round(r.left)} ml · ≈ ${Math.floor(r.left / (settings.mlPerDecant || 10.5))} décant${Math.floor(r.left / (settings.mlPerDecant || 10.5)) > 1 ? 's' : ''}`}</span></li>`).join('')}</ul>` : '<p class="muted">Tout est en stock.</p>'}</div>
+        <div class="g-card wide"><h3>Rentabilité par parfum</h3>${stockTable(rows)}</div>
+      </div>`;
+  }
+  function monthChart(sales){
+    const now = new Date(), months = [];
+    for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), in: 0, out: 0 }); }
+    const at = ms => { const d = new Date(ms); return months.find(x => x.y === d.getFullYear() && x.m === d.getMonth()); };
+    sales.forEach(s => { const x = at(s.date); if (x) x.in += s.total; });
+    achats.forEach(a => { const x = at(a.date); if (x) x.out += Number(a.cost); });
+    depenses.forEach(d => { const x = at(d.date); if (x) x.out += Number(d.amount); });
+    while (months.length > 3 && !months[0].in && !months[0].out) months.shift();
+    const max = Math.max(50, ...months.map(x => Math.max(x.in, x.out))), h = v => Math.max(v ? 2 : 0, Math.round(v / max * 100));
+    return `<div class="legend"><span><i class="in"></i>Entrées</span><span><i class="out"></i>Dépenses</span></div>
+      <div class="mchart" role="img" aria-label="Entrées et dépenses par mois">${months.map(x => `<div class="mc">
+        <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${MOIS[x.m]} : ${dmMoney(x.in)} entrés"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.out)}%" title="${MOIS[x.m]} : ${dmMoney(x.out)} dépensés"><span>${x.out ? Math.round(x.out) : ''}</span></div></div>
+        <b>${MOIS[x.m]}</b><small class="${x.in - x.out >= 0 ? 'p' : 'n'}">${x.in || x.out ? (x.in - x.out >= 0 ? '+' : '−') + Math.abs(Math.round(x.in - x.out)) + ' $' : ''}</small></div>`).join('')}</div>`;
+  }
+  function stockTable(rows){
+    const list = rows.filter(r => r.buys).sort((a, b) => (b.margin ?? -1) - (a.margin ?? -1));
+    const none = rows.filter(r => !r.buys);
+    return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Parfum</th><th>Coût d'un décant</th><th>Prix de vente</th><th>Marge</th><th>Vendus</th><th>Reste</th></tr></thead><tbody>
+      ${list.map(r => `<tr><td><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td>${dmMoney(Math.round(r.unit * 100) / 100)}</td><td>${dmMoney(r.p.price)}</td>
+        <td><span class="pill ${r.margin < .3 ? 'warn' : 'ok'}">${Math.round(r.margin * 100)} %</span></td><td>${r.n}</td><td>${r.left <= 0 ? '<span class="vide">Vide</span>' : Math.round(r.left) + ' ml'}</td></tr>`).join('')}
+      </tbody></table></div>${none.length ? `<p class="muted" style="margin-top:10px">Sans achat enregistré : ${none.map(r => dmEsc(r.p.name)).join(', ')}. Ajoute l'achat de la bouteille pour voir le coût et la marge.</p>` : ''}`;
+  }
+
+  // ---------- Listes ----------
+  const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
+  function ventesHTML(){
+    const l = allSales();
+    return `<p class="muted g-help">Les commandes du site marquées « Remise » s'ajoutent toutes seules. Ajoute ici les ventes faites par DM ou en personne.</p>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Canal</th><th>Décants</th><th>Rabais</th><th>Total</th><th></th></tr></thead><tbody>
+      ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m"><span class="pill ${s.site ? 'site' : ''}">${dmEsc(s.channel)}</span>${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? '−' + dmMoney(s.discount) : ''}</td><td class="t"><b>${dmMoney(s.total)}</b></td>
+        <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente pour le moment.</div>'}`;
+  }
+  function achatsHTML(){
+    const l = [...achats].sort((a, b) => b.date - a.date);
+    return `<p class="muted g-help">Chaque grande bouteille achetée : le site calcule le coût d'un décant et les ml qui restent.</p>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Parfum</th><th>Format</th><th>Prix payé</th><th>Coût d'un décant</th><th></th></tr></thead><tbody>
+      ${l.map(a => `<tr><td class="d">${dayStr(a.date)}</td><td class="m"><b>${dmEsc(a.name)}</b><small>${dmEsc(a.brand)}${a.supplier ? ' · ' + dmEsc(a.supplier) : ''}</small></td><td class="x" data-l="Format">${a.ml} ml</td><td class="t"><b>${dmMoney(a.cost)}</b></td>
+        <td class="x" data-l="Coût d’un décant">${dmMoney(Math.round(a.cost / a.ml * (settings.mlPerDecant || 10.5) * 100) / 100)}</td><td class="a"><button class="btn danger sm" data-del="achats:${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucun achat enregistré.</div>'}`;
+  }
+  function depensesHTML(){
+    const l = [...depenses].sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
+    return `<p class="muted g-help">Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité… Total depuis le début : <b>${dmMoney(tot)}</b>.</p>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Catégorie</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>
+      ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense enregistrée.</div>'}`;
+  }
+
+  // ---------- Historique ----------
+  function events(){
+    const ev = [];
+    orders.forEach(o => ev.push({ at: o.createdAt, type: 'commande', text: `Commande #${o.ref} reçue sur le site : ${o.name}, ${o.items.reduce((s, i) => s + i.qty, 0)} décant(s), ${dmMoney(o.total)}` }));
+    ventes.forEach(s => ev.push({ at: s.date, type: 'vente', text: `Vente ${s.channel} : ${itemsTxt(s.items)}${s.discount ? ` (rabais ${dmMoney(s.discount)})` : ''} = ${dmMoney(s.total)}` }));
+    achats.forEach(a => ev.push({ at: a.date, type: 'achat', text: `Achat : ${a.brand} ${a.name}, ${a.ml} ml pour ${dmMoney(a.cost)}${a.supplier ? ` chez ${a.supplier}` : ''}` }));
+    depenses.forEach(d => ev.push({ at: d.date, type: 'depense', text: `Dépense (${d.category}) : ${d.note || ''} ${dmMoney(d.amount)}` }));
+    journal.forEach(j => ev.push(j));
+    return ev.sort((a, b) => b.at - a.at);
+  }
+  function histoHTML(){
+    const T = { tout: 'Tout', commande: 'Commandes', vente: 'Ventes', achat: 'Achats', depense: 'Dépenses', prix: 'Prix et stock', statut: 'Statuts et rabais', parfum: 'Catalogue' };
+    const all = events(), l = all.filter(e => hFilter === 'tout' || e.type === hFilter), shown = l.slice(0, hShow);
+    let lastDay = '';
+    return `<div class="g-period">${Object.entries(T).map(([k, v]) => `<button class="chip" data-hf="${k}" aria-pressed="${hFilter === k}">${v}</button>`).join('')}</div>
+      <div class="histo">${shown.map(e => { const d = dayStr(e.at), head = d !== lastDay ? `<h4>${d}</h4>` : ''; lastDay = d;
+        return `${head}<div class="ev t-${e.type}"><i></i><span>${dmEsc(e.text)}</span><time>${new Date(e.at).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')}</time></div>`; }).join('') || '<div class="empty">Rien pour le moment.</div>'}</div>
+      ${l.length > hShow ? `<button class="btn ghost" id="h-more" style="margin-top:12px">Voir plus (${l.length - hShow})</button>` : ''}`;
+  }
+
+  document.getElementById('g-body').addEventListener('click', async e => {
+    const per = e.target.closest('[data-period]'); if (per) { gPeriod = per.dataset.period; renderGestion(); return; }
+    const hf = e.target.closest('[data-hf]'); if (hf) { hFilter = hf.dataset.hf; hShow = 60; renderGestion(); return; }
+    if (e.target.id === 'h-more') { hShow += 60; renderGestion(); return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Confirmer'; setTimeout(() => { del.classList.remove('sure'); del.textContent = 'Supprimer'; }, 3000); return; }
+      const [col, id] = del.dataset.del.split(':'); await DB.delDoc(col, id); toast('Supprimé');
+    }
+  });
+
+  // ---------- Formulaires (vente rapide, achat, dépense) ----------
+  const pOpts = sel => perfumes.slice().sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name)).map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${dmEsc(p.brand)} — ${dmEsc(p.name)}</option>`).join('');
+  function saleLine(id){ const p = perfumes.find(x => x.id === id) || perfumes[0]; return `<div class="sl"><select class="sl-p" aria-label="Parfum">${pOpts(p && p.id)}</select><input class="sl-q" type="number" min="1" value="1" aria-label="Quantité"><input class="sl-u" type="number" min="0" step="0.5" value="${p ? p.price : ''}" aria-label="Prix unitaire"><button type="button" class="btn ghost sm sl-x" aria-label="Retirer la ligne">✕</button></div>`; }
+  function openForm(kind){
+    const g = document.getElementById('gmodal'), body = document.getElementById('gm-body'), today = toInput(Date.now());
+    document.getElementById('gm-err').textContent = '';
+    if (kind === 'vente') {
+      document.getElementById('gm-title').textContent = 'Vente rapide';
+      body.innerHTML = `<div class="form">
+        <label>Date<input type="date" id="v-date" value="${today}"></label>
+        <label>Canal<select id="v-ch"><option>Instagram</option><option>En personne</option><option>Autre</option></select></label>
+        <label class="full">Client <small style="font-weight:400;color:var(--muted)">(facultatif)</small><input id="v-client" maxlength="60"></label>
+        <div class="full"><div class="sl head"><span>Parfum</span><span>Qté</span><span>Prix ($)</span><span></span></div><div id="v-lines">${saleLine()}</div>
+          <button type="button" class="btn ghost sm" id="v-addline" style="margin-top:8px">+ Un autre parfum</button></div>
+        <label>Rabais ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
+        <div class="vt"><small>Total</small><b id="v-total">0 $</b></div>
+        <label class="full">Note<input id="v-note" maxlength="120"></label></div>`;
+      const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); t -= Number(document.getElementById('v-disc').value) || 0; document.getElementById('v-total').textContent = dmMoney(Math.max(0, t)); };
+      body.oninput = e => { if (e.target.classList.contains('sl-p')) { const p = perfumes.find(x => x.id === e.target.value); e.target.parentNode.querySelector('.sl-u').value = p.price; } calc(); };
+      body.onchange = body.oninput;
+      body.onclick = e => { if (e.target.id === 'v-addline') { document.getElementById('v-lines').insertAdjacentHTML('beforeend', saleLine()); calc(); } if (e.target.closest('.sl-x') && body.querySelectorAll('.sl:not(.head)').length > 1) { e.target.closest('.sl').remove(); calc(); } };
+      calc();
+    }
+    if (kind === 'achat') {
+      document.getElementById('gm-title').textContent = 'Achat d’une bouteille';
+      body.innerHTML = `<div class="form">
+        <label class="full">Parfum<select id="a-p">${pOpts()}</select></label>
+        <label>Format de la bouteille (ml)<input type="number" id="a-ml" min="5" step="1" value="100" list="a-mls"><datalist id="a-mls"><option value="50"><option value="75"><option value="90"><option value="100"><option value="125"><option value="200"></datalist></label>
+        <label>Prix payé ($)<input type="number" id="a-cost" min="0" step="0.01" placeholder="155"></label>
+        <label>Date<input type="date" id="a-date" value="${today}"></label>
+        <label>Où <small style="font-weight:400;color:var(--muted)">(facultatif)</small><input id="a-sup" maxlength="40" placeholder="Sephora, Costco…"></label>
+        <p class="full muted" id="a-hint"></p></div>
+        <p class="muted" style="font-size:.8rem;margin-top:10px">Le parfum n'est pas dans la liste ? Ajoute-le d'abord dans l'onglet Parfums (tu peux le laisser en rupture).</p>`;
+      const hint = () => { const ml = Number(document.getElementById('a-ml').value), c = Number(document.getElementById('a-cost').value), per = settings.mlPerDecant || 10.5;
+        document.getElementById('a-hint').textContent = ml && c ? `≈ ${Math.floor(ml / per)} décants · ${dmMoney(Math.round(c / ml * per * 100) / 100)} de coût par décant` : ''; };
+      body.oninput = hint; body.onchange = null; body.onclick = null;
+    }
+    if (kind === 'depense') {
+      document.getElementById('gm-title').textContent = 'Dépense';
+      body.innerHTML = `<div class="form">
+        <label>Catégorie<select id="d-cat"><option>Flacons et étiquettes</option><option>Matériel</option><option>Livraison</option><option>Publicité</option><option>Autre</option></select></label>
+        <label>Montant ($)<input type="number" id="d-amt" min="0" step="0.01"></label>
+        <label>Date<input type="date" id="d-date" value="${today}"></label>
+        <label>Détail<input id="d-note" maxlength="80" placeholder="Lot de 100 flacons de 10 ml"></label></div>`;
+      body.oninput = null; body.onchange = null; body.onclick = null;
+    }
+    g.dataset.kind = kind; g.hidden = false;
+  }
+  document.getElementById('gm-cancel').onclick = () => { document.getElementById('gmodal').hidden = true; };
+  document.getElementById('gmodal').addEventListener('click', e => { if (e.target.id === 'gmodal') e.target.hidden = true; });
+  document.getElementById('gm-save').onclick = async () => {
+    const g = document.getElementById('gmodal'), kind = g.dataset.kind, err = document.getElementById('gm-err'), v = id => document.getElementById(id).value;
+    try {
+      if (kind === 'vente') {
+        const items = [...g.querySelectorAll('.sl:not(.head)')].map(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value); return { perfumeId: p.id, brand: p.brand, name: p.name, qty: Math.max(1, Number(l.querySelector('.sl-q').value) || 1), price: Number(l.querySelector('.sl-u').value) || 0 }; });
+        const sub = items.reduce((s, i) => s + i.qty * i.price, 0), discount = Math.max(0, Number(v('v-disc')) || 0);
+        if (!items.length || !sub) { err.textContent = 'Ajoute au moins un parfum avec un prix.'; return; }
+        await DB.addDoc('ventes', { date: fromInput(v('v-date')), channel: v('v-ch'), client: v('v-client').trim(), items, discount, total: Math.max(0, sub - discount), note: v('v-note').trim() });
+        toast(`Vente ajoutée : ${dmMoney(Math.max(0, sub - discount))}`);
+      }
+      if (kind === 'achat') {
+        const p = perfumes.find(x => x.id === v('a-p')), ml = Number(v('a-ml')), cost = Number(v('a-cost'));
+        if (!p || !(ml > 0) || !(cost > 0)) { err.textContent = 'Il faut le parfum, le format en ml et le prix payé.'; return; }
+        await DB.addDoc('achats', { perfumeId: p.id, brand: p.brand, name: p.name, ml, cost, supplier: v('a-sup').trim(), date: fromInput(v('a-date')) });
+        toast(`Achat ajouté : ${p.name} ${ml} ml`);
+      }
+      if (kind === 'depense') {
+        const amount = Number(v('d-amt')); if (!(amount > 0)) { err.textContent = 'Il faut un montant.'; return; }
+        await DB.addDoc('depenses', { category: v('d-cat'), amount, note: v('d-note').trim(), date: fromInput(v('d-date')) });
+        toast(`Dépense ajoutée : ${dmMoney(amount)}`);
+      }
+      g.hidden = true;
+    } catch (ex) { console.error(ex); err.textContent = "Pas enregistré : vérifie la connexion."; }
+  };
+
 
   // ---------- Connexion ----------
   el('login-form').onsubmit = async e => {
@@ -286,7 +643,8 @@
   // ---------- Onglets ----------
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
-    ['orders', 'perfumes', 'settings'].forEach(p => el('p-' + p).hidden = p !== t.dataset.tab);
+    ['orders', 'gestion', 'perfumes', 'settings'].forEach(p => el('p-' + p).hidden = p !== t.dataset.tab);
+    if (t.dataset.tab === 'gestion') renderGestion();
   });
 
   // ---------- Son ----------
@@ -304,12 +662,13 @@
     DB.watchOrders(list => {
       const fresh = firstOrders ? [] : list.filter(o => !seen.has(o.id));
       list.forEach(o => seen.add(o.id));
-      orders = list; flashIds = fresh.map(o => o.id); renderOrders();
+      orders = list; flashIds = fresh.map(o => o.id); renderOrders(); renderGestion();
       if (fresh.length) { beep(); toast(`Nouvelle commande de ${fresh[0].name} · ${dmMoney(fresh[0].total)}`); }
       firstOrders = false;
     });
-    DB.watchPerfumes(list => { perfumes = list; renderPerfumes(); });
-    DB.watchSettings(s => { settings = s; fillSettings(); });
+    DB.watchPerfumes(list => { perfumes = list; renderPerfumes(); renderGestion(); });
+    DB.watchSettings(s => { settings = s; fillSettings(); renderGestion(); });
+    startGestion();
   }
 
   // ---------- Commandes ----------
@@ -334,11 +693,12 @@
           <div class="o-meta"><a href="tel:+1${tel}">📞 ${dmEsc(o.phone)}</a>${o.insta ? `<span>📷 ${dmEsc(o.insta)}</span>` : ''}${o.email ? `<span>✉️ ${dmEsc(o.email)}</span>` : ''}<span>Préfère : <b style="color:var(--ink)">${how}</b></span></div>
           <div class="o-meta"><span>${o.mode === 'livraison' ? `🚚 Livraison : <b style="color:var(--ink)">${dmEsc(o.address)}</b>` : '🛍️ Ramassage'}</span></div>
           <div class="o-items">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.brand)} ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
-            ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}<div class="t"><span>Total</span><span>${dmMoney(o.total)}</span></div></div>
+            ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total</span><span>${dmMoney(o.total)}</span></div></div>
           ${o.note ? `<div class="o-note">💬 ${dmEsc(o.note)}</div>` : ''}
         </div>
         <div class="o-act">
           <select data-status="${o.id}" aria-label="Statut de la commande ${dmEsc(o.ref)}">${Object.entries(STATUTS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+          <label class="o-disc">Rabais<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>
           <div class="row"><a class="btn ghost sm" href="${sms}">Texto</a><a class="btn ghost sm" href="tel:+1${tel}">Appeler</a></div>
           ${o.contact === 'instagram' && o.insta ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(o.insta.replace(/^@/, ''))}">Écrire sur Instagram</a>` : ''}
         </div>
@@ -346,8 +706,18 @@
   }
   el('orders').addEventListener('change', async e => {
     const s = e.target.closest('[data-status]'); if (!s) return;
-    try { await DB.updateOrder(s.dataset.status, { status: s.value }); toast(`Commande ${STATUTS[s.value].toLowerCase()}`); } catch (err) { toast('Erreur : statut non enregistré.'); }
+    const o = orders.find(x => x.id === s.dataset.status);
+    try { await DB.updateOrder(s.dataset.status, { status: s.value }); toast(`Commande ${STATUTS[s.value].toLowerCase()}`); log('statut', `Commande #${o.ref} (${o.name}) : ${STATUTS[s.value]}`); } catch (err) { toast('Erreur : statut non enregistré.'); }
   });
+  el('orders').addEventListener('change', async e => {
+    const d = e.target.closest('[data-disc]'); if (!d) return;
+    const o = orders.find(x => x.id === d.dataset.disc), sub = Number(o.subtotal) || o.items.reduce((s, i) => s + i.qty * i.price, 0), fee = Number(o.deliveryFee || 0);
+    const disc = Math.min(sub + fee, Math.max(0, Math.round((Number(d.value) || 0) * 2) / 2));
+    if (disc === Number(o.discount || 0)) return;
+    try { await DB.updateOrder(o.id, { discount: disc, total: sub + fee - disc }); toast(disc ? `Rabais de ${dmMoney(disc)} : total ${dmMoney(sub + fee - disc)}` : 'Rabais retiré');
+      log('statut', disc ? `Rabais de ${dmMoney(disc)} sur la commande #${o.ref} (${o.name})` : `Rabais retiré sur la commande #${o.ref}`); } catch (err) { toast('Erreur : rabais non enregistré.'); }
+  });
+  el('orders').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-disc]')) e.target.blur(); });
 
   // ---------- Parfums ----------
   el('pf-fam').innerHTML = Object.entries(FAMILLES).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('');
@@ -368,9 +738,10 @@
     if (pr) {
       const p = perfumes.find(x => x.id === pr.dataset.price), v = Math.round(Number(pr.value) * 2) / 2;
       if (!p || !(v > 0)) { pr.value = p ? p.price : ''; return; }
-      await DB.savePerfume({ ...p, price: v }); toast(`${p.name} : ${dmMoney(v)}`);
+      if (v === p.price) return;
+      await DB.savePerfume({ ...p, price: v }); toast(`${p.name} : ${dmMoney(v)}`); log('prix', `Prix de ${p.brand} ${p.name} : ${dmMoney(p.price)} → ${dmMoney(v)}`);
     }
-    if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en stock' : 'rupture de stock'}`); }
+    if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en stock' : 'rupture de stock'}`); log('prix', `${p.brand} ${p.name} : ${st.checked ? 'remis en stock' : 'mis en rupture'}`); }
   });
   el('plist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-price]')) e.target.blur(); });
   el('plist').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openModal(perfumes.find(x => x.id === b.dataset.edit)); });
@@ -393,31 +764,32 @@
   const closeModal = () => { el('modal').hidden = true; };
   el('pf-cancel').onclick = closeModal;
   el('modal').addEventListener('click', e => { if (e.target === el('modal')) closeModal(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !el('modal').hidden) closeModal(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!el('modal').hidden) closeModal(); el('gmodal').hidden = true; } });
   el('pf-save').onclick = async () => {
     const brand = el('pf-brand').value.trim(), name = el('pf-name').value.trim(), price = Math.round(Number(el('pf-price').value) * 2) / 2;
     if (!brand || !name || !(price > 0)) { el('pf-err').textContent = 'Il faut au moins la marque, le nom et un prix.'; return; }
     const p = { ...(editing || {}), brand, name, price, genre: el('pf-genre').value, famille: el('pf-fam').value, notes: el('pf-notes').value.trim(),
       pop: Math.max(1, Math.min(10, Number(el('pf-pop').value) || 5)), stock: el('pf-stock').checked, nouveau: el('pf-new').checked, photo: photo || null };
     el('pf-save').disabled = true;
-    try { await DB.savePerfume(p); toast(editing ? 'Parfum modifié' : `${name} ajouté au site`); closeModal(); }
+    try { await DB.savePerfume(p); toast(editing ? 'Parfum modifié' : `${name} ajouté au site`);
+      log('parfum', editing ? `${brand} ${name} modifié${editing.price !== price ? ` (prix ${dmMoney(editing.price)} → ${dmMoney(price)})` : ''}` : `${brand} ${name} ajouté au catalogue à ${dmMoney(price)}`); closeModal(); }
     catch (err) { el('pf-err').textContent = "Pas enregistré : vérifie la connexion (ou une photo trop lourde)."; }
     el('pf-save').disabled = false;
   };
   el('pf-del').onclick = async () => {
     const b = el('pf-del');
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Confirmer la suppression'; return; }
-    await DB.deletePerfume(editing.id); toast(`${editing.name} supprimé du site`); closeModal();
+    await DB.deletePerfume(editing.id); toast(`${editing.name} supprimé du site`); log('parfum', `${editing.brand} ${editing.name} retiré du catalogue`); closeModal();
   };
 
   // ---------- Réglages ----------
   function fillSettings(){
     if (document.activeElement && document.activeElement.closest('#settings')) return;
-    el('st-fee').value = settings.deliveryFee; el('st-free').value = settings.freeFrom; el('st-zone').value = settings.zone; el('st-pick').value = settings.pickup; el('st-delay').value = settings.delay;
+    el('st-fee').value = settings.deliveryFee; el('st-free').value = settings.freeFrom; el('st-zone').value = settings.zone; el('st-pick').value = settings.pickup; el('st-delay').value = settings.delay; el('st-ml').value = settings.mlPerDecant || 10.5; el('st-low').value = settings.lowStock ?? 30;
   }
   el('settings').onsubmit = async e => {
     e.preventDefault();
-    await DB.saveSettings({ deliveryFee: Math.max(0, Number(el('st-fee').value) || 0), freeFrom: Math.max(0, Number(el('st-free').value) || 0),
+    await DB.saveSettings({ ...settings, mlPerDecant: Math.min(20, Math.max(5, Number(el('st-ml').value) || 10.5)), lowStock: Math.max(0, Number(el('st-low').value) || 0), deliveryFee: Math.max(0, Number(el('st-fee').value) || 0), freeFrom: Math.max(0, Number(el('st-free').value) || 0),
       zone: el('st-zone').value.trim() || DM_SETTINGS_DEFAULT.zone, pickup: el('st-pick').value.trim() || DM_SETTINGS_DEFAULT.pickup, delay: el('st-delay').value.trim() || '24 h' });
     toast('Réglages enregistrés : le site est à jour');
   };
