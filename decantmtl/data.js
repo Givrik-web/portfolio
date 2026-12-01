@@ -56,18 +56,37 @@ function dmSeedGestion(perfumes){
     ['Baccarat Rouge 540', 70, 265, 40], ['Sauvage Eau de Parfum', 100, 120, 30], ['Y Eau de Parfum', 100, 120, 26], ['Eros', 100, 85, 20], ['Aventus', 50, 175, 14]
   ].map(([n, ml, cost, d], i) => ({ id: 'a' + i, perfumeId: P(n).id, brand: P(n).brand, name: P(n).name, ml, cost, supplier: i % 3 ? 'Sephora' : 'Hudson’s Bay', date: day(d) }));
   const best = ['Sauvage Eau de Parfum', 'Baccarat Rouge 540', 'Aventus', 'Eros', 'Bleu de Chanel Eau de Parfum', 'Layton', 'Libre', 'La Vie est Belle', 'Ombré Leather', 'Y Eau de Parfum'];
-  const ventes = [];
+  const ventes = [], CLIENTS = ['Karim B.', 'Sarah L.', 'Mamadou D.', 'Jessica T.', 'Olivier P.', 'Fatou S.', 'Kevin N.', 'Amélie R.'];
   for (let i = 0; i < 70; i++) {
     const d = Math.floor(rnd() * 115) + 1, k = 1 + Math.floor(rnd() * 2), items = [];
     for (let j = 0; j < k; j++) { const p = P(best[Math.floor(Math.pow(rnd(), 1.6) * best.length)]); const ex = items.find(x => x.perfumeId === p.id); if (ex) ex.qty++; else items.push({ perfumeId: p.id, brand: p.brand, name: p.name, qty: 1, price: p.price }); }
     const sub = items.reduce((s, x) => s + x.qty * x.price, 0), discount = rnd() < .22 ? (sub >= 60 ? 10 : 5) : 0;
-    ventes.push({ id: 's' + i, date: day(d), channel: rnd() < .7 ? 'Instagram' : 'En personne', client: '', items, discount, total: sub - discount, note: '' });
+    const who = rnd() < .55 ? CLIENTS[Math.floor(rnd() * CLIENTS.length)] : '';
+    ventes.push({ id: 's' + i, date: day(d), channel: rnd() < .7 ? 'Instagram' : 'En personne', client: who, items, discount, total: sub - discount, note: '' });
   }
   const depenses = [
     ['Flacons vides 10 ml (lot de 100)', 'Flacons et étiquettes', 65, 117], ['Étiquettes imprimées', 'Flacons et étiquettes', 28, 110], ['Seringues et entonnoirs', 'Matériel', 19, 109],
     ['Flacons vides 10 ml (lot de 100)', 'Flacons et étiquettes', 65, 50], ['Pub Instagram', 'Publicité', 40, 35], ['Essence livraisons', 'Livraison', 30, 12]
   ].map(([note, category, amount, d], i) => ({ id: 'e' + i, note, category, amount, date: day(d) }));
   return { achats, ventes, depenses };
+}
+/* ---------- Commandes du site : exemples pour la démo ---------- */
+function dmSeedOrders(perfumes){
+  const P = n => perfumes.find(p => p.name === n) || perfumes[0], h = x => Date.now() - x * 36e5;
+  const mk = (ref, name, phone, contact, mode, list, status, hrs, extra = {}) => {
+    const items = list.map(([n, qty]) => { const p = P(n); return { id: p.id, brand: p.brand, name: p.name, price: p.price, qty }; });
+    const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0), deliveryFee = mode === 'livraison' && subtotal < 60 ? 5 : 0;
+    return { id: 'o' + ref, ref, name, phone, email: '', insta: extra.insta || '', contact, mode, address: mode === 'livraison' ? (extra.addr || '') : '', note: extra.note || '',
+      items, subtotal, deliveryFee, total: subtotal + deliveryFee, status, createdAt: h(hrs) };
+  };
+  return [
+    mk('K7QF', 'Karim Benali', '514 555-0142', 'texto', 'livraison', [['Aventus', 1], ['Sauvage Eau de Parfum', 1]], 'nouvelle', 1.5, { addr: '4521 rue Saint-Denis, app. 3, H2J 2L4', note: 'Dispo après 18 h' }),
+    mk('P2MX', 'Sarah Lemieux', '438 555-0198', 'instagram', 'ramassage', [['Libre', 1], ['La Vie est Belle', 1], ['Baccarat Rouge 540', 1]], 'nouvelle', 5, { insta: '@sarah.lmx' }),
+    mk('D9TA', 'Mamadou Diallo', '514 555-0107', 'appel', 'ramassage', [['Layton', 1]], 'contactee', 26),
+    mk('R4LB', 'Jessica Tremblay', '450 555-0163', 'texto', 'livraison', [['Miss Dior Eau de Parfum', 2]], 'confirmee', 48, { addr: '1200 boul. de Maisonneuve O, H3A 0A1' }),
+    mk('H8VC', 'Olivier Pelletier', '514 555-0119', 'texto', 'ramassage', [['Bleu de Chanel Eau de Parfum', 1], ['Eros', 1]], 'remise', 96),
+    mk('W3NE', 'Fatou Sow', '438 555-0175', 'instagram', 'livraison', [['Baccarat Rouge 540', 1]], 'remise', 170, { insta: '@fatou.sow', addr: '88 rue Jarry E, H2P 1T1' })
+  ];
 }
 const DM_SETTINGS_DEFAULT = {
   deliveryFee: 5,           // frais de livraison à Montréal
@@ -145,6 +164,7 @@ window.DB = (() => {
     if (!localStorage.getItem(K.p)) localStorage.setItem(K.p, JSON.stringify(DM_SEED.map((p, i) => ({ ...p, id: 'p' + (i + 1), createdAt: Date.now() - (DM_SEED.length - i) * 864e5 }))));
     const watch = (k, d, cb) => { cb(read(k, d)); const h = e => { if (e.key === k) cb(read(k, d)); }; addEventListener('storage', h); return () => removeEventListener('storage', h); };
     let authCb = null;
+    if (!localStorage.getItem(K.o)) localStorage.setItem(K.o, JSON.stringify(dmSeedOrders(read(K.p, []))));
     if (!localStorage.getItem('dm-ventes')) { const g = dmSeedGestion(read(K.p, [])); localStorage.setItem('dm-achats', JSON.stringify(g.achats)); localStorage.setItem('dm-ventes', JSON.stringify(g.ventes)); localStorage.setItem('dm-depenses', JSON.stringify(g.depenses)); }
     return {
       demo: true,

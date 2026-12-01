@@ -2,221 +2,317 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Espace équipe — DecantMTL</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#16110e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#ffffff;--soft:#f7f5f1;--soft2:#efebe4;--ink:#141414;--muted:#6f6a63;--line:#e7e2da;--gold:#b39265;--gold-d:#8a6c45;--ok:#2f7a4f;--err:#b3403a;--blue:#2f5f8a;--serif:'Bodoni Moda',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+  :root{
+    --bg:#f5efe6;--paper:#fffcf7;--soft:#efe6d9;--soft2:#e6d9c6;--ink:#16110e;--ink2:#2a211c;--muted:#6c6158;--line:#e6dacb;
+    --wine:#6d1f33;--wine-d:#4f1424;--wine-l:#f5e3e6;--gold:#c29b5f;--gold-d:#8f6a37;--gold-l:#f4e8d3;
+    --ok:#2f7a4f;--ok-l:#e1efe6;--err:#b3403a;--err-l:#fbe9e7;--blue:#2f5f8a;--blue-l:#e3ecf5;
+    --serif:'Bodoni Moda',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--r:16px
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:var(--sans);background:var(--soft);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
   button{font:inherit;color:inherit;cursor:pointer}
   a{color:inherit}
   h1,h2,h3{font-family:var(--serif);font-weight:500}
+  svg.i{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .logo{display:inline-flex;align-items:baseline;gap:7px;text-decoration:none}
   .logo b{font-family:var(--serif);font-weight:500;font-size:1.4rem;letter-spacing:.14em}
-  .logo span{font-size:.62rem;font-weight:700;letter-spacing:.32em;color:var(--gold-d)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;padding:11px 20px;border-radius:50px;background:var(--ink);color:#fff;border:1px solid var(--ink);font-weight:600;font-size:.88rem;transition:transform .15s var(--ease)}
+  .logo span{font-size:.62rem;font-weight:700;letter-spacing:.32em;color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap;padding:11px 18px;border-radius:12px;background:var(--ink);color:#fff;border:1px solid var(--ink);font-weight:700;font-size:.88rem;transition:transform .15s var(--ease),background .2s var(--ease)}
+  .btn:hover{background:var(--wine);border-color:var(--wine)}
   .btn:active{transform:scale(.97)}
-  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-  .btn.ghost:hover{border-color:var(--ink)}
-  .btn.sm{padding:7px 13px;font-size:.8rem}
-  .btn.danger{background:#fff;color:var(--err);border-color:#e9c9c6}
+  .btn.wine{background:var(--wine);border-color:var(--wine)}
+  .btn.wine:hover{background:var(--wine-d)}
+  .btn.ok{background:var(--ok);border-color:var(--ok)}
+  .btn.ok:hover{background:#25633f}
+  .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);background:var(--paper)}
+  .btn.sm{padding:8px 12px;font-size:.8rem;border-radius:10px}
+  .btn.danger{background:var(--paper);color:var(--err);border-color:#ecc9c5}
   .btn.danger.sure{background:var(--err);color:#fff;border-color:var(--err)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
   input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.93rem;background:#fff;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
-  label{font-size:.76rem;font-weight:600;letter-spacing:.03em;display:grid;gap:6px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-l)}
+  label{font-size:.78rem;font-weight:700;display:grid;gap:6px}
+  label small{font-weight:500;color:var(--muted)}
+  .muted{color:var(--muted);font-size:.86rem}
 
-  /* Connexion */
-  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
-  .login form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;width:min(400px,100%);display:grid;gap:14px}
-  .login h1{font-size:1.8rem;margin-top:4px}
-  .login p{color:var(--muted);font-size:.88rem}
-  .demo{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--muted)}
+  /* ---------- Connexion ---------- */
+  .login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .login-art{background:radial-gradient(circle at 30% 30%,#8a2a42,var(--wine) 40%,var(--wine-d) 75%,#2a0b14);color:#f6e8ea;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+  .login-art h2{font-size:clamp(2.2rem,4vw,3.4rem);color:#fff;line-height:1.05;max-width:420px}
+  .login-art ul{list-style:none;display:grid;gap:10px;margin-top:24px;font-size:.95rem}
+  .login-art li::before{content:"✦";color:var(--gold);margin-right:10px}
+  .login-box{display:grid;place-items:center;padding:24px}
+  .login form{width:min(380px,100%);display:grid;gap:14px}
+  .login h1{font-size:2rem}
+  .demo{background:var(--gold-l);color:var(--gold-d);border-radius:10px;padding:10px 12px;font-size:.84rem;font-weight:600}
   .err{color:var(--err);font-size:.85rem;min-height:1.1em}
 
-  /* Application */
-  .app{display:none}
-  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:14px;padding:12px 22px;max-width:1100px;margin:auto}
-  .bar .tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
-  .spacer{flex:1}
-  .live{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
-  .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.6s infinite}
+  /* ---------- Application ---------- */
+  .app{display:none;min-height:100vh}
+  .side{position:fixed;left:0;top:0;bottom:0;width:232px;background:var(--ink);color:#d9ccba;display:flex;flex-direction:column;padding:22px 14px;z-index:30}
+  .side .logo{color:#fff;padding:0 10px 22px}
+  .side nav{display:grid;gap:4px}
+  .nav-btn{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:12px 12px;font-size:.92rem;font-weight:600;color:#cbbda9;text-align:left;position:relative;transition:background .2s var(--ease),color .2s var(--ease)}
+  .nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-btn[aria-selected="true"]{background:var(--wine);color:#fff}
+  .nav-btn .n{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--ink);font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 6px}
+  .side .foot{margin-top:auto;display:grid;gap:4px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+  .side .foot .nav-btn{font-size:.84rem;padding:10px 12px}
+  .live{display:flex;align-items:center;gap:8px;font-size:.76rem;color:#9d8f7d;padding:8px 12px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#5fc28a;animation:blink 1.6s infinite}
   @keyframes blink{50%{opacity:.3}}
-  .tabs{display:flex;gap:4px;max-width:1100px;margin:auto;padding:0 18px;overflow-x:auto}
-  .tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font-size:.9rem;font-weight:600;color:var(--muted);white-space:nowrap}
-  .tab[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
-  .tab .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font-size:.7rem;margin-left:6px;padding:0 5px}
-  main{max-width:1100px;margin:auto;padding:22px}
+  .main{margin-left:232px;min-width:0}
+  .top{display:flex;align-items:center;gap:14px;padding:26px 32px 6px;max-width:1180px}
+  .top h1{font-size:2.2rem;line-height:1.05}
+  .top p{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .top .spacer{flex:1}
+  .top .mlogo{display:none}
+  main{padding:18px 32px 60px;max-width:1180px}
   .panel[hidden]{display:none}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .stat b{display:block;font-family:var(--serif);font-size:1.8rem;font-weight:500;line-height:1.1}
-  .stat small{color:var(--muted);font-size:.78rem}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-  .chip{padding:7px 14px;border-radius:50px;border:1px solid var(--line);background:#fff;font-size:.82rem}
-  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  /* Commandes */
-  .orders{display:grid;gap:12px}
-  .order{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px 20px}
-  .order.s-nouvelle{border-left-color:var(--gold)}
-  .order.s-contactee{border-left-color:var(--blue)}
-  .order.s-confirmee{border-left-color:var(--ink)}
-  .order.s-remise{border-left-color:var(--ok);opacity:.7}
-  .order.s-annulee{border-left-color:var(--err);opacity:.55}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+  .card h3{font-size:1.3rem;margin-bottom:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .card h3 small{font-family:var(--sans);font-size:.76rem;color:var(--muted);font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .wide{grid-column:1/-1}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{padding:8px 14px;border-radius:50px;border:1px solid var(--line);background:var(--paper);font-size:.83rem;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip .c{background:var(--soft);color:var(--ink);border-radius:10px;padding:0 7px;font-size:.72rem}
+  .chip[aria-pressed="true"] .c{background:var(--gold);color:var(--ink)}
+  .empty{background:var(--paper);border:1px dashed var(--soft2);border-radius:var(--r);padding:44px 20px;text-align:center;color:var(--muted)}
+  .help{display:flex;gap:10px;align-items:flex-start;background:var(--gold-l);color:#6b4e25;border-radius:12px;padding:11px 14px;font-size:.85rem;margin-bottom:16px}
+  .help b{color:var(--ink)}
+
+  /* ---------- Accueil ---------- */
+  .todo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  .td{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);padding:18px;border:0;text-align:left;transition:transform .2s var(--ease)}
+  .td:hover{transform:translateY(-2px)}
+  .td b{font-family:var(--serif);font-size:2.3rem;font-weight:500;line-height:1}
+  .td span{font-size:.88rem;font-weight:600}
+  .td em{font-style:normal;font-size:.78rem;font-weight:700;margin-top:auto;opacity:.85}
+  .td.t1{background:var(--wine);color:#fff}
+  .td.t2{background:var(--gold);color:var(--ink)}
+  .td.t3{background:var(--ink);color:#fff}
+  .td.t4{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+  .td.zero{opacity:.55}
+  .sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+  .sec-title h2{font-size:1.6rem}
+  .sec-title .chips{margin:0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--soft2))}
+  .kpi small{font-size:.76rem;font-weight:700;color:var(--muted)}
+  .kpi b{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1}
+  .kpi span{font-size:.76rem;color:var(--muted)}
+  .kpi .up{color:var(--ok);font-weight:800}.kpi .down{color:var(--err);font-weight:800}
+  .kpi.pos b{color:var(--ok)}.kpi.neg b{color:var(--err)}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+  .quick button{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:.88rem;text-align:left}
+  .quick button:hover{border-color:var(--wine);color:var(--wine)}
+  .quick i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;background:var(--wine-l);color:var(--wine)}
+  .quick button:nth-child(2) i{background:var(--blue-l);color:var(--blue)}
+  .quick button:nth-child(3) i{background:var(--err-l);color:var(--err)}
+  .quick button:nth-child(4) i{background:var(--gold-l);color:var(--gold-d)}
+  .bars{list-style:none;display:grid;gap:12px}
+  .bars li{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto;gap:12px;align-items:center}
+  .bars b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bars small{display:block;font-size:.74rem;color:var(--muted)}
+  .bars .tb{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+  .bars .tb i{display:block;height:100%;border-radius:5px;background:var(--c,var(--wine))}
+  .bars em{font-style:normal;font-weight:800;font-size:.88rem;text-align:right}
+  .clients{list-style:none;display:grid;gap:10px}
+  .clients li{display:flex;align-items:center;gap:12px}
+  .av{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;background:var(--c,var(--wine))}
+  .clients div{flex:1;min-width:0}
+  .clients b{display:block;font-size:.9rem}
+  .clients small{font-size:.76rem;color:var(--muted)}
+  .clients em{font-style:normal;font-weight:800}
+  .value{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .value div{background:var(--bg);border-radius:12px;padding:14px}
+  .value b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500}
+  .value small{font-size:.76rem;color:var(--muted);font-weight:600}
+  .legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:-6px 0 6px;font-weight:600}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .legend .in{background:var(--wine)}.legend .out{background:var(--gold)}
+  .mchart{display:flex;gap:6px;align-items:stretch;padding-top:22px}
+  .mc{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
+  .mc-bars{height:170px;width:100%;display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
+  .mb{width:min(34px,40%);border-radius:6px 6px 0 0;position:relative}
+  .mb.in{background:var(--wine)}.mb.out{background:var(--gold)}
+  .mb span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted);padding-bottom:3px;white-space:nowrap}
+  .mc b{font-size:.8rem;margin-top:4px}
+  .mc small{font-size:.72rem;font-weight:800}.mc small.p{color:var(--ok)}.mc small.n{color:var(--err)}
+
+  /* ---------- Commandes ---------- */
+  .orders{display:grid;gap:14px}
+  .order{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
   .order.flash{animation:flash 1s 3}
   @keyframes flash{50%{box-shadow:0 0 0 3px var(--gold)}}
-  .o-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .o-top b{font-size:1.05rem}
-  .o-top .ref{font-family:var(--serif);color:var(--gold-d)}
-  .o-top time{color:var(--muted);font-size:.8rem}
-  .st-badge{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:50px;background:var(--soft2)}
-  .o-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);margin-top:6px}
-  .o-meta a{color:var(--ink);font-weight:600}
-  .o-items{margin-top:10px;font-size:.88rem;display:grid;gap:3px}
-  .o-items div{display:flex;justify-content:space-between;gap:12px;max-width:440px}
-  .o-items .t{border-top:1px solid var(--line);padding-top:6px;margin-top:4px;font-weight:700}
-  .o-note{margin-top:8px;font-size:.85rem;background:var(--soft);border-radius:8px;padding:8px 10px}
-  .o-act{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
-  .o-act select{padding:9px 12px;font-size:.86rem}
-  .o-act .row{display:flex;gap:6px}
-  .o-act .row .btn{flex:1}
-  .empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:44px 20px;text-align:center;color:var(--muted)}
+  .o-head{display:flex;align-items:center;gap:12px;padding:16px 18px;flex-wrap:wrap}
+  .o-head .av{flex:0 0 42px;height:42px}
+  .o-head .who{flex:1;min-width:0}
+  .o-head .who b{font-size:1.05rem;display:block}
+  .o-head .who small{color:var(--muted);font-size:.8rem}
+  .o-head .sum{text-align:right}
+  .o-head .sum b{font-family:var(--serif);font-size:1.5rem;font-weight:500;display:block;line-height:1}
+  .o-head .sum small{font-size:.76rem;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 18px 14px}
+  .steps div{font-size:.7rem;font-weight:700;color:var(--muted);display:grid;gap:6px}
+  .steps div::before{content:"";height:5px;border-radius:3px;background:var(--soft)}
+  .steps div.on{color:var(--ink)}
+  .steps div.on::before{background:var(--wine)}
+  .steps.done div::before{background:var(--ok)}
+  .steps.cancel div::before{background:#e5c3bf}
+  .o-body{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:14px 18px;border-top:1px solid var(--line);background:#fffaf3}
+  .o-items{font-size:.88rem;display:grid;gap:4px}
+  .o-items div{display:flex;justify-content:space-between;gap:12px}
+  .o-items .t{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-weight:800}
+  .o-info{display:grid;gap:7px;font-size:.86rem;align-content:start}
+  .o-info > span{display:flex;gap:8px;align-items:flex-start}
+  .o-info svg.i{width:17px;height:17px;flex-basis:17px;color:var(--muted);margin-top:1px}
+  .o-note{background:var(--gold-l);border-radius:8px;padding:8px 10px;font-size:.84rem}
+  .o-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  .o-act .next{flex:1 1 220px}
+  .o-act .btn.ghost{flex:0 0 auto}
+  .o-more{border-top:1px solid var(--line);padding:0 18px}
+  .o-more summary{cursor:pointer;list-style:none;font-size:.8rem;font-weight:700;color:var(--muted);padding:11px 0}
+  .o-more summary::-webkit-details-marker{display:none}
+  .o-more summary::before{content:"＋ "}
+  .o-more[open] summary::before{content:"－ "}
+  .o-more .in{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding-bottom:14px}
+  .o-more label{flex:0 0 150px}
+  .price-in{position:relative;display:block}
+  .price-in input{padding:9px 26px 9px 12px;text-align:right;font-weight:700}
+  .price-in::after{content:"$";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
+  .st-pill{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:50px}
+  .s-nouvelle{background:var(--wine-l);color:var(--wine)}.s-contactee{background:var(--blue-l);color:var(--blue)}.s-confirmee{background:var(--gold-l);color:var(--gold-d)}.s-remise{background:var(--ok-l);color:var(--ok)}.s-annulee{background:var(--err-l);color:var(--err)}
 
-  /* Parfums */
-  .p-tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-  .p-tools input{flex:1;min-width:200px;border-radius:50px;padding:11px 16px}
+  /* ---------- Parfums & stock ---------- */
+  .p-tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .p-tools input{flex:1;min-width:200px;border-radius:12px}
   .plist{display:grid;gap:8px}
-  .prow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:52px 1fr 110px auto auto;gap:14px;align-items:center}
-  .prow .th{width:52px;height:64px;border-radius:9px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+  .prow{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1.2fr) 100px auto auto;gap:16px;align-items:center}
+  .prow.out{background:#f8f1ea}
+  .prow .th{width:52px;height:64px;border-radius:10px;background:var(--tint,var(--soft));display:grid;place-items:center;overflow:hidden}
   .prow .th .vial{width:58%}
   .prow .th .photo{width:100%;height:100%;object-fit:cover}
-  .prow .nm small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .prow .nm b{font-family:var(--serif);font-weight:500;font-size:1.05rem}
-  .prow .nm span{display:block;font-size:.78rem;color:var(--muted)}
-  .price-in{position:relative}
-  .price-in input{padding:9px 26px 9px 12px;text-align:right;font-weight:600}
-  .price-in::after{content:"$";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
-  .price-in input.saved{border-color:var(--ok)}
-  .toggle{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer}
+  .prow .nm small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+  .prow .nm b{font-family:var(--serif);font-weight:500;font-size:1.08rem;display:block;line-height:1.2}
+  .prow .nm span{display:block;font-size:.76rem;color:var(--muted)}
+  .lvl{display:grid;gap:5px;font-size:.78rem}
+  .lvl .bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+  .lvl .bar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+  .lvl.low .bar i{background:var(--gold)}.lvl.empty .bar i{background:var(--err)}
+  .lvl b{font-weight:800}
+  .lvl .mg{color:var(--muted)}
+  .lvl .mg em{font-style:normal;font-weight:800;color:var(--ok)}
+  .lvl .mg em.w{color:var(--gold-d)}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer}
   .toggle input{position:absolute;opacity:0;width:1px;height:1px}
-  .toggle .sw{width:38px;height:22px;border-radius:11px;background:#d8d2c8;position:relative;transition:background .2s var(--ease);flex:0 0 38px}
-  .toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+  .toggle .sw{width:40px;height:24px;border-radius:12px;background:#d6c9b7;position:relative;transition:background .2s var(--ease);flex:0 0 40px}
+  .toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.2)}
   .toggle input:checked + .sw{background:var(--ok)}
   .toggle input:checked + .sw::after{transform:translateX(16px)}
   .toggle input:focus-visible + .sw{outline:2px solid var(--gold);outline-offset:2px}
 
-  /* Fenêtre parfum */
-  .modal{position:fixed;inset:0;background:rgba(20,20,20,.4);z-index:50;display:grid;place-items:center;padding:16px}
+  /* ---------- Argent ---------- */
+  .subnav{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;overflow-x:auto;margin-bottom:16px;max-width:100%}
+  .subnav button{border:0;background:none;padding:9px 15px;border-radius:10px;font-size:.86rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .subnav button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .m-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .m-add{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+  .card .tbl-wrap{border:0;border-radius:0;background:none}
+  .tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .tbl th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:last-child{text-align:right}
+  .tbl small{display:block;font-size:.72rem;color:var(--muted)}
+  .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:50px;background:var(--soft);white-space:nowrap}
+  .pill.site{background:var(--wine);color:#fff}.pill.ig{background:var(--wine-l);color:var(--wine)}.pill.ok{background:var(--ok-l);color:var(--ok)}.pill.warn{background:var(--gold-l);color:var(--gold-d)}
+  .vide{color:var(--err)!important;font-weight:800}
+  .histo{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px 14px}
+  .histo h4{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .ev{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:baseline;padding:7px 0;font-size:.88rem;border-bottom:1px solid var(--soft)}
+  .ev i{width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
+  .ev time{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .t-commande i{background:var(--wine)}.t-vente i{background:var(--ok)}.t-achat i{background:var(--blue)}.t-depense i{background:var(--err)}.t-statut i{background:var(--ink)}.t-prix i,.t-parfum i{background:var(--gold)}
+
+  /* ---------- Réglages ---------- */
+  .settings{display:grid;gap:14px;max-width:680px}
+  .settings .card{display:grid;gap:14px}
+  .settings .card h3{margin:0}
+  .settings .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* ---------- Fenêtres ---------- */
+  .modal{position:fixed;inset:0;background:rgba(22,17,14,.5);z-index:50;display:grid;place-items:center;padding:16px}
   .modal[hidden]{display:none}
-  .sheet{background:#fff;border-radius:18px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:24px}
-  .sheet h2{font-size:1.7rem;margin-bottom:14px}
+  .sheet{background:var(--paper);border-radius:20px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:24px}
+  .sheet h2{font-size:1.8rem;margin-bottom:14px}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .form .full{grid-column:1/-1}
-  .preview{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:12px;padding:12px}
+  .preview{display:flex;gap:16px;align-items:center;background:var(--bg);border-radius:12px;padding:12px}
   .preview .pv{width:84px;height:104px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 84px}
   .preview .pv .vial{width:58%}
   .preview .pv .photo{width:100%;height:100%;object-fit:cover}
   .preview small{color:var(--muted);font-size:.8rem}
   .sheet-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-
-  /* Réglages */
-  .settings{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;max-width:620px;display:grid;gap:14px}
-  .settings .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .settings p{color:var(--muted);font-size:.85rem}
-
-
-  /* Gestion */
-  .g-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-  .g-nav{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:50px;padding:4px;overflow-x:auto;max-width:100%}
-  .g-nav button{border:0;background:none;padding:8px 15px;border-radius:50px;font-size:.84rem;font-weight:600;color:var(--muted);white-space:nowrap}
-  .g-nav button[aria-selected="true"]{background:var(--ink);color:#fff}
-  .g-add{display:flex;gap:6px;flex-wrap:wrap}
-  .g-period{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px;align-content:start}
-  .kpi small{font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
-  .kpi b{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.1}
-  .kpi span{font-size:.76rem;color:var(--muted)}
-  .kpi.pos b{color:var(--ok)}.kpi.neg b{color:var(--err)}
-  .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .g-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
-  .g-card.wide{grid-column:1/-1}
-  .g-card h3{font-size:1.25rem;margin-bottom:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .g-card h3 small{font-family:var(--sans);font-size:.74rem;color:var(--muted);font-weight:500}
-  .legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:-4px 0 6px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .legend .in{background:#141414}.legend .out{background:#c9b08a}
-  .mchart{display:flex;gap:6px;align-items:stretch;padding-top:22px}
-  .mc{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
-  .mc-bars{height:170px;width:100%;display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
-  .mb{width:min(34px,40%);border-radius:4px 4px 0 0;position:relative}
-  .mb.in{background:#141414}.mb.out{background:#c9b08a}
-  .mb span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted);padding-bottom:3px;white-space:nowrap}
-  .mc b{font-size:.8rem;margin-top:4px}
-  .mc small{font-size:.72rem;font-weight:700}.mc small.p{color:var(--ok)}.mc small.n{color:var(--err)}
-  .top,.low{list-style:none;display:grid;gap:10px}
-  .top li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 28px;gap:10px;align-items:center}
-  .top li b,.low li b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .top li small,.low li small,.tbl small{display:block;font-size:.72rem;color:var(--muted)}
-  .top .tb{height:8px;border-radius:4px;background:var(--soft2);overflow:hidden}
-  .top .tb i{display:block;height:100%;background:var(--gold);border-radius:4px}
-  .top em{font-style:normal;font-weight:700;text-align:right}
-  .low li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
-  .low li:last-child{border:0;padding:0}
-  .low li > span{font-size:.8rem;font-weight:600;white-space:nowrap;color:var(--gold-d)}
-  .vide{color:var(--err)!important;font-weight:700}
-  .muted{color:var(--muted);font-size:.85rem}
-  .g-help{margin-bottom:12px}
-  .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
-  .g-card .tbl-wrap{border:0;border-radius:0}
-  .tbl{width:100%;border-collapse:collapse;font-size:.86rem}
-  .tbl th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-  .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .tbl tr:last-child td{border-bottom:0}
-  .tbl td:last-child{text-align:right}
-  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:50px;background:var(--soft2);white-space:nowrap}
-  .pill.site{background:#141414;color:#fff}.pill.ok{background:#e3f0e8;color:var(--ok)}.pill.warn{background:#f6e6d6;color:#9a5a1e}
-  .histo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px}
-  .histo h4{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
-  .ev{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:baseline;padding:7px 0;font-size:.88rem;border-bottom:1px solid var(--soft2)}
-  .ev i{width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
-  .ev time{font-size:.75rem;color:var(--muted);white-space:nowrap}
-  .t-commande i{background:var(--gold)}.t-vente i{background:var(--ok)}.t-achat i{background:var(--blue)}.t-depense i{background:var(--err)}.t-statut i{background:var(--ink)}
   .sl{display:grid;grid-template-columns:1fr 64px 86px 38px;gap:6px;margin-bottom:6px;align-items:center}
-  .sl.head span{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.05em}
+  .sl.head span{font-size:.7rem;font-weight:800;color:var(--muted)}
   .sl input,.sl select{padding:9px 10px}
   .sl .sl-x{padding:8px 0}
   .vt{display:grid;align-content:end;justify-items:end}
   .vt small{font-size:.72rem;color:var(--muted)}
   .vt b{font-family:var(--serif);font-size:1.8rem;font-weight:500}
-  .o-disc{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
-  .o-disc .price-in{flex:1}
-  .o-disc input{padding:7px 24px 7px 10px;font-size:.85rem}
 
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:50px;font-size:.88rem;font-weight:600;z-index:60;transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center;visibility:hidden}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:50px;font-size:.88rem;font-weight:700;z-index:60;transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center;visibility:hidden}
   .toast.on{transform:translate(-50%,0);visibility:visible}
 
-  @media (max-width:760px){
-    .bar{padding:10px 14px;gap:8px}.bar .tag,.bar .live,.bar .site{display:none}
-    .bar .btn.sm{padding:7px 10px}
-    .bar #sound{display:none}
-    main{padding:14px}
-    .stats{grid-template-columns:1fr 1fr}
-    .order{grid-template-columns:1fr}
-    .o-act{min-width:0}
-    .prow{grid-template-columns:48px 1fr 92px;grid-template-areas:"th nm pr" "th st ed";row-gap:8px}
-    .prow .th{grid-area:th}.prow .nm{grid-area:nm}.prow .price-in{grid-area:pr}.prow .toggle{grid-area:st}.prow .ed{grid-area:ed;justify-self:end}
-    .form{grid-template-columns:1fr}
-    .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:1.5rem}
-    .g-grid{grid-template-columns:1fr}
-    .g-head{flex-direction:column;align-items:stretch}
-    .g-add .btn{flex:1}
+  @media (max-width:1050px){
+    .todo,.kpis,.quick{grid-template-columns:1fr 1fr}
+    .prow{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 92px;grid-template-areas:"th nm lv pr" "th nm st ed"}
+    .prow .th{grid-area:th}.prow .nm{grid-area:nm}.prow .lvl{grid-area:lv}.prow .price-in{grid-area:pr}.prow .toggle{grid-area:st}.prow .ed{grid-area:ed;justify-self:end}
+  }
+  @media (max-width:820px){
+    .login{grid-template-columns:1fr}
+    .login-art{padding:28px 24px}
+    .login-art ul{display:none}
+    .side{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
+    .side .logo,.side .foot{display:none}
+    .side nav{grid-template-columns:repeat(5,1fr);width:100%;gap:2px}
+    .nav-btn{flex-direction:column;gap:3px;padding:8px 2px;font-size:.66rem;text-align:center;border-radius:10px}
+    .nav-btn .n{position:absolute;top:3px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:.64rem}
+    .main{margin-left:0;padding-bottom:84px}
+    .top{padding:16px 16px 2px}
+    .top .mlogo{display:inline-flex}
+    .top h1{font-size:1.75rem}
+    .top-in{order:2;width:100%}
+    .top{flex-wrap:wrap}
+    main{padding:12px 16px 40px}
+    .grid2{grid-template-columns:1fr}
+    .todo{gap:8px}.td{padding:14px}.td b{font-size:1.9rem}
+    .kpis{gap:8px}.kpi{padding:14px}.kpi b{font-size:1.5rem}
+    .quick{gap:8px}.quick button{padding:11px;font-size:.82rem}
+    .o-body{grid-template-columns:1fr}
+    .o-head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"av who sum" "av pill sum";gap:4px 12px}
+    .o-head .av{grid-area:av}.o-head .who{grid-area:who}.o-head .sum{grid-area:sum}.o-head .st-pill{grid-area:pill;justify-self:start}
+    .o-act .next{flex:1 1 100%}.o-act .btn.ghost{flex:1 1 0}
+    .o-head .sum b{font-size:1.25rem}
+    .prow{grid-template-columns:48px minmax(0,1fr) 88px;grid-template-areas:"th nm pr" "lv lv lv" "st st ed";row-gap:10px}
+    .form,.settings .two{grid-template-columns:1fr}
+    .value{grid-template-columns:1fr 1fr}
     .tbl{font-size:.8rem}.tbl th,.tbl td{padding:9px 8px}
     .sl{grid-template-columns:1fr 54px 70px 34px}
     .tbl.stack thead{display:none}
@@ -224,11 +320,12 @@
     .tbl.stack tr:last-child{border:0}
     .tbl.stack td{border:0;padding:0;text-align:left}
     .tbl.stack td.m{order:1;flex:1;min-width:0}.tbl.stack td.t{order:2;font-size:1rem}
-    .tbl.stack td.x{order:3;flex:1 1 100%;color:var(--ink)}.tbl.stack td.x[data-l]::before{content:attr(data-l) " : ";color:var(--muted)}
+    .tbl.stack td.x{order:3;flex:1 1 100%}.tbl.stack td.x[data-l]::before{content:attr(data-l) " : ";color:var(--muted)}
     .tbl.stack td.x:empty{display:none}
     .tbl.stack td.d{order:4;flex:1;font-size:.76rem;color:var(--muted)}.tbl.stack td.a{order:5}
     .tbl.stack td.a:empty{display:none}
     .mc-bars{height:140px;gap:2px}.mb span{font-size:.6rem}.mc b{font-size:.72rem}.mc small{font-size:.64rem}
+    .toast{bottom:90px}
   }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -237,105 +334,131 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="ic-orders" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="ic-stock" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="5" rx="1.5"/><rect x="6" y="9" width="12" height="12.5" rx="3"/><path d="M9 14h6"/></symbol>
+  <symbol id="ic-money" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="ic-site" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ic-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="ic-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+</svg>
+
 <div class="login" id="login">
-  <form id="login-form">
-    <a class="logo"><b>DECANT</b><span>MTL</span></a>
-    <h1>Espace équipe</h1>
-    <p>Commandes, parfums, ventes et dépenses. Réservé à l'équipe DecantMTL.</p>
-    <div class="demo" id="demo-note" hidden>Version de démo : entre n'importe quel courriel et mot de passe.</div>
-    <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
-    <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
-    <div class="err" id="login-err"></div>
-    <button class="btn" type="submit">Se connecter</button>
-    <a href="index.html" style="text-align:center;font-size:.85rem;color:var(--muted)">← Voir le site</a>
-  </form>
+  <div class="login-art">
+    <a class="logo" href="index.html" style="color:#fff"><b>DECANT</b><span>MTL</span></a>
+    <div>
+      <h2>Ta boutique, simple à gérer.</h2>
+      <ul><li>Les commandes du site arrivent en direct</li><li>Prix et stock modifiables en un geste</li><li>Ventes, dépenses et profit calculés pour toi</li></ul>
+    </div>
+    <small style="opacity:.7">Espace réservé à l'équipe DecantMTL</small>
+  </div>
+  <div class="login-box">
+    <form id="login-form">
+      <h1>Connexion</h1>
+      <p class="muted">Entre ton courriel et ton mot de passe d'équipe.</p>
+      <div class="demo" id="demo-note" hidden>Version de démo : n'importe quel courriel et mot de passe fonctionnent.</div>
+      <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
+      <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
+      <div class="err" id="login-err"></div>
+      <button class="btn wine" type="submit" style="padding:14px">Se connecter</button>
+      <a href="index.html" style="text-align:center;font-size:.85rem;color:var(--muted)">← Retour au site</a>
+    </form>
+  </div>
 </div>
 
 <div class="app" id="app">
-  <header>
-    <div class="bar">
-      <a class="logo" href="index.html" title="Voir le site"><b>DECANT</b><span>MTL</span></a>
-      <span class="tag">Équipe</span>
-      <span class="spacer"></span>
+  <aside class="side">
+    <a class="logo" href="index.html" title="Voir le site"><b>DECANT</b><span>MTL</span></a>
+    <nav role="tablist" aria-label="Menu">
+      <button class="nav-btn" role="tab" data-tab="home" aria-selected="true"><svg class="i"><use href="#ic-home"/></svg>Accueil</button>
+      <button class="nav-btn" role="tab" data-tab="orders" aria-selected="false"><svg class="i"><use href="#ic-orders"/></svg>Commandes<span class="n" id="n-new" hidden>0</span></button>
+      <button class="nav-btn" role="tab" data-tab="stock" aria-selected="false"><svg class="i"><use href="#ic-stock"/></svg>Parfums</button>
+      <button class="nav-btn" role="tab" data-tab="money" aria-selected="false"><svg class="i"><use href="#ic-money"/></svg>Argent</button>
+      <button class="nav-btn" role="tab" data-tab="settings" aria-selected="false"><svg class="i"><use href="#ic-settings"/></svg>Réglages</button>
+    </nav>
+    <div class="foot">
       <span class="live"><i></i>En direct</span>
-      <button class="btn ghost sm" id="sound">🔔 Son activé</button>
-      <a class="btn ghost sm site" href="index.html">← Voir le site</a>
-      <button class="btn ghost sm" id="logout">Déconnexion</button>
+      <button class="nav-btn" id="sound"><svg class="i"><use href="#ic-bell"/></svg><span>Son activé</span></button>
+      <a class="nav-btn" href="index.html" style="text-decoration:none"><svg class="i"><use href="#ic-site"/></svg>Voir le site</a>
+      <button class="nav-btn" id="logout"><svg class="i"><use href="#ic-out"/></svg>Déconnexion</button>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="orders" aria-selected="true">Commandes<span class="n" id="n-new" hidden>0</span></button>
-      <button class="tab" role="tab" data-tab="gestion" aria-selected="false">Gestion</button>
-      <button class="tab" role="tab" data-tab="perfumes" aria-selected="false">Parfums</button>
-      <button class="tab" role="tab" data-tab="settings" aria-selected="false">Réglages</button>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="top-in"><h1 id="pg-title">Accueil</h1><p id="pg-sub"></p></div>
+      <span class="spacer"></span>
+      <a class="logo mlogo" href="index.html"><b>DECANT</b><span>MTL</span></a>
     </div>
-  </header>
+    <main>
+      <section class="panel" id="p-home"></section>
 
-  <main>
-    <section class="panel" id="p-orders">
-      <div class="stats">
-        <div class="stat"><b id="s-new">0</b><small>Nouvelles commandes</small></div>
-        <div class="stat"><b id="s-open">0</b><small>En cours</small></div>
-        <div class="stat"><b id="s-week">0 $</b><small>Ventes remises, 7 derniers jours</small></div>
-        <div class="stat"><b id="s-decants">0</b><small>Décants vendus, 7 derniers jours</small></div>
-      </div>
-      <div class="filters" id="o-filters">
-        <button class="chip" data-f="open" aria-pressed="true">À traiter</button>
-        <button class="chip" data-f="nouvelle" aria-pressed="false">Nouvelles</button>
-        <button class="chip" data-f="done" aria-pressed="false">Remises</button>
-        <button class="chip" data-f="annulee" aria-pressed="false">Annulées</button>
-        <button class="chip" data-f="all" aria-pressed="false">Toutes</button>
-      </div>
-      <div class="orders" id="orders"></div>
-    </section>
+      <section class="panel" id="p-orders" hidden>
+        <div class="chips" id="o-filters"></div>
+        <div class="orders" id="orders"></div>
+      </section>
 
-    <section class="panel" id="p-gestion" hidden>
-      <div class="g-head">
-        <div class="g-nav" id="g-nav" role="tablist" aria-label="Gestion">
-          <button data-g="dash" aria-selected="true">Tableau de bord</button>
-          <button data-g="ventes" aria-selected="false">Ventes</button>
-          <button data-g="achats" aria-selected="false">Achats</button>
-          <button data-g="depenses" aria-selected="false">Dépenses</button>
-          <button data-g="histo" aria-selected="false">Historique</button>
+      <section class="panel" id="p-stock" hidden>
+        <div class="p-tools">
+          <input type="search" id="p-q" placeholder="Chercher un parfum…" aria-label="Chercher un parfum">
+          <button class="btn wine" id="p-add">+ Ajouter un parfum</button>
         </div>
-        <div class="g-add" id="g-add">
-          <button class="btn sm" data-new="vente">+ Vente</button>
-          <button class="btn ghost sm" data-new="achat">+ Achat</button>
-          <button class="btn ghost sm" data-new="depense">+ Dépense</button>
-        </div>
-      </div>
-      <div id="g-body"></div>
-    </section>
+        <div class="chips" id="p-filters"></div>
+        <div class="help"><span>💡</span><span>Change un <b>prix</b> directement dans la case (enregistré dès que tu sors de la case). L'interrupteur cache un parfum du site quand il est en <b>rupture</b>. Le niveau se calcule avec les bouteilles achetées et les décants vendus.</span></div>
+        <div class="plist" id="plist"></div>
+      </section>
 
-    <section class="panel" id="p-perfumes" hidden>
-      <div class="p-tools">
-        <input type="search" id="p-q" placeholder="Chercher un parfum…" aria-label="Chercher un parfum">
-        <button class="btn" id="p-add">+ Ajouter un parfum</button>
-      </div>
-      <p style="color:var(--muted);font-size:.84rem;margin:-4px 0 12px">Change un prix directement dans la case : il est enregistré dès que tu sors de la case. L'interrupteur met un parfum en rupture de stock.</p>
-      <div class="plist" id="plist"></div>
-    </section>
+      <section class="panel" id="p-money" hidden>
+        <div class="m-head">
+          <div class="subnav" id="m-nav" role="tablist" aria-label="Argent">
+            <button data-g="resume" aria-selected="true">Résumé</button>
+            <button data-g="ventes" aria-selected="false">Ventes</button>
+            <button data-g="achats" aria-selected="false">Achats</button>
+            <button data-g="depenses" aria-selected="false">Dépenses</button>
+            <button data-g="histo" aria-selected="false">Historique</button>
+          </div>
+          <div class="m-add" id="m-add">
+            <button class="btn sm wine" data-new="vente">+ Vente</button>
+            <button class="btn ghost sm" data-new="achat">+ Achat</button>
+            <button class="btn ghost sm" data-new="depense">+ Dépense</button>
+          </div>
+        </div>
+        <div id="m-body"></div>
+      </section>
 
-    <section class="panel" id="p-settings" hidden>
-      <form class="settings" id="settings">
-        <h2>Livraison et ramassage</h2>
-        <div class="two">
-          <label>Frais de livraison ($)<input type="number" id="st-fee" min="0" step="0.5"></label>
-          <label>Livraison gratuite dès ($)<input type="number" id="st-free" min="0" step="1"></label>
-        </div>
-        <p>Mets 0 dans « gratuite dès » pour ne jamais offrir la livraison.</p>
-        <label>Zone de livraison<input id="st-zone" maxlength="60"></label>
-        <label>Ramassage (affiché sur le site)<input id="st-pick" maxlength="100"></label>
-        <label>Délai pour contacter le client<input id="st-delay" maxlength="20" placeholder="24 h"></label>
-        <h2 style="margin-top:8px">Calculs de la gestion</h2>
-        <div class="two">
-          <label>ml utilisés par décant<input type="number" id="st-ml" min="5" max="20" step="0.5"></label>
-          <label>Alerte « à racheter » sous (ml)<input type="number" id="st-low" min="0" step="5"></label>
-        </div>
-        <p>Un décant de 10 ml prend un peu plus que 10 ml avec la perte au transvasement : 10,5 ml par défaut.</p>
-        <div><button class="btn" type="submit">Enregistrer</button></div>
-      </form>
-    </section>
-  </main>
+      <section class="panel" id="p-settings" hidden>
+        <form class="settings" id="settings">
+          <div class="card">
+            <h3>Livraison et ramassage</h3>
+            <div class="two">
+              <label>Frais de livraison ($)<input type="number" id="st-fee" min="0" step="0.5"></label>
+              <label>Livraison gratuite dès ($)<input type="number" id="st-free" min="0" step="1"></label>
+            </div>
+            <p class="muted">Mets 0 dans « gratuite dès » pour ne jamais offrir la livraison.</p>
+            <label>Zone de livraison<input id="st-zone" maxlength="60"></label>
+            <label>Ramassage (affiché sur le site)<input id="st-pick" maxlength="100"></label>
+            <label>Délai pour contacter le client<input id="st-delay" maxlength="20" placeholder="24 h"></label>
+          </div>
+          <div class="card">
+            <h3>Calculs du stock</h3>
+            <div class="two">
+              <label>ml utilisés par décant<input type="number" id="st-ml" min="5" max="20" step="0.5"></label>
+              <label>Alerte « à racheter » sous (ml)<input type="number" id="st-low" min="0" step="5"></label>
+            </div>
+            <p class="muted">Un décant de 10 ml prend un peu plus que 10 ml avec la perte au transvasement : 10,5 ml par défaut.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wine" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="logout2">Se déconnecter</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
 </div>
 
 <div class="modal" id="modal" hidden>
@@ -358,7 +481,7 @@
         <div style="display:grid;gap:8px">
           <small>Sans photo, le site affiche un flacon dessiné à la couleur de la famille.</small>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <label class="btn ghost sm" style="display:inline-flex;font-size:.8rem;font-weight:600;letter-spacing:0">Ajouter une photo<input type="file" id="pf-photo" accept="image/*" hidden></label>
+            <label class="btn ghost sm" style="display:inline-flex">Ajouter une photo<input type="file" id="pf-photo" accept="image/*" hidden></label>
             <button type="button" class="btn ghost sm" id="pf-nophoto" hidden>Retirer la photo</button>
           </div>
         </div>
@@ -369,7 +492,7 @@
       <button class="btn danger" id="pf-del" hidden>Supprimer</button>
       <span style="flex:1"></span>
       <button class="btn ghost" id="pf-cancel">Annuler</button>
-      <button class="btn" id="pf-save">Enregistrer</button>
+      <button class="btn wine" id="pf-save">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -382,7 +505,7 @@
     <div class="sheet-actions">
       <span style="flex:1"></span>
       <button class="btn ghost" id="gm-cancel">Annuler</button>
-      <button class="btn" id="gm-save">Enregistrer</button>
+      <button class="btn wine" id="gm-save">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -391,90 +514,116 @@
 
 <script src="data.js"></script>
 <script>
-  const $ = s => document.querySelector(s), el = id => document.getElementById(id);
+  const el = id => document.getElementById(id);
   const STATUTS = { nouvelle: 'Nouvelle', contactee: 'Contactée', confirmee: 'Confirmée', remise: 'Remise', annulee: 'Annulée' };
-  let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null;
+  const FLOW = ['nouvelle', 'contactee', 'confirmee', 'remise'];
+  const NEXT = { nouvelle: ["J'ai contacté le client", 'contactee'], contactee: ['Commande confirmée', 'confirmee'], confirmee: ['Commande remise ✓', 'remise'] };
+  const PAGES = {
+    home: ['Accueil', "Ta boutique en un coup d'œil : quoi faire maintenant et comment vont les ventes."],
+    orders: ['Commandes', 'Les commandes du site arrivent ici en direct. Un bouton fait avancer chaque commande.'],
+    stock: ['Parfums et stock', 'Prix, disponibilité sur le site et ce qui reste dans chaque bouteille.'],
+    money: ['Argent', "Ce qui entre, ce qui sort et ce qu'il reste. Ajoute ici les ventes faites par DM ou en personne."],
+    settings: ['Réglages', 'Livraison, ramassage et calculs du stock.']
+  };
+  const AVC = ['#6d1f33', '#8f6a37', '#2f5f8a', '#2f7a4f', '#7a4b8a', '#16110e'];
+  let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', pFilter = 'tout', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null, tab = 'home';
+  let achats = [], ventes = [], depenses = [], journal = [], mView = 'resume', period = '30', hFilter = 'tout', hShow = 60;
   if (DB.demo) el('demo-note').hidden = false;
 
-  /* =========================================================
-     GESTION : achats, ventes, dépenses, tableau de bord, historique
-     ========================================================= */
-  let achats = [], ventes = [], depenses = [], journal = [], gView = 'dash', gPeriod = 'mois', hFilter = 'tout', hShow = 60;
   const log = (type, text) => DB.addDoc('journal', { at: Date.now(), type, text }).catch(() => {});
   const dayStr = ms => new Date(ms).toLocaleDateString('fr-CA', { day: 'numeric', month: 'short', year: 'numeric' });
   const toInput = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fromInput = v => !v || v === toInput(Date.now()) ? Date.now() : new Date(v + 'T12:00').getTime();
   const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const ago = ms => { const m = Math.round((Date.now() - ms) / 6e4); if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`; const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`; const d = Math.round(h / 24); return d === 1 ? 'hier' : `il y a ${d} jours`; };
+  const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const colorOf = s => AVC[[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
+  const per = () => Number(settings.mlPerDecant) || 10.5;
+  const ic = n => `<svg class="i"><use href="#ic-${n}"/></svg>`;
 
-  function startGestion(){
-    DB.watchCol('achats', l => { achats = l; renderGestion(); });
-    DB.watchCol('ventes', l => { ventes = l; renderGestion(); });
-    DB.watchCol('depenses', l => { depenses = l; renderGestion(); });
-    DB.watchCol('journal', l => { journal = l; if (gView === 'histo') renderGestion(); });
-  }
-
-  // Toutes les ventes : commandes du site remises + ventes ajoutées à la main
+  /* ---------- Calculs ---------- */
   function allSales(){
-    const site = orders.filter(o => o.status === 'remise').map(o => ({ id: 'o' + o.id, site: true, date: o.createdAt, channel: 'Site', client: o.name,
+    const site = orders.filter(o => o.status === 'remise').map(o => ({ id: 'o' + o.id, site: true, date: o.createdAt, channel: 'Site', client: o.name, phone: o.phone,
       items: o.items.map(i => ({ perfumeId: i.id, brand: i.brand, name: i.name, qty: i.qty, price: i.price })), discount: Number(o.discount || 0),
       total: Number(o.subtotal) + Number(o.deliveryFee || 0) - Number(o.discount || 0) }));
     return [...site, ...ventes].sort((a, b) => b.date - a.date);
   }
-  function inPeriod(ms){
-    if (gPeriod === 'tout') return true;
-    if (gPeriod === '30') return Date.now() - ms < 30 * 864e5;
-    const d = new Date(ms), n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+  function range(p, prev){
+    const now = Date.now(), d = new Date();
+    if (p === 'tout') return prev ? null : [0, Infinity];
+    if (p === 'mois') { const a = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); return prev ? [new Date(d.getFullYear(), d.getMonth() - 1, 1).getTime(), a] : [a, Infinity]; }
+    const n = Number(p) * 864e5; return prev ? [now - 2 * n, now - n] : [now - n, Infinity];
   }
-  // Stock par parfum : ml achetés − décants vendus × ml par décant
+  const inR = (ms, r) => r && ms >= r[0] && ms < r[1];
   function stockRows(){
     const sold = {}; allSales().forEach(s => s.items.forEach(i => { sold[i.perfumeId] = (sold[i.perfumeId] || 0) + i.qty; }));
-    const per = Number(settings.mlPerDecant) || 10.5;
     return perfumes.map(p => {
       const buys = achats.filter(a => a.perfumeId === p.id), ml = buys.reduce((s, a) => s + Number(a.ml), 0), cost = buys.reduce((s, a) => s + Number(a.cost), 0);
-      const n = sold[p.id] || 0, left = ml - n * per, unit = ml ? cost / ml * per : null;
-      return { p, ml, cost, n, left, unit, margin: unit != null ? (p.price - unit) / p.price : null, buys: buys.length };
+      const n = sold[p.id] || 0, left = ml - n * per(), unit = ml ? cost / ml * per() : null;
+      const last = buys.sort((a, b) => b.date - a.date)[0];
+      return { p, ml, cost, n, left, unit, margin: unit != null ? (p.price - unit) / p.price : null, buys: buys.length, bottle: last ? Number(last.ml) : 0 };
     });
   }
-
-  document.getElementById('g-nav').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; gView = b.dataset.g; document.querySelectorAll('#g-nav [data-g]').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderGestion(); };
-  document.getElementById('g-add').onclick = e => { const b = e.target.closest('[data-new]'); if (b) openForm(b.dataset.new); };
-
-  function renderGestion(){
-    const box = document.getElementById('g-body'); if (!box || document.getElementById('p-gestion').hidden && !window.__testAll) return;
-    if (gView === 'dash') box.innerHTML = dashHTML();
-    if (gView === 'ventes') box.innerHTML = ventesHTML();
-    if (gView === 'achats') box.innerHTML = achatsHTML();
-    if (gView === 'depenses') box.innerHTML = depensesHTML();
-    if (gView === 'histo') box.innerHTML = histoHTML();
+  const isLow = r => r.buys && r.left < (Number(settings.lowStock) || 30);
+  function stats(r){
+    const S = allSales().filter(s => inR(s.date, r));
+    const entre = S.reduce((s, x) => s + x.total, 0), nDec = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0);
+    const achat = achats.filter(a => inR(a.date, r)).reduce((s, a) => s + Number(a.cost), 0), autres = depenses.filter(d => inR(d.date, r)).reduce((s, d) => s + Number(d.amount), 0);
+    return { S, entre, nDec, achat, autres, depense: achat + autres, profit: entre - achat - autres, panier: S.length ? entre / S.length : 0, rabais: S.reduce((s, x) => s + (x.discount || 0), 0) };
   }
+  const delta = (a, b) => { if (b == null || !b) return ''; const v = Math.round((a - b) / Math.abs(b) * 100); return v === 0 ? '<span>stable</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${Math.abs(v)} %</span> <span>vs période d'avant</span>`; };
+  const PER_L = { '7': '7 jours', '30': '30 jours', mois: 'Ce mois', tout: 'Depuis le début' };
+  const periodChips = () => `<div class="chips" role="group" aria-label="Période">${Object.entries(PER_L).map(([k, l]) => `<button class="chip" data-period="${k}" aria-pressed="${period === k}">${l}</button>`).join('')}</div>`;
 
-  // ---------- Tableau de bord ----------
-  function dashHTML(){
-    const sales = allSales(), S = sales.filter(s => inPeriod(s.date));
-    const entre = S.reduce((s, x) => s + x.total, 0), nDec = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0), rabais = S.reduce((s, x) => s + (x.discount || 0), 0);
-    const achat = achats.filter(a => inPeriod(a.date)).reduce((s, a) => s + Number(a.cost), 0), autres = depenses.filter(d => inPeriod(d.date)).reduce((s, d) => s + Number(d.amount), 0);
-    const depense = achat + autres, profit = entre - depense, depuis = sales.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0);
-    const rows = stockRows(), unitOf = id => (rows.find(r => r.p.id === id) || {}).unit;
-    const cogs = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty * (unitOf(i.perfumeId) || 0), 0), 0);
-    const marge = entre - cogs;
+  /* ---------- Accueil ---------- */
+  function renderHome(){
+    const box = el('p-home'); if (tab !== 'home' && !window.__testAll) return;
+    const nNew = orders.filter(o => o.status === 'nouvelle').length, nConf = orders.filter(o => o.status === 'confirmee' || o.status === 'contactee').length;
+    const rows = stockRows(), low = rows.filter(isLow), out = perfumes.filter(p => !p.stock);
+    const cur = stats(range(period)), pr = range(period, true), old = pr ? stats(pr) : null;
+    const s = n => n > 1 ? 's' : '';
     // Meilleurs vendeurs
-    const top = {}; S.forEach(x => x.items.forEach(i => { const t = top[i.perfumeId] = top[i.perfumeId] || { name: i.name, brand: i.brand, qty: 0, rev: 0 }; t.qty += i.qty; t.rev += i.qty * i.price; }));
+    const top = {}; cur.S.forEach(x => x.items.forEach(i => { const t = top[i.perfumeId] = top[i.perfumeId] || { name: i.name, brand: i.brand, qty: 0 }; t.qty += i.qty; }));
     const topL = Object.values(top).sort((a, b) => b.qty - a.qty).slice(0, 5), maxQ = topL[0] ? topL[0].qty : 1;
-    const low = rows.filter(r => r.buys && r.left < (Number(settings.lowStock) || 30)).sort((a, b) => a.left - b.left);
-    const label = { mois: 'ce mois-ci', '30': 'ces 30 derniers jours', tout: 'depuis le début' }[gPeriod];
-    return `
-      <div class="g-period" role="group" aria-label="Période">${[['mois', 'Ce mois'], ['30', '30 jours'], ['tout', 'Depuis le début']].map(([k, l]) => `<button class="chip" data-period="${k}" aria-pressed="${gPeriod === k}">${l}</button>`).join('')}</div>
-      <div class="kpis">
-        <div class="kpi"><small>Argent entré</small><b>${dmMoney(entre)}</b><span>${S.length} vente${S.length > 1 ? 's' : ''} ${label}</span></div>
-        <div class="kpi"><small>Argent dépensé</small><b>${dmMoney(depense)}</b><span>${dmMoney(achat)} en parfums · ${dmMoney(autres)} autres</span></div>
-        <div class="kpi ${profit >= 0 ? 'pos' : 'neg'}"><small>Profit (entré − dépensé)</small><b>${profit < 0 ? '−' : ''}${dmMoney(Math.abs(profit))}</b><span>Marge sur les décants vendus : ${dmMoney(Math.round(marge))}</span></div>
-        <div class="kpi"><small>Décants vendus</small><b>${nDec}</b><span>${depuis} depuis le début · ${dmMoney(rabais)} de rabais</span></div>
+    // Clients fidèles (toutes périodes)
+    const cl = {}; allSales().forEach(x => { if (!x.client) return; const k = x.client.toLowerCase(); const c = cl[k] = cl[k] || { name: x.client, n: 0, tot: 0, last: 0 }; c.n++; c.tot += x.total; c.last = Math.max(c.last, x.date); });
+    const clL = Object.values(cl).sort((a, b) => b.tot - a.tot).slice(0, 5);
+    // Canaux
+    const ch = {}; cur.S.forEach(x => { ch[x.channel] = (ch[x.channel] || 0) + x.total; });
+    const chL = Object.entries(ch).sort((a, b) => b[1] - a[1]), chT = chL.reduce((s, x) => s + x[1], 0) || 1;
+    const CHC = { Site: 'var(--wine)', Instagram: '#b0577a', 'En personne': 'var(--gold)', Autre: 'var(--muted)' };
+    // Valeur du stock
+    const vCost = rows.filter(r => r.left > 0 && r.unit).reduce((s, r) => s + r.left / per() * r.unit, 0), vSell = rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()) * r.p.price, 0);
+    const h = new Date().getHours(), hello = h < 12 ? 'Bon matin' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+    el('pg-title').textContent = hello + ' 👋';
+    box.innerHTML = `
+      <div class="sec-title"><h2>À faire maintenant</h2></div>
+      <div class="todo">
+        <button class="td t1 ${nNew ? '' : 'zero'}" data-go="orders:nouvelle"><b>${nNew}</b><span>Commande${s(nNew)} à contacter</span><em>Voir →</em></button>
+        <button class="td t2 ${nConf ? '' : 'zero'}" data-go="orders:open"><b>${nConf}</b><span>Commande${s(nConf)} en cours</span><em>Voir →</em></button>
+        <button class="td t3 ${low.length ? '' : 'zero'}" data-go="stock:low"><b>${low.length}</b><span>Parfum${s(low.length)} à racheter</span><em>Voir →</em></button>
+        <button class="td t4 ${out.length ? '' : 'zero'}" data-go="stock:out"><b>${out.length}</b><span>En rupture sur le site</span><em>Voir →</em></button>
       </div>
-      <div class="g-grid">
-        <div class="g-card wide"><h3>Entrées et dépenses par mois</h3>${monthChart(sales)}</div>
-        <div class="g-card"><h3>Meilleurs vendeurs <small>${label}</small></h3>${topL.length ? `<ol class="top">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-        <div class="g-card"><h3>À racheter <small>moins de ${settings.lowStock || 30} ml</small></h3>${low.length ? `<ul class="low">${low.map(r => `<li><div><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></div><span class="${r.left <= 0 ? 'vide' : ''}">${r.left <= 0 ? 'Vide' : r.left < (settings.mlPerDecant || 10.5) ? `${Math.round(r.left)} ml · presque vide` : `${Math.round(r.left)} ml · ≈ ${Math.floor(r.left / (settings.mlPerDecant || 10.5))} décant${Math.floor(r.left / (settings.mlPerDecant || 10.5)) > 1 ? 's' : ''}`}</span></li>`).join('')}</ul>` : '<p class="muted">Tout est en stock.</p>'}</div>
-        <div class="g-card wide"><h3>Rentabilité par parfum</h3>${stockTable(rows)}</div>
+      <div class="quick">
+        <button data-new="vente"><i>＋</i>Noter une vente</button>
+        <button data-new="achat"><i>🧴</i>Noter un achat</button>
+        <button data-new="depense"><i>－</i>Noter une dépense</button>
+        <button data-new="parfum"><i>✦</i>Ajouter un parfum</button>
+      </div>
+      <div class="sec-title"><h2>Comment ça va</h2>${periodChips()}</div>
+      <div class="kpis">
+        <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(cur.entre))}</b>${old ? `<div>${delta(cur.entre, old.entre)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
+        <div class="kpi ${cur.profit >= 0 ? 'pos' : 'neg'}" style="--c:var(--ok)"><small>Profit (ventes − dépenses)</small><b>${cur.profit < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(cur.profit)))}</b><span>${dmMoney(Math.round(cur.depense))} dépensés</span></div>
+        <div class="kpi" style="--c:var(--gold)"><small>Décants vendus</small><b>${cur.nDec}</b>${old ? `<div>${delta(cur.nDec, old.nDec)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
+        <div class="kpi" style="--c:var(--blue)"><small>Panier moyen</small><b>${dmMoney(Math.round(cur.panier))}</b><span>par client · ${dmMoney(Math.round(cur.rabais))} de rabais</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Meilleurs vendeurs <small>${PER_L[period].toLowerCase()}</small></h3>${topL.length ? `<ol class="bars">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+        <div class="card"><h3>Meilleurs clients <small>depuis le début</small></h3>${clL.length ? `<ul class="clients">${clL.map(c => `<li><span class="av" style="--c:${colorOf(c.name)}">${dmEsc(initials(c.name))}</span><div><b>${dmEsc(c.name)}</b><small>${c.n} achat${s(c.n)} · dernier ${ago(c.last)}</small></div><em>${dmMoney(Math.round(c.tot))}</em></li>`).join('')}</ul>` : '<p class="muted">Écris le nom du client quand tu notes une vente pour le voir ici.</p>'}</div>
+        <div class="card"><h3>D'où viennent les ventes <small>${PER_L[period].toLowerCase()}</small></h3>${chL.length ? `<ul class="bars">${chL.map(([k, v]) => `<li><div><b>${dmEsc(k)}</b><small>${dmMoney(Math.round(v))}</small></div><span class="tb"><i style="width:${Math.round(v / chT * 100)}%;--c:${CHC[k] || 'var(--muted)'}"></i></span><em>${Math.round(v / chT * 100)} %</em></li>`).join('')}</ul>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+        <div class="card"><h3>Ce qui reste en stock</h3><div class="value"><div><small>Valeur payée</small><b>${dmMoney(Math.round(vCost))}</b></div><div><small>Si tout est vendu</small><b style="color:var(--ok)">${dmMoney(Math.round(vSell))}</b></div></div>
+          <p class="muted" style="margin-top:10px">≈ ${rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()), 0)} décants encore possibles avec les bouteilles entamées.</p></div>
+        <div class="card wide"><h3>Ventes et dépenses par mois</h3>${monthChart(allSales())}</div>
       </div>`;
   }
   function monthChart(sales){
@@ -486,231 +635,67 @@
     depenses.forEach(d => { const x = at(d.date); if (x) x.out += Number(d.amount); });
     while (months.length > 3 && !months[0].in && !months[0].out) months.shift();
     const max = Math.max(50, ...months.map(x => Math.max(x.in, x.out))), h = v => Math.max(v ? 2 : 0, Math.round(v / max * 100));
-    return `<div class="legend"><span><i class="in"></i>Entrées</span><span><i class="out"></i>Dépenses</span></div>
-      <div class="mchart" role="img" aria-label="Entrées et dépenses par mois">${months.map(x => `<div class="mc">
-        <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${MOIS[x.m]} : ${dmMoney(x.in)} entrés"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.out)}%" title="${MOIS[x.m]} : ${dmMoney(x.out)} dépensés"><span>${x.out ? Math.round(x.out) : ''}</span></div></div>
+    return `<div class="legend"><span><i class="in"></i>Ventes</span><span><i class="out"></i>Dépenses</span></div>
+      <div class="mchart" role="img" aria-label="Ventes et dépenses par mois">${months.map(x => `<div class="mc">
+        <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${MOIS[x.m]} : ${dmMoney(x.in)} de ventes"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.out)}%" title="${MOIS[x.m]} : ${dmMoney(x.out)} dépensés"><span>${x.out ? Math.round(x.out) : ''}</span></div></div>
         <b>${MOIS[x.m]}</b><small class="${x.in - x.out >= 0 ? 'p' : 'n'}">${x.in || x.out ? (x.in - x.out >= 0 ? '+' : '−') + Math.abs(Math.round(x.in - x.out)) + ' $' : ''}</small></div>`).join('')}</div>`;
   }
-  function stockTable(rows){
-    const list = rows.filter(r => r.buys).sort((a, b) => (b.margin ?? -1) - (a.margin ?? -1));
-    const none = rows.filter(r => !r.buys);
-    return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Parfum</th><th>Coût d'un décant</th><th>Prix de vente</th><th>Marge</th><th>Vendus</th><th>Reste</th></tr></thead><tbody>
-      ${list.map(r => `<tr><td><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td>${dmMoney(Math.round(r.unit * 100) / 100)}</td><td>${dmMoney(r.p.price)}</td>
-        <td><span class="pill ${r.margin < .3 ? 'warn' : 'ok'}">${Math.round(r.margin * 100)} %</span></td><td>${r.n}</td><td>${r.left <= 0 ? '<span class="vide">Vide</span>' : Math.round(r.left) + ' ml'}</td></tr>`).join('')}
-      </tbody></table></div>${none.length ? `<p class="muted" style="margin-top:10px">Sans achat enregistré : ${none.map(r => dmEsc(r.p.name)).join(', ')}. Ajoute l'achat de la bouteille pour voir le coût et la marge.</p>` : ''}`;
-  }
-
-  // ---------- Listes ----------
-  const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
-  function ventesHTML(){
-    const l = allSales();
-    return `<p class="muted g-help">Les commandes du site marquées « Remise » s'ajoutent toutes seules. Ajoute ici les ventes faites par DM ou en personne.</p>
-      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Canal</th><th>Décants</th><th>Rabais</th><th>Total</th><th></th></tr></thead><tbody>
-      ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m"><span class="pill ${s.site ? 'site' : ''}">${dmEsc(s.channel)}</span>${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? '−' + dmMoney(s.discount) : ''}</td><td class="t"><b>${dmMoney(s.total)}</b></td>
-        <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente pour le moment.</div>'}`;
-  }
-  function achatsHTML(){
-    const l = [...achats].sort((a, b) => b.date - a.date);
-    return `<p class="muted g-help">Chaque grande bouteille achetée : le site calcule le coût d'un décant et les ml qui restent.</p>
-      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Parfum</th><th>Format</th><th>Prix payé</th><th>Coût d'un décant</th><th></th></tr></thead><tbody>
-      ${l.map(a => `<tr><td class="d">${dayStr(a.date)}</td><td class="m"><b>${dmEsc(a.name)}</b><small>${dmEsc(a.brand)}${a.supplier ? ' · ' + dmEsc(a.supplier) : ''}</small></td><td class="x" data-l="Format">${a.ml} ml</td><td class="t"><b>${dmMoney(a.cost)}</b></td>
-        <td class="x" data-l="Coût d’un décant">${dmMoney(Math.round(a.cost / a.ml * (settings.mlPerDecant || 10.5) * 100) / 100)}</td><td class="a"><button class="btn danger sm" data-del="achats:${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucun achat enregistré.</div>'}`;
-  }
-  function depensesHTML(){
-    const l = [...depenses].sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
-    return `<p class="muted g-help">Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité… Total depuis le début : <b>${dmMoney(tot)}</b>.</p>
-      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Catégorie</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>
-      ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense enregistrée.</div>'}`;
-  }
-
-  // ---------- Historique ----------
-  function events(){
-    const ev = [];
-    orders.forEach(o => ev.push({ at: o.createdAt, type: 'commande', text: `Commande #${o.ref} reçue sur le site : ${o.name}, ${o.items.reduce((s, i) => s + i.qty, 0)} décant(s), ${dmMoney(o.total)}` }));
-    ventes.forEach(s => ev.push({ at: s.date, type: 'vente', text: `Vente ${s.channel} : ${itemsTxt(s.items)}${s.discount ? ` (rabais ${dmMoney(s.discount)})` : ''} = ${dmMoney(s.total)}` }));
-    achats.forEach(a => ev.push({ at: a.date, type: 'achat', text: `Achat : ${a.brand} ${a.name}, ${a.ml} ml pour ${dmMoney(a.cost)}${a.supplier ? ` chez ${a.supplier}` : ''}` }));
-    depenses.forEach(d => ev.push({ at: d.date, type: 'depense', text: `Dépense (${d.category}) : ${d.note || ''} ${dmMoney(d.amount)}` }));
-    journal.forEach(j => ev.push(j));
-    return ev.sort((a, b) => b.at - a.at);
-  }
-  function histoHTML(){
-    const T = { tout: 'Tout', commande: 'Commandes', vente: 'Ventes', achat: 'Achats', depense: 'Dépenses', prix: 'Prix et stock', statut: 'Statuts et rabais', parfum: 'Catalogue' };
-    const all = events(), l = all.filter(e => hFilter === 'tout' || e.type === hFilter), shown = l.slice(0, hShow);
-    let lastDay = '';
-    return `<div class="g-period">${Object.entries(T).map(([k, v]) => `<button class="chip" data-hf="${k}" aria-pressed="${hFilter === k}">${v}</button>`).join('')}</div>
-      <div class="histo">${shown.map(e => { const d = dayStr(e.at), head = d !== lastDay ? `<h4>${d}</h4>` : ''; lastDay = d;
-        return `${head}<div class="ev t-${e.type}"><i></i><span>${dmEsc(e.text)}</span><time>${new Date(e.at).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')}</time></div>`; }).join('') || '<div class="empty">Rien pour le moment.</div>'}</div>
-      ${l.length > hShow ? `<button class="btn ghost" id="h-more" style="margin-top:12px">Voir plus (${l.length - hShow})</button>` : ''}`;
-  }
-
-  document.getElementById('g-body').addEventListener('click', async e => {
-    const per = e.target.closest('[data-period]'); if (per) { gPeriod = per.dataset.period; renderGestion(); return; }
-    const hf = e.target.closest('[data-hf]'); if (hf) { hFilter = hf.dataset.hf; hShow = 60; renderGestion(); return; }
-    if (e.target.id === 'h-more') { hShow += 60; renderGestion(); return; }
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Confirmer'; setTimeout(() => { del.classList.remove('sure'); del.textContent = 'Supprimer'; }, 3000); return; }
-      const [col, id] = del.dataset.del.split(':'); await DB.delDoc(col, id); toast('Supprimé');
-    }
+  el('p-home').addEventListener('click', e => {
+    const per = e.target.closest('[data-period]'); if (per) { period = per.dataset.period; renderHome(); return; }
+    const go = e.target.closest('[data-go]'); if (go) { const [t, f] = go.dataset.go.split(':'); if (t === 'orders') oFilter = f; else pFilter = f; showTab(t); return; }
+    const n = e.target.closest('[data-new]'); if (n) n.dataset.new === 'parfum' ? openModal(null) : openForm(n.dataset.new);
   });
 
-  // ---------- Formulaires (vente rapide, achat, dépense) ----------
-  const pOpts = sel => perfumes.slice().sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name)).map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${dmEsc(p.brand)} — ${dmEsc(p.name)}</option>`).join('');
-  function saleLine(id){ const p = perfumes.find(x => x.id === id) || perfumes[0]; return `<div class="sl"><select class="sl-p" aria-label="Parfum">${pOpts(p && p.id)}</select><input class="sl-q" type="number" min="1" value="1" aria-label="Quantité"><input class="sl-u" type="number" min="0" step="0.5" value="${p ? p.price : ''}" aria-label="Prix unitaire"><button type="button" class="btn ghost sm sl-x" aria-label="Retirer la ligne">✕</button></div>`; }
-  function openForm(kind){
-    const g = document.getElementById('gmodal'), body = document.getElementById('gm-body'), today = toInput(Date.now());
-    document.getElementById('gm-err').textContent = '';
-    if (kind === 'vente') {
-      document.getElementById('gm-title').textContent = 'Vente rapide';
-      body.innerHTML = `<div class="form">
-        <label>Date<input type="date" id="v-date" value="${today}"></label>
-        <label>Canal<select id="v-ch"><option>Instagram</option><option>En personne</option><option>Autre</option></select></label>
-        <label class="full">Client <small style="font-weight:400;color:var(--muted)">(facultatif)</small><input id="v-client" maxlength="60"></label>
-        <div class="full"><div class="sl head"><span>Parfum</span><span>Qté</span><span>Prix ($)</span><span></span></div><div id="v-lines">${saleLine()}</div>
-          <button type="button" class="btn ghost sm" id="v-addline" style="margin-top:8px">+ Un autre parfum</button></div>
-        <label>Rabais ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
-        <div class="vt"><small>Total</small><b id="v-total">0 $</b></div>
-        <label class="full">Note<input id="v-note" maxlength="120"></label></div>`;
-      const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); t -= Number(document.getElementById('v-disc').value) || 0; document.getElementById('v-total').textContent = dmMoney(Math.max(0, t)); };
-      body.oninput = e => { if (e.target.classList.contains('sl-p')) { const p = perfumes.find(x => x.id === e.target.value); e.target.parentNode.querySelector('.sl-u').value = p.price; } calc(); };
-      body.onchange = body.oninput;
-      body.onclick = e => { if (e.target.id === 'v-addline') { document.getElementById('v-lines').insertAdjacentHTML('beforeend', saleLine()); calc(); } if (e.target.closest('.sl-x') && body.querySelectorAll('.sl:not(.head)').length > 1) { e.target.closest('.sl').remove(); calc(); } };
-      calc();
-    }
-    if (kind === 'achat') {
-      document.getElementById('gm-title').textContent = 'Achat d’une bouteille';
-      body.innerHTML = `<div class="form">
-        <label class="full">Parfum<select id="a-p">${pOpts()}</select></label>
-        <label>Format de la bouteille (ml)<input type="number" id="a-ml" min="5" step="1" value="100" list="a-mls"><datalist id="a-mls"><option value="50"><option value="75"><option value="90"><option value="100"><option value="125"><option value="200"></datalist></label>
-        <label>Prix payé ($)<input type="number" id="a-cost" min="0" step="0.01" placeholder="155"></label>
-        <label>Date<input type="date" id="a-date" value="${today}"></label>
-        <label>Où <small style="font-weight:400;color:var(--muted)">(facultatif)</small><input id="a-sup" maxlength="40" placeholder="Sephora, Costco…"></label>
-        <p class="full muted" id="a-hint"></p></div>
-        <p class="muted" style="font-size:.8rem;margin-top:10px">Le parfum n'est pas dans la liste ? Ajoute-le d'abord dans l'onglet Parfums (tu peux le laisser en rupture).</p>`;
-      const hint = () => { const ml = Number(document.getElementById('a-ml').value), c = Number(document.getElementById('a-cost').value), per = settings.mlPerDecant || 10.5;
-        document.getElementById('a-hint').textContent = ml && c ? `≈ ${Math.floor(ml / per)} décants · ${dmMoney(Math.round(c / ml * per * 100) / 100)} de coût par décant` : ''; };
-      body.oninput = hint; body.onchange = null; body.onclick = null;
-    }
-    if (kind === 'depense') {
-      document.getElementById('gm-title').textContent = 'Dépense';
-      body.innerHTML = `<div class="form">
-        <label>Catégorie<select id="d-cat"><option>Flacons et étiquettes</option><option>Matériel</option><option>Livraison</option><option>Publicité</option><option>Autre</option></select></label>
-        <label>Montant ($)<input type="number" id="d-amt" min="0" step="0.01"></label>
-        <label>Date<input type="date" id="d-date" value="${today}"></label>
-        <label>Détail<input id="d-note" maxlength="80" placeholder="Lot de 100 flacons de 10 ml"></label></div>`;
-      body.oninput = null; body.onchange = null; body.onclick = null;
-    }
-    g.dataset.kind = kind; g.hidden = false;
-  }
-  document.getElementById('gm-cancel').onclick = () => { document.getElementById('gmodal').hidden = true; };
-  document.getElementById('gmodal').addEventListener('click', e => { if (e.target.id === 'gmodal') e.target.hidden = true; });
-  document.getElementById('gm-save').onclick = async () => {
-    const g = document.getElementById('gmodal'), kind = g.dataset.kind, err = document.getElementById('gm-err'), v = id => document.getElementById(id).value;
-    try {
-      if (kind === 'vente') {
-        const items = [...g.querySelectorAll('.sl:not(.head)')].map(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value); return { perfumeId: p.id, brand: p.brand, name: p.name, qty: Math.max(1, Number(l.querySelector('.sl-q').value) || 1), price: Number(l.querySelector('.sl-u').value) || 0 }; });
-        const sub = items.reduce((s, i) => s + i.qty * i.price, 0), discount = Math.max(0, Number(v('v-disc')) || 0);
-        if (!items.length || !sub) { err.textContent = 'Ajoute au moins un parfum avec un prix.'; return; }
-        await DB.addDoc('ventes', { date: fromInput(v('v-date')), channel: v('v-ch'), client: v('v-client').trim(), items, discount, total: Math.max(0, sub - discount), note: v('v-note').trim() });
-        toast(`Vente ajoutée : ${dmMoney(Math.max(0, sub - discount))}`);
-      }
-      if (kind === 'achat') {
-        const p = perfumes.find(x => x.id === v('a-p')), ml = Number(v('a-ml')), cost = Number(v('a-cost'));
-        if (!p || !(ml > 0) || !(cost > 0)) { err.textContent = 'Il faut le parfum, le format en ml et le prix payé.'; return; }
-        await DB.addDoc('achats', { perfumeId: p.id, brand: p.brand, name: p.name, ml, cost, supplier: v('a-sup').trim(), date: fromInput(v('a-date')) });
-        toast(`Achat ajouté : ${p.name} ${ml} ml`);
-      }
-      if (kind === 'depense') {
-        const amount = Number(v('d-amt')); if (!(amount > 0)) { err.textContent = 'Il faut un montant.'; return; }
-        await DB.addDoc('depenses', { category: v('d-cat'), amount, note: v('d-note').trim(), date: fromInput(v('d-date')) });
-        toast(`Dépense ajoutée : ${dmMoney(amount)}`);
-      }
-      g.hidden = true;
-    } catch (ex) { console.error(ex); err.textContent = "Pas enregistré : vérifie la connexion."; }
-  };
-
-
-  // ---------- Connexion ----------
-  el('login-form').onsubmit = async e => {
-    e.preventDefault(); el('login-err').textContent = '';
-    try { await DB.signIn(el('email').value.trim(), el('pass').value); } catch (err) { el('login-err').textContent = 'Courriel ou mot de passe incorrect.'; }
-  };
-  el('logout').onclick = () => DB.signOut();
-  let started = false;
-  DB.onAuth(user => {
-    el('login').style.display = user ? 'none' : 'grid';
-    el('app').style.display = user ? 'block' : 'none';
-    if (user && !started) { started = true; start(); }
-  });
-
-  // ---------- Onglets ----------
-  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
-    ['orders', 'gestion', 'perfumes', 'settings'].forEach(p => el('p-' + p).hidden = p !== t.dataset.tab);
-    if (t.dataset.tab === 'gestion') renderGestion();
-  });
-
-  // ---------- Son ----------
-  let soundOn = true, audio;
-  el('sound').onclick = () => { soundOn = !soundOn; el('sound').textContent = soundOn ? '🔔 Son activé' : '🔕 Son coupé'; if (soundOn) beep(); };
-  function beep(){
-    if (!soundOn) return;
-    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      [0, .16].forEach((t, i) => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = [740, 1110][i]; g.gain.setValueAtTime(.2, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .3); o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .3); });
-    } catch (e) {}
-  }
-  function toast(t){ const x = el('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 3200); }
-
-  function start(){
-    DB.watchOrders(list => {
-      const fresh = firstOrders ? [] : list.filter(o => !seen.has(o.id));
-      list.forEach(o => seen.add(o.id));
-      orders = list; flashIds = fresh.map(o => o.id); renderOrders(); renderGestion();
-      if (fresh.length) { beep(); toast(`Nouvelle commande de ${fresh[0].name} · ${dmMoney(fresh[0].total)}`); }
-      firstOrders = false;
-    });
-    DB.watchPerfumes(list => { perfumes = list; renderPerfumes(); renderGestion(); });
-    DB.watchSettings(s => { settings = s; fillSettings(); renderGestion(); });
-    startGestion();
-  }
-
-  // ---------- Commandes ----------
-  const fmtDate = ms => { const d = new Date(ms), today = new Date(); const same = d.toDateString() === today.toDateString();
-    return (same ? "Aujourd'hui" : d.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' })) + ' à ' + d.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '); };
-  el('o-filters').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; oFilter = b.dataset.f; document.querySelectorAll('#o-filters .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderOrders(); };
+  /* ---------- Commandes ---------- */
+  const isOpen = o => ['nouvelle', 'contactee', 'confirmee'].includes(o.status);
   function renderOrders(){
-    const isOpen = o => ['nouvelle', 'contactee', 'confirmee'].includes(o.status);
     const nNew = orders.filter(o => o.status === 'nouvelle').length;
-    el('s-new').textContent = nNew; el('n-new').hidden = !nNew; el('n-new').textContent = nNew;
-    el('s-open').textContent = orders.filter(isOpen).length;
-    const week = orders.filter(o => o.status === 'remise' && Date.now() - o.createdAt < 7 * 864e5);
-    el('s-week').textContent = dmMoney(week.reduce((s, o) => s + o.total, 0));
-    el('s-decants').textContent = week.reduce((s, o) => s + o.items.reduce((a, i) => a + i.qty, 0), 0);
-    const list = orders.filter(o => oFilter === 'all' ? true : oFilter === 'open' ? isOpen(o) : oFilter === 'done' ? o.status === 'remise' : o.status === oFilter);
-    el('orders').innerHTML = list.length ? list.map(o => {
-      const tel = o.phone.replace(/\D/g, ''), how = { texto: 'Texto', appel: 'Appel', instagram: 'Instagram' }[o.contact];
-      const sms = `sms:+1${tel}?&body=${encodeURIComponent(`Salut ${o.name.split(' ')[0]} ! C'est DecantMTL pour ta commande #${o.ref} (${dmMoney(o.total)}).`)}`;
-      return `<article class="order s-${o.status}${flashIds.includes(o.id) ? ' flash' : ''}">
-        <div>
-          <div class="o-top"><b>${dmEsc(o.name)}</b><span class="ref">#${dmEsc(o.ref)}</span><span class="st-badge">${STATUTS[o.status]}</span><time>${fmtDate(o.createdAt)}</time></div>
-          <div class="o-meta"><a href="tel:+1${tel}">📞 ${dmEsc(o.phone)}</a>${o.insta ? `<span>📷 ${dmEsc(o.insta)}</span>` : ''}${o.email ? `<span>✉️ ${dmEsc(o.email)}</span>` : ''}<span>Préfère : <b style="color:var(--ink)">${how}</b></span></div>
-          <div class="o-meta"><span>${o.mode === 'livraison' ? `🚚 Livraison : <b style="color:var(--ink)">${dmEsc(o.address)}</b>` : '🛍️ Ramassage'}</span></div>
-          <div class="o-items">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.brand)} ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
-            ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total</span><span>${dmMoney(o.total)}</span></div></div>
+    el('n-new').hidden = !nNew; el('n-new').textContent = nNew;
+    const F = [['open', 'À traiter', isOpen], ['nouvelle', 'Nouvelles', o => o.status === 'nouvelle'], ['remise', 'Remises', o => o.status === 'remise'], ['annulee', 'Annulées', o => o.status === 'annulee'], ['all', 'Toutes', () => true]];
+    el('o-filters').innerHTML = F.map(([k, l, f]) => `<button class="chip" data-f="${k}" aria-pressed="${oFilter === k}">${l}<span class="c">${orders.filter(f).length}</span></button>`).join('');
+    const list = orders.filter((F.find(x => x[0] === oFilter) || F[0])[2]);
+    el('orders').innerHTML = list.length ? list.map(orderHTML).join('') : `<div class="empty">${oFilter === 'open' ? '🎉 Rien à traiter pour le moment. Les nouvelles commandes arrivent ici en direct, avec un son.' : 'Aucune commande ici.'}</div>`;
+  }
+  function orderHTML(o){
+    const tel = o.phone.replace(/\D/g, ''), how = { texto: 'Texto', appel: 'Appel', instagram: 'Instagram' }[o.contact], nItems = o.items.reduce((s, i) => s + i.qty, 0);
+    const sms = `sms:+1${tel}?&body=${encodeURIComponent(`Salut ${o.name.split(' ')[0]} ! C'est DecantMTL pour ta commande #${o.ref} (${dmMoney(o.total)}).`)}`;
+    const idx = FLOW.indexOf(o.status), nx = NEXT[o.status];
+    const contactBtns = `<a class="btn ghost sm" href="${sms}">${ic('chat')}Texto</a><a class="btn ghost sm" href="tel:+1${tel}">${ic('phone')}Appeler</a>${o.insta ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(o.insta.replace(/^@/, ''))}">${ic('ig')}Instagram</a>` : ''}`;
+    return `<article class="order${flashIds.includes(o.id) ? ' flash' : ''}" data-oid="${o.id}">
+      <div class="o-head">
+        <span class="av" style="--c:${colorOf(o.name)}">${dmEsc(initials(o.name))}</span>
+        <div class="who"><b>${dmEsc(o.name)}</b><small>#${dmEsc(o.ref)} · ${ago(o.createdAt)} · ${nItems} décant${nItems > 1 ? 's' : ''}</small></div>
+        <span class="st-pill s-${o.status}">${STATUTS[o.status]}</span>
+        <div class="sum"><b>${dmMoney(o.total)}</b><small>${o.mode === 'livraison' ? 'Livraison' : 'Ramassage'}</small></div>
+      </div>
+      <div class="steps ${o.status === 'remise' ? 'done' : o.status === 'annulee' ? 'cancel' : ''}" aria-label="Étape : ${STATUTS[o.status]}">${['Reçue', 'Contactée', 'Confirmée', 'Remise'].map((l, i) => `<div class="${o.status !== 'annulee' && i <= idx ? 'on' : ''}">${l}</div>`).join('')}</div>
+      <div class="o-body">
+        <div class="o-items">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.brand)} ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
+          ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total à encaisser</span><span>${dmMoney(o.total)}</span></div></div>
+        <div class="o-info">
+          <span>${ic('phone')}<span><a href="tel:+1${tel}"><b>${dmEsc(o.phone)}</b></a> · préfère <b>${how}</b></span></span>
+          ${o.insta ? `<span>${ic('ig')}${dmEsc(o.insta)}</span>` : ''}
+          <span>${o.mode === 'livraison' ? `${ic('pin')}<span>Livraison : <b>${dmEsc(o.address)}</b></span>` : `${ic('bag')}<span>Ramassage</span>`}</span>
           ${o.note ? `<div class="o-note">💬 ${dmEsc(o.note)}</div>` : ''}
         </div>
-        <div class="o-act">
-          <select data-status="${o.id}" aria-label="Statut de la commande ${dmEsc(o.ref)}">${Object.entries(STATUTS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-          <label class="o-disc">Rabais<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>
-          <div class="row"><a class="btn ghost sm" href="${sms}">Texto</a><a class="btn ghost sm" href="tel:+1${tel}">Appeler</a></div>
-          ${o.contact === 'instagram' && o.insta ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(o.insta.replace(/^@/, ''))}">Écrire sur Instagram</a>` : ''}
-        </div>
-      </article>`; }).join('') : `<div class="empty">${oFilter === 'open' ? 'Aucune commande à traiter pour le moment. Les nouvelles commandes arrivent ici en direct.' : 'Aucune commande ici.'}</div>`;
+      </div>
+      ${o.status === 'annulee' || o.status === 'remise' ? `<div class="o-act">${contactBtns}<span style="flex:1"></span><button class="btn ghost sm" data-set="${o.id}:${o.status === 'remise' ? 'confirmee' : 'nouvelle'}">↺ ${o.status === 'remise' ? 'Pas encore remise' : 'Réactiver'}</button></div>`
+        : `<div class="o-act"><button class="btn ${o.status === 'confirmee' ? 'ok' : 'wine'} next" data-set="${o.id}:${nx[1]}">${nx[0]}</button>${contactBtns}</div>
+      <details class="o-more"><summary>Rabais, annuler…</summary><div class="in">
+        <label>Rabais ($)<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>
+        ${idx > 0 ? `<button class="btn ghost sm" data-set="${o.id}:${FLOW[idx - 1]}">← Étape d'avant</button>` : ''}
+        <button class="btn danger sm" data-cancel="${o.id}">Annuler la commande</button></div></details>`}
+    </article>`;
   }
-  el('orders').addEventListener('change', async e => {
-    const s = e.target.closest('[data-status]'); if (!s) return;
-    const o = orders.find(x => x.id === s.dataset.status);
-    try { await DB.updateOrder(s.dataset.status, { status: s.value }); toast(`Commande ${STATUTS[s.value].toLowerCase()}`); log('statut', `Commande #${o.ref} (${o.name}) : ${STATUTS[s.value]}`); } catch (err) { toast('Erreur : statut non enregistré.'); }
+  el('o-filters').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; oFilter = b.dataset.f; renderOrders(); };
+  async function setStatus(id, st){
+    const o = orders.find(x => x.id === id); if (!o) return;
+    try { await DB.updateOrder(id, { status: st }); toast(`#${o.ref} : ${STATUTS[st].toLowerCase()}`); log('statut', `Commande #${o.ref} (${o.name}) : ${STATUTS[st]}`); } catch (err) { toast('Erreur : statut non enregistré.'); }
+  }
+  el('orders').addEventListener('click', e => {
+    const s = e.target.closest('[data-set]'); if (s) { const [id, st] = s.dataset.set.split(':'); setStatus(id, st); return; }
+    const c = e.target.closest('[data-cancel]');
+    if (c) { if (!c.classList.contains('sure')) { c.classList.add('sure'); c.textContent = 'Confirmer l’annulation'; setTimeout(() => { c.classList.remove('sure'); c.textContent = 'Annuler la commande'; }, 3000); return; } setStatus(c.dataset.cancel, 'annulee'); }
   });
   el('orders').addEventListener('change', async e => {
     const d = e.target.closest('[data-disc]'); if (!d) return;
@@ -722,19 +707,31 @@
   });
   el('orders').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-disc]')) e.target.blur(); });
 
-  // ---------- Parfums ----------
+  /* ---------- Parfums et stock ---------- */
   el('pf-fam').innerHTML = Object.entries(FAMILLES).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('');
   el('p-q').addEventListener('input', renderPerfumes);
+  el('p-filters').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; pFilter = b.dataset.f; renderPerfumes(); };
+  function levelHTML(r){
+    if (!r.buys) return `<div class="lvl"><span class="muted" style="font-size:.78rem">Aucune bouteille notée</span><span class="mg">Ajoute un achat pour voir le niveau et la marge</span></div>`;
+    const left = Math.max(0, r.left), pct = r.bottle ? Math.min(100, Math.round(left / r.bottle * 100)) : 0, nd = Math.floor(left / per());
+    const cls = r.left <= 0 ? 'empty' : isLow(r) ? 'low' : '';
+    return `<div class="lvl ${cls}"><span><b>${r.left <= 0 ? 'Vide' : `${Math.round(left)} ml`}</b>${r.left > 0 ? ` · ≈ ${nd} décant${nd > 1 ? 's' : ''}` : ' · à racheter'}</span><span class="bar"><i style="width:${Math.max(r.left > 0 ? 4 : 100, pct)}%"></i></span>
+      <span class="mg">Coût ${dmMoney(Math.round(r.unit * 100) / 100)} · marge <em class="${r.margin < .3 ? 'w' : ''}">${Math.round(r.margin * 100)} %</em> · ${r.n} vendu${r.n > 1 ? 's' : ''}</span></div>`;
+  }
   function renderPerfumes(){
-    const q = el('p-q').value.toLowerCase();
-    const list = perfumes.filter(p => !q || `${p.brand} ${p.name}`.toLowerCase().includes(q)).sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name));
-    el('plist').innerHTML = list.length ? list.map(p => `<div class="prow" data-id="${p.id}">
-        <div class="th">${dmVisual(p, 'a' + p.id)}</div>
+    const rows = stockRows(), q = el('p-q').value.toLowerCase();
+    const F = [['tout', 'Tous', () => true], ['low', 'À racheter', isLow], ['out', 'En rupture', r => !r.p.stock], ['new', 'Nouveautés', r => r.p.nouveau]];
+    el('p-filters').innerHTML = F.map(([k, l, f]) => `<button class="chip" data-f="${k}" aria-pressed="${pFilter === k}">${l}<span class="c">${rows.filter(f).length}</span></button>`).join('');
+    const list = rows.filter((F.find(x => x[0] === pFilter) || F[0])[2]).filter(r => !q || `${r.p.brand} ${r.p.name}`.toLowerCase().includes(q))
+      .sort((a, b) => pFilter === 'low' ? a.left - b.left : (a.p.brand + a.p.name).localeCompare(b.p.brand + b.p.name));
+    el('plist').innerHTML = list.length ? list.map(r => { const p = r.p; return `<div class="prow ${p.stock ? '' : 'out'}" data-id="${p.id}">
+        <div class="th" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, 'a' + p.id)}</div>
         <div class="nm"><small>${dmEsc(p.brand)}</small><b>${dmEsc(p.name)}</b><span>${(FAMILLES[p.famille] || {}).label || ''} · ${GENRES[p.genre] || ''}${p.nouveau ? ' · Nouveau' : ''}</span></div>
-        <div class="price-in"><input type="number" min="1" step="0.5" value="${p.price}" data-price="${p.id}" aria-label="Prix de ${dmEsc(p.name)}"></div>
-        <label class="toggle"><input type="checkbox" data-stock="${p.id}" ${p.stock ? 'checked' : ''}><span class="sw"></span><span>${p.stock ? 'En stock' : 'Rupture'}</span></label>
+        ${levelHTML(r)}
+        <span class="price-in"><input type="number" min="1" step="0.5" value="${p.price}" data-price="${p.id}" aria-label="Prix de ${dmEsc(p.name)}"></span>
+        <label class="toggle"><input type="checkbox" data-stock="${p.id}" ${p.stock ? 'checked' : ''}><span class="sw"></span><span>${p.stock ? 'En vente' : 'Rupture'}</span></label>
         <button class="btn ghost sm ed" data-edit="${p.id}">Modifier</button>
-      </div>`).join('') : '<div class="empty">Aucun parfum.</div>';
+      </div>`; }).join('') : '<div class="empty">Aucun parfum ici.</div>';
   }
   el('plist').addEventListener('change', async e => {
     const pr = e.target.closest('[data-price]'), st = e.target.closest('[data-stock]');
@@ -744,7 +741,7 @@
       if (v === p.price) return;
       await DB.savePerfume({ ...p, price: v }); toast(`${p.name} : ${dmMoney(v)}`); log('prix', `Prix de ${p.brand} ${p.name} : ${dmMoney(p.price)} → ${dmMoney(v)}`);
     }
-    if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en stock' : 'rupture de stock'}`); log('prix', `${p.brand} ${p.name} : ${st.checked ? 'remis en stock' : 'mis en rupture'}`); }
+    if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en vente' : 'rupture de stock'}`); log('prix', `${p.brand} ${p.name} : ${st.checked ? 'remis en stock' : 'mis en rupture'}`); }
   });
   el('plist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-price]')) e.target.blur(); });
   el('plist').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openModal(perfumes.find(x => x.id === b.dataset.edit)); });
@@ -785,7 +782,213 @@
     await DB.deletePerfume(editing.id); toast(`${editing.name} supprimé du site`); log('parfum', `${editing.brand} ${editing.name} retiré du catalogue`); closeModal();
   };
 
-  // ---------- Réglages ----------
+  /* ---------- Argent ---------- */
+  function renderMoney(){
+    const box = el('m-body'); if (tab !== 'money' && !window.__testAll) return;
+    box.innerHTML = mView === 'resume' ? resumeHTML() : mView === 'ventes' ? ventesHTML() : mView === 'achats' ? achatsHTML() : mView === 'depenses' ? depensesHTML() : histoHTML();
+  }
+  function resumeHTML(){
+    const c = stats(range(period)), rows = stockRows();
+    return `${periodChips()}
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi" style="--c:var(--wine)"><small>Argent entré</small><b>${dmMoney(Math.round(c.entre))}</b><span>${c.S.length} vente${c.S.length > 1 ? 's' : ''}</span></div>
+        <div class="kpi" style="--c:var(--gold)"><small>Argent dépensé</small><b>${dmMoney(Math.round(c.depense))}</b><span>${dmMoney(Math.round(c.achat))} en parfums · ${dmMoney(Math.round(c.autres))} autres</span></div>
+        <div class="kpi ${c.profit >= 0 ? 'pos' : 'neg'}" style="--c:var(--ok)"><small>Ce qu'il reste (profit)</small><b>${c.profit < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(c.profit)))}</b><span>entré − dépensé</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card wide"><h3>Ventes et dépenses par mois</h3>${monthChart(allSales())}</div>
+        <div class="card wide"><h3>Rentabilité par parfum <small>combien tu gagnes sur chaque décant</small></h3>${stockTable(rows)}</div>
+      </div>`;
+  }
+  function stockTable(rows){
+    const list = rows.filter(r => r.buys).sort((a, b) => (b.margin ?? -1) - (a.margin ?? -1)), none = rows.filter(r => !r.buys);
+    return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Parfum</th><th>Coût d'un décant</th><th>Prix de vente</th><th>Gain par décant</th><th>Marge</th><th>Vendus</th></tr></thead><tbody>
+      ${list.map(r => `<tr><td><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td>${dmMoney(Math.round(r.unit * 100) / 100)}</td><td>${dmMoney(r.p.price)}</td><td><b>${dmMoney(Math.round((r.p.price - r.unit) * 100) / 100)}</b></td>
+        <td><span class="pill ${r.margin < .3 ? 'warn' : 'ok'}">${Math.round(r.margin * 100)} %</span></td><td>${r.n}</td></tr>`).join('')}
+      </tbody></table></div>${none.length ? `<p class="muted" style="margin-top:10px">Sans achat noté : ${none.map(r => dmEsc(r.p.name)).join(', ')}.</p>` : ''}`;
+  }
+  const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
+  const chPill = c => `<span class="pill ${c === 'Site' ? 'site' : c === 'Instagram' ? 'ig' : ''}">${dmEsc(c)}</span>`;
+  function ventesHTML(){
+    const l = allSales();
+    return `<div class="help"><span>💡</span><span>Les commandes du site marquées <b>Remise</b> s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne avec <b>+ Vente</b>.</span></div>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Canal</th><th>Décants</th><th>Rabais</th><th>Total</th><th></th></tr></thead><tbody>
+      ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m">${chPill(s.channel)}${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? '−' + dmMoney(s.discount) : ''}</td><td class="t"><b>${dmMoney(s.total)}</b></td>
+        <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente pour le moment.</div>'}`;
+  }
+  function achatsHTML(){
+    const l = [...achats].sort((a, b) => b.date - a.date);
+    return `<div class="help"><span>💡</span><span>Note chaque <b>grande bouteille</b> achetée : le coût d'un décant et le niveau de stock se calculent tout seuls.</span></div>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Parfum</th><th>Format</th><th>Prix payé</th><th>Coût d'un décant</th><th></th></tr></thead><tbody>
+      ${l.map(a => `<tr><td class="d">${dayStr(a.date)}</td><td class="m"><b>${dmEsc(a.name)}</b><small>${dmEsc(a.brand)}${a.supplier ? ' · ' + dmEsc(a.supplier) : ''}</small></td><td class="x" data-l="Format">${a.ml} ml</td><td class="t"><b>${dmMoney(a.cost)}</b></td>
+        <td class="x" data-l="Coût d’un décant">${dmMoney(Math.round(a.cost / a.ml * per() * 100) / 100)}</td><td class="a"><button class="btn danger sm" data-del="achats:${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucun achat noté.</div>'}`;
+  }
+  function depensesHTML(){
+    const l = [...depenses].sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
+    return `<div class="help"><span>💡</span><span>Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité… Total depuis le début : <b>${dmMoney(tot)}</b>.</span></div>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Catégorie</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>
+      ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense notée.</div>'}`;
+  }
+  function events(){
+    const ev = [];
+    orders.forEach(o => ev.push({ at: o.createdAt, type: 'commande', text: `Commande #${o.ref} reçue sur le site : ${o.name}, ${o.items.reduce((s, i) => s + i.qty, 0)} décant(s), ${dmMoney(o.total)}` }));
+    ventes.forEach(s => ev.push({ at: s.date, type: 'vente', text: `Vente ${s.channel}${s.client ? ` (${s.client})` : ''} : ${itemsTxt(s.items)}${s.discount ? ` (rabais ${dmMoney(s.discount)})` : ''} = ${dmMoney(s.total)}` }));
+    achats.forEach(a => ev.push({ at: a.date, type: 'achat', text: `Achat : ${a.brand} ${a.name}, ${a.ml} ml pour ${dmMoney(a.cost)}${a.supplier ? ` chez ${a.supplier}` : ''}` }));
+    depenses.forEach(d => ev.push({ at: d.date, type: 'depense', text: `Dépense (${d.category}) : ${d.note || ''} ${dmMoney(d.amount)}` }));
+    journal.forEach(j => ev.push(j));
+    return ev.sort((a, b) => b.at - a.at);
+  }
+  function histoHTML(){
+    const T = { tout: 'Tout', commande: 'Commandes', vente: 'Ventes', achat: 'Achats', depense: 'Dépenses', prix: 'Prix et stock', statut: 'Statuts et rabais', parfum: 'Catalogue' };
+    const all = events(), l = all.filter(e => hFilter === 'tout' || e.type === hFilter), shown = l.slice(0, hShow);
+    let lastDay = '';
+    return `<div class="chips">${Object.entries(T).map(([k, v]) => `<button class="chip" data-hf="${k}" aria-pressed="${hFilter === k}">${v}</button>`).join('')}</div>
+      <div class="histo">${shown.map(e => { const d = dayStr(e.at), head = d !== lastDay ? `<h4>${d}</h4>` : ''; lastDay = d;
+        return `${head}<div class="ev t-${e.type}"><i></i><span>${dmEsc(e.text)}</span><time>${new Date(e.at).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')}</time></div>`; }).join('') || '<div class="empty">Rien pour le moment.</div>'}</div>
+      ${l.length > hShow ? `<button class="btn ghost" id="h-more" style="margin-top:12px">Voir plus (${l.length - hShow})</button>` : ''}`;
+  }
+  el('m-nav').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; mView = b.dataset.g; document.querySelectorAll('#m-nav [data-g]').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderMoney(); };
+  el('m-add').onclick = e => { const b = e.target.closest('[data-new]'); if (b) openForm(b.dataset.new); };
+  el('m-body').addEventListener('click', async e => {
+    const pe = e.target.closest('[data-period]'); if (pe) { period = pe.dataset.period; renderMoney(); return; }
+    const hf = e.target.closest('[data-hf]'); if (hf) { hFilter = hf.dataset.hf; hShow = 60; renderMoney(); return; }
+    if (e.target.id === 'h-more') { hShow += 60; renderMoney(); return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Confirmer'; setTimeout(() => { del.classList.remove('sure'); del.textContent = 'Supprimer'; }, 3000); return; }
+      const [col, id] = del.dataset.del.split(':'); await DB.delDoc(col, id); toast('Supprimé');
+    }
+  });
+
+  /* ---------- Formulaires (vente, achat, dépense) ---------- */
+  const pOpts = sel => perfumes.slice().sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name)).map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${dmEsc(p.brand)} — ${dmEsc(p.name)}</option>`).join('');
+  function saleLine(id){ const p = perfumes.find(x => x.id === id) || perfumes[0]; return `<div class="sl"><select class="sl-p" aria-label="Parfum">${pOpts(p && p.id)}</select><input class="sl-q" type="number" min="1" value="1" aria-label="Quantité"><input class="sl-u" type="number" min="0" step="0.5" value="${p ? p.price : ''}" aria-label="Prix unitaire"><button type="button" class="btn ghost sm sl-x" aria-label="Retirer la ligne">✕</button></div>`; }
+  function openForm(kind){
+    const g = el('gmodal'), body = el('gm-body'), today = toInput(Date.now());
+    el('gm-err').textContent = '';
+    if (kind === 'vente') {
+      el('gm-title').textContent = 'Noter une vente';
+      body.innerHTML = `<p class="muted" style="margin:-6px 0 12px">Pour une vente faite par DM ou en personne (les commandes du site se comptent toutes seules).</p><div class="form">
+        <label>Date<input type="date" id="v-date" value="${today}"></label>
+        <label>Canal<select id="v-ch"><option>Instagram</option><option>En personne</option><option>Autre</option></select></label>
+        <label class="full">Client <small>(facultatif, pour voir tes meilleurs clients)</small><input id="v-client" maxlength="60"></label>
+        <div class="full"><div class="sl head"><span>Parfum</span><span>Qté</span><span>Prix ($)</span><span></span></div><div id="v-lines">${saleLine()}</div>
+          <button type="button" class="btn ghost sm" id="v-addline" style="margin-top:8px">+ Un autre parfum</button></div>
+        <label>Rabais ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
+        <div class="vt"><small>Total</small><b id="v-total">0 $</b></div>
+        <label class="full">Note<input id="v-note" maxlength="120"></label></div>`;
+      const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); t -= Number(el('v-disc').value) || 0; el('v-total').textContent = dmMoney(Math.max(0, t)); };
+      body.oninput = e => { if (e.target.classList.contains('sl-p')) { const p = perfumes.find(x => x.id === e.target.value); e.target.parentNode.querySelector('.sl-u').value = p.price; } calc(); };
+      body.onchange = body.oninput;
+      body.onclick = e => { if (e.target.id === 'v-addline') { el('v-lines').insertAdjacentHTML('beforeend', saleLine()); calc(); } if (e.target.closest('.sl-x') && body.querySelectorAll('.sl:not(.head)').length > 1) { e.target.closest('.sl').remove(); calc(); } };
+      calc();
+    }
+    if (kind === 'achat') {
+      el('gm-title').textContent = 'Noter un achat de bouteille';
+      body.innerHTML = `<div class="form">
+        <label class="full">Parfum<select id="a-p">${pOpts()}</select></label>
+        <label>Format de la bouteille (ml)<input type="number" id="a-ml" min="5" step="1" value="100" list="a-mls"><datalist id="a-mls"><option value="50"><option value="75"><option value="90"><option value="100"><option value="125"><option value="200"></datalist></label>
+        <label>Prix payé ($)<input type="number" id="a-cost" min="0" step="0.01" placeholder="155"></label>
+        <label>Date<input type="date" id="a-date" value="${today}"></label>
+        <label>Où <small>(facultatif)</small><input id="a-sup" maxlength="40" placeholder="Sephora, Costco…"></label>
+        <p class="full help" id="a-hint" style="margin:0" hidden></p></div>
+        <p class="muted" style="font-size:.8rem;margin-top:10px">Le parfum n'est pas dans la liste ? Ajoute-le d'abord dans Parfums (tu peux le laisser en rupture).</p>`;
+      const hint = () => { const ml = Number(el('a-ml').value), c = Number(el('a-cost').value), h = el('a-hint');
+        h.hidden = !(ml && c); h.textContent = ml && c ? `≈ ${Math.floor(ml / per())} décants · ${dmMoney(Math.round(c / ml * per() * 100) / 100)} de coût par décant` : ''; };
+      body.oninput = hint; body.onchange = null; body.onclick = null;
+    }
+    if (kind === 'depense') {
+      el('gm-title').textContent = 'Noter une dépense';
+      body.innerHTML = `<div class="form">
+        <label>Catégorie<select id="d-cat"><option>Flacons et étiquettes</option><option>Matériel</option><option>Livraison</option><option>Publicité</option><option>Autre</option></select></label>
+        <label>Montant ($)<input type="number" id="d-amt" min="0" step="0.01"></label>
+        <label>Date<input type="date" id="d-date" value="${today}"></label>
+        <label>Détail<input id="d-note" maxlength="80" placeholder="Lot de 100 flacons de 10 ml"></label></div>`;
+      body.oninput = null; body.onchange = null; body.onclick = null;
+    }
+    g.dataset.kind = kind; g.hidden = false;
+  }
+  el('gm-cancel').onclick = () => { el('gmodal').hidden = true; };
+  el('gmodal').addEventListener('click', e => { if (e.target.id === 'gmodal') e.target.hidden = true; });
+  el('gm-save').onclick = async () => {
+    const g = el('gmodal'), kind = g.dataset.kind, err = el('gm-err'), v = id => el(id).value;
+    try {
+      if (kind === 'vente') {
+        const items = [...g.querySelectorAll('.sl:not(.head)')].map(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value); return { perfumeId: p.id, brand: p.brand, name: p.name, qty: Math.max(1, Number(l.querySelector('.sl-q').value) || 1), price: Number(l.querySelector('.sl-u').value) || 0 }; });
+        const sub = items.reduce((s, i) => s + i.qty * i.price, 0), discount = Math.max(0, Number(v('v-disc')) || 0);
+        if (!items.length || !sub) { err.textContent = 'Ajoute au moins un parfum avec un prix.'; return; }
+        await DB.addDoc('ventes', { date: fromInput(v('v-date')), channel: v('v-ch'), client: v('v-client').trim(), items, discount, total: Math.max(0, sub - discount), note: v('v-note').trim() });
+        toast(`Vente ajoutée : ${dmMoney(Math.max(0, sub - discount))}`);
+      }
+      if (kind === 'achat') {
+        const p = perfumes.find(x => x.id === v('a-p')), ml = Number(v('a-ml')), cost = Number(v('a-cost'));
+        if (!p || !(ml > 0) || !(cost > 0)) { err.textContent = 'Il faut le parfum, le format en ml et le prix payé.'; return; }
+        await DB.addDoc('achats', { perfumeId: p.id, brand: p.brand, name: p.name, ml, cost, supplier: v('a-sup').trim(), date: fromInput(v('a-date')) });
+        toast(`Achat ajouté : ${p.name} ${ml} ml`);
+      }
+      if (kind === 'depense') {
+        const amount = Number(v('d-amt')); if (!(amount > 0)) { err.textContent = 'Il faut un montant.'; return; }
+        await DB.addDoc('depenses', { category: v('d-cat'), amount, note: v('d-note').trim(), date: fromInput(v('d-date')) });
+        toast(`Dépense ajoutée : ${dmMoney(amount)}`);
+      }
+      g.hidden = true;
+    } catch (ex) { console.error(ex); err.textContent = 'Pas enregistré : vérifie la connexion.'; }
+  };
+
+  /* ---------- Connexion ---------- */
+  el('login-form').onsubmit = async e => {
+    e.preventDefault(); el('login-err').textContent = '';
+    try { await DB.signIn(el('email').value.trim(), el('pass').value); } catch (err) { el('login-err').textContent = 'Courriel ou mot de passe incorrect.'; }
+  };
+  el('logout').onclick = el('logout2').onclick = () => DB.signOut();
+  let started = false;
+  DB.onAuth(user => {
+    el('login').style.display = user ? 'none' : 'grid';
+    el('app').style.display = user ? 'block' : 'none';
+    if (user && !started) { started = true; start(); }
+  });
+
+  /* ---------- Navigation ---------- */
+  function showTab(t){
+    tab = t;
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t)));
+    Object.keys(PAGES).forEach(p => el('p-' + p).hidden = p !== t);
+    el('pg-title').textContent = PAGES[t][0]; el('pg-sub').textContent = PAGES[t][1];
+    if (t === 'home') renderHome(); if (t === 'orders') renderOrders(); if (t === 'stock') renderPerfumes(); if (t === 'money') renderMoney();
+    scrollTo(0, 0);
+  }
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+  /* ---------- Son ---------- */
+  let soundOn = true, audio;
+  el('sound').onclick = () => { soundOn = !soundOn; el('sound').querySelector('span').textContent = soundOn ? 'Son activé' : 'Son coupé'; if (soundOn) beep(); };
+  function beep(){
+    if (!soundOn) return;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [0, .16].forEach((t, i) => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = [740, 1110][i]; g.gain.setValueAtTime(.2, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .3); o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .3); });
+    } catch (e) {}
+  }
+  function toast(t){ const x = el('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 3200); }
+
+  const rerender = () => { renderOrders(); renderHome(); if (tab === 'stock') renderPerfumes(); renderMoney(); };
+  function start(){
+    showTab('home');
+    DB.watchOrders(list => {
+      const fresh = firstOrders ? [] : list.filter(o => !seen.has(o.id));
+      list.forEach(o => seen.add(o.id));
+      orders = list; flashIds = fresh.map(o => o.id); rerender();
+      if (fresh.length) { beep(); toast(`Nouvelle commande de ${fresh[0].name} · ${dmMoney(fresh[0].total)}`); }
+      firstOrders = false;
+    });
+    DB.watchPerfumes(list => { perfumes = list; rerender(); });
+    DB.watchSettings(s => { settings = s; fillSettings(); rerender(); });
+    DB.watchCol('achats', l => { achats = l; rerender(); });
+    DB.watchCol('ventes', l => { ventes = l; rerender(); });
+    DB.watchCol('depenses', l => { depenses = l; rerender(); });
+    DB.watchCol('journal', l => { journal = l; if (mView === 'histo') renderMoney(); });
+  }
+
+  /* ---------- Réglages ---------- */
   function fillSettings(){
     if (document.activeElement && document.activeElement.closest('#settings')) return;
     el('st-fee').value = settings.deliveryFee; el('st-free').value = settings.freeFrom; el('st-zone').value = settings.zone; el('st-pick').value = settings.pickup; el('st-delay').value = settings.delay; el('st-ml').value = settings.mlPerDecant || 10.5; el('st-low').value = settings.lowStock ?? 30;
