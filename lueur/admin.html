@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lueur · Espace atelier</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--bg:#0f0c0b;--card:#181312;--card2:#1f1917;--ink:#f3ece4;--soft:#a99d93;--line:rgba(243,236,228,.12);--gold:#d8b56a;--new:#e7a16a;--ready:#7cc49a;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);font-weight:300;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.logo b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.32em}
+.logo small{display:block;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+/* connexion */
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(60% 60% at 50% 40%,#2a1257 0%,#0c0620 70%)}
+.login form{width:min(380px,100%);background:rgba(15,12,11,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center}
+.login h1{font-family:var(--serif);font-weight:500;font-style:italic;font-size:34px;margin:22px 0 6px}
+.login p{color:var(--soft);font-size:14px;margin-bottom:22px}
+input{width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--gold)}
+.login input{margin-bottom:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 18px;border-radius:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;border:1px solid var(--line);transition:.2s}
+.btn:hover{border-color:var(--ink)}
+.btn.gold{background:var(--gold);color:#1a1310;border-color:var(--gold)}
+.login .btn{width:100%;padding:15px;margin-top:6px}
+.hint{font-size:12px;color:var(--soft);margin-top:14px}
+/* app */
+.app{display:none}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);background:rgba(15,12,11,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;background:var(--card);border-radius:30px;padding:4px}
+.tabs button{padding:9px 16px;border-radius:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+main{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.kpi b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;margin-top:6px}
+.kpi.hl b{color:var(--new)}
+.h{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.h h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:34px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{padding:8px 14px;border:1px solid var(--line);border-radius:20px;font-size:12px}
+.filters button.on{border-color:var(--gold);color:var(--gold)}
+.orders{display:grid;gap:12px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:12px 20px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ord.flash{border-color:var(--new);box-shadow:0 0 0 3px rgba(231,161,106,.15)}
+.ord .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ord .num{font-family:var(--serif);font-size:24px;font-weight:500}
+.pill{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border-radius:20px;font-weight:500}
+.pill.nouvelle{background:rgba(231,161,106,.15);color:var(--new)}
+.pill.prete{background:rgba(124,196,154,.15);color:var(--ready)}
+.pill.remise{background:rgba(243,236,228,.08);color:var(--soft)}
+.ord .who{color:var(--soft);font-size:14px;margin-top:6px;line-height:1.6}
+.ord .who a{color:var(--ink)}
+.ord ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.ord li{display:flex;align-items:center;gap:10px;font-size:14px}
+.ord li i{width:10px;height:10px;border-radius:50%;flex:none}
+.ord .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ord .tot{font-family:var(--serif);font-size:26px}
+.ord .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ord .del.arm{border-color:#e0675b;color:#e0675b}
+.empty{color:var(--soft);padding:40px;text-align:center;border:1px dashed var(--line);border-radius:18px}
+/* stock */
+.stock{display:grid;gap:12px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:56px 1fr repeat(3,minmax(0,150px));gap:14px;align-items:center}
+.srow .th{width:56px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.srow .th svg{width:120%;height:auto;margin-top:6px}
+.srow b{font-family:var(--serif);font-weight:500;font-style:italic;font-size:22px}
+.srow small{display:block;color:var(--soft);font-size:12px}
+.cell small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:36px;height:40px;font-size:16px}
+.step input{border:0;border-radius:0;text-align:center;padding:8px 0;width:100%;min-width:0;font-size:16px}
+.cell.low .step{border-color:var(--new)}.cell.out .step{border-color:#e0675b}
+.cell.out small{color:#e0675b}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:10;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:12px;align-items:center}
+@media (max-width:760px){
+  .bar{flex-wrap:wrap;gap:12px}
+  .tabs{width:100%}.tabs button{flex:1;padding:9px 6px}
+  .kpis{gap:8px}.kpi{padding:14px}.kpi b{font-size:26px}.kpi small{font-size:9px;letter-spacing:.12em}
+  .ord{grid-template-columns:1fr}
+  .ord .right{align-items:stretch;text-align:left}
+  .ord .acts{justify-content:flex-start}
+  .srow{grid-template-columns:48px 1fr;padding:14px}
+  .srow .th{width:48px;height:56px}
+  .srow .cell{grid-column:span 1}
+  .srow .cells{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+}
+@media (min-width:761px){.srow .cells{display:contents}}
+
+.sub{color:var(--soft);font-size:14px;margin:-6px 0 18px;max-width:640px;line-height:1.6}
+.plist{display:grid;gap:10px}
+.prow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:auto 56px 1fr auto;gap:14px;align-items:center}
+.prow.off{opacity:.55}
+.prow .th{width:56px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.prow .th svg{width:120%;height:auto;margin-top:6px}
+.prow b{font-family:var(--serif);font-weight:500;font-style:italic;font-size:22px}
+.prow small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.prow .sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid rgba(255,255,255,.3)}
+.ord-btns{display:flex;flex-direction:column;gap:4px}
+.ord-btns button{width:30px;height:26px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.ord-btns button:disabled{opacity:.25}
+.pacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pacts .btn{padding:10px 14px}
+.del.arm{border-color:#e0675b;color:#e0675b}
+/* éditeur */
+.ed{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;grid-template-columns:minmax(0,1fr) minmax(0,460px)}
+.ed.on{display:grid}
+.prev{position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;color:var(--p-ink);transition:background .5s}
+.prev .art{min-height:0;display:grid;place-items:center;padding:30px}
+.prev .art svg{width:100%;height:100%;max-height:72vh;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%)}
+.prev .cap{padding:0 40px 36px}
+.prev .cap small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--p-accent)}
+.prev .cap h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(40px,5vw,64px);line-height:1;margin:8px 0}
+.prev .cap p{color:var(--p-mute);max-width:440px;line-height:1.55}
+.prev .tag{position:absolute;top:18px;left:18px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;background:rgba(0,0,0,.35);color:#fff;padding:7px 12px;border-radius:20px}
+.form{overflow:auto;padding:26px 26px 110px;border-left:1px solid var(--line);background:var(--card)}
+.form h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:32px;margin-bottom:18px}
+.fld{margin-bottom:16px}
+.fld label,.fld .l{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:7px}
+.fld textarea{width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;font-size:16px;resize:vertical;min-height:70px}
+.fld textarea:focus{outline:none;border-color:var(--gold)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three input{padding:11px 10px}
+.sws{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sws button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.sws button.on{border-color:var(--ink)}
+.sws label.pick{width:34px;height:34px;border-radius:50%;border:1px dashed var(--soft);display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden;margin:0;font-size:18px;color:var(--soft);letter-spacing:0}
+.sws label.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}
+.hexv{font-size:13px;color:var(--soft);margin-left:4px}
+.fromphoto{margin-top:10px;font-size:12px;color:var(--gold);text-decoration:underline;display:none}
+.decs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.decs button{border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;font-size:11px;padding-bottom:7px;color:var(--soft)}
+.decs button .m{aspect-ratio:1;display:block;overflow:hidden}
+.decs button .m svg{width:100%;height:100%}
+.decs button.on{border-color:var(--gold);color:var(--ink)}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .ph{width:64px;height:80px;border-radius:12px;border:1px dashed var(--line);background:center/cover no-repeat;flex:none}
+.photo label.btn{cursor:pointer;margin:0;letter-spacing:.14em;color:var(--ink);font-size:11px}
+.photo input{display:none}
+.fmt{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.fmt span{color:var(--soft);font-size:13px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.edbar{position:fixed;right:0;bottom:0;width:min(460px,100%);display:flex;gap:10px;padding:16px 26px;background:rgba(24,19,18,.96);border-top:1px solid var(--line);z-index:21}
+.edbar .btn{flex:1;padding:14px}
+.err-msg{color:#e0675b;font-size:13px;margin-top:6px;display:none}
+@media (max-width:860px){
+  .ed{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
+  .prev .art{padding:8px}.prev .art svg{max-height:34vh}
+  .prev .cap{padding:0 18px 14px}.prev .cap h3{font-size:34px}.prev .cap p{display:none}
+  .form{border-left:0;border-top:1px solid var(--line);padding:20px 16px 110px}
+  .edbar{width:100%;padding:12px 16px}
+  .prow{grid-template-columns:auto 48px 1fr;padding:12px}
+  .prow .th{width:48px;height:56px}
+  .pacts{grid-column:1/-1;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form id="lf">
+    <div class="logo"><b>LUEUR</b><small>Espace atelier</small></div>
+    <h1>Bon retour</h1>
+    <p>Connectez-vous pour voir les commandes.</p>
+    <input type="email" id="lm" placeholder="Courriel" value="atelier@lueur.ca" autocomplete="username">
+    <input type="password" id="lp" placeholder="Mot de passe" autocomplete="current-password">
+    <button class="btn gold" type="submit">Se connecter</button>
+    <div class="hint">Démo : n’importe quel mot de passe fonctionne.</div>
+  </form>
+</section>
+
+<div class="app" id="app">
+  <div class="bar">
+    <div class="logo"><b>LUEUR</b><small>Espace atelier</small></div>
+    <div class="tabs"><button class="on" data-t="cmd">Commandes</button><button data-t="parfums">Parfums</button><button data-t="stock">Stock</button></div>
+  </div>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <section id="vCmd">
+      <div class="h"><h2>Commandes</h2>
+        <div class="filters" id="filters">
+          <button data-f="nouvelle" class="on">À préparer</button><button data-f="prete">Prêtes</button><button data-f="remise">Remises</button><button data-f="toutes">Toutes</button>
+        </div></div>
+      <div class="orders" id="orders"></div>
+    </section>
+    <section id="vParfums" hidden>
+      <div class="h"><h2>Parfums</h2><button class="btn gold" id="addP">+ Ajouter un parfum</button></div>
+      <p class="sub">Chaque parfum a sa couleur : le fond, le flacon et le décor de son écran s’adaptent tout seuls. L’ordre ici est l’ordre du site.</p>
+      <div class="plist" id="plist"></div>
+    </section>
+    <section id="vStock" hidden>
+      <div class="h"><h2>Stock</h2><span style="color:var(--soft);font-size:13px">Le site public se met à jour tout de suite.</span></div>
+      <div class="stock" id="stock"></div>
+    </section>
+    <div class="foot"><span>Démo Givrik · les données restent dans ce navigateur.</span><button class="btn" id="reset">Remettre la démo à zéro</button></div>
+  </main>
+</div>
+
+<div class="ed" id="ed">
+  <div class="prev" id="prev"><span class="tag">Aperçu du site</span><div class="art" id="pvArt"></div>
+    <div class="cap"><small id="pvFam"></small><h3 id="pvNom"></h3><p id="pvAcc"></p></div></div>
+  <div class="form">
+    <h2 id="edTitre">Nouveau parfum</h2>
+    <div class="fld"><label for="eNom">Nom du parfum</label><input id="eNom" maxlength="40" placeholder="Ex. : Bois de Santal"><div class="err-msg" id="eNomErr">Donnez un nom au parfum.</div></div>
+    <div class="fld"><span class="l">Photo du produit (facultatif)</span>
+      <div class="photo"><div class="ph" id="ePh"></div><div><label class="btn" for="eFile">Choisir une photo</label><input type="file" id="eFile" accept="image/*">
+        <button class="btn" id="eNoPh" style="margin-left:6px;padding:12px 14px">Retirer</button>
+        <div style="font-size:12px;color:var(--soft);margin-top:8px">Sans photo, le site dessine un flacon à la couleur du parfum.</div></div></div></div>
+    <div class="fld"><span class="l">Couleur du parfum</span>
+      <div class="sws" id="eSws"></div>
+      <button class="fromphoto" id="eFromPh">Prendre la couleur de la photo</button></div>
+    <div class="fld"><span class="l">Décor de l’écran</span><div class="decs" id="eDecs"></div></div>
+    <div class="fld"><label for="eFam">Famille</label><input id="eFam" maxlength="40" placeholder="Ex. : Boisé · Épicé"></div>
+    <div class="fld"><label for="eAcc">Phrase d’accroche</label><textarea id="eAcc" maxlength="140" placeholder="Une phrase qui donne envie de le sentir."></textarea></div>
+    <div class="fld"><span class="l">Notes (tête, cœur, fond)</span><div class="three"><input id="eT" placeholder="Tête"><input id="eC" placeholder="Cœur"><input id="eF" placeholder="Fond"></div></div>
+    <div class="fld"><span class="l">Formats : prix et stock (prix vide = format non offert)</span><div id="eFmt"></div></div>
+    <div class="fld"><label class="chk"><input type="checkbox" id="eVis" checked> Afficher ce parfum sur le site</label></div>
+  </div>
+  <div class="edbar"><button class="btn" id="eCancel">Annuler</button><button class="btn gold" id="eSave">Enregistrer</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.LU_ADMIN = true;</script>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const STATUT = { nouvelle: 'À préparer', prete: 'Prête', remise: 'Remise' };
+let filtre = 'nouvelle', vus = null, arm = null;
+const quand = t => { const m = Math.round((Date.now() - t) / 6e4);
+  if (m < 1) return 'à l’instant'; if (m < 60) return `il y a ${m} min`; const h = Math.round(m / 60);
+  if (h < 24) return `il y a ${h} h`; return new Date(t).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' }); };
+const couleur = id => LuDB.produit(id)?.c.liq1 || 'var(--gold)';
+
+$('#lf').onsubmit = e => { e.preventDefault(); $('#login').style.display = 'none'; $('#app').style.display = 'block'; render(); };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('#vCmd').hidden = b.dataset.t !== 'cmd'; $('#vStock').hidden = b.dataset.t !== 'stock'; $('#vParfums').hidden = b.dataset.t !== 'parfums';
+});
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  filtre = b.dataset.f; document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+
+function render() {
+  const cmds = LuDB.commandes(), jour = new Date().setHours(0, 0, 0, 0);
+  const nouvelles = cmds.filter(c => c.statut === 'nouvelle');
+  const auj = cmds.filter(c => c.date >= jour).reduce((a, c) => a + c.total, 0);
+  const sem = cmds.filter(c => c.date >= Date.now() - 7 * 864e5).reduce((a, c) => a + c.total, 0);
+  $('#kpis').innerHTML = `<div class="kpi hl"><small>À préparer</small><b>${nouvelles.length}</b></div>
+    <div class="kpi"><small>Ventes aujourd’hui</small><b>${luArgent(auj)}</b></div><div class="kpi"><small>7 derniers jours</small><b>${luArgent(sem)}</b></div>`;
+  const liste = filtre === 'toutes' ? cmds : cmds.filter(c => c.statut === filtre);
+  const nouveauxIds = vus ? cmds.filter(c => !vus.has(c.id)).map(c => c.id) : [];
+  if (vus && nouveauxIds.length) toast(`Nouvelle commande n° ${cmds.find(c => c.id === nouveauxIds[0]).num}`);
+  vus = new Set(cmds.map(c => c.id));
+  $('#orders').innerHTML = liste.length ? liste.map(c => `<article class="ord ${nouveauxIds.includes(c.id) ? 'flash' : ''}">
+    <div><div class="top"><span class="num">n° ${c.num}</span><span class="pill ${c.statut}">${STATUT[c.statut]}</span>
+      <span style="color:var(--soft);font-size:13px">${quand(c.date)} · ${c.mode === 'livraison' ? 'Livraison' : 'Ramassage'}</span></div>
+      <div class="who">${esc(c.client)} · <a href="tel:${esc(c.tel)}">${esc(c.tel)}</a><br>${esc(c.courriel)}${c.adresse ? '<br>' + esc(c.adresse) : ''}</div>
+      <ul>${c.lignes.map(l => `<li><i style="background:${couleur(l.id)}"></i>${l.qte} × ${esc(l.nom)} <span style="color:var(--soft)">${l.id === 'coffret' ? '5 × 2 ml' : l.ml + ' ml'}</span></li>`).join('')}</ul></div>
+    <div class="right"><span class="tot">${luArgent(c.total)}</span><div class="acts">
+      ${c.statut === 'nouvelle' ? `<button class="btn gold" data-s="prete" data-id="${c.id}">Marquer prête</button>` : ''}
+      ${c.statut === 'prete' ? `<button class="btn gold" data-s="remise" data-id="${c.id}">${c.mode === 'livraison' ? 'Livrée' : 'Remise au client'}</button>` : ''}
+      ${c.statut !== 'nouvelle' ? `<button class="btn" data-s="${c.statut === 'remise' ? 'prete' : 'nouvelle'}" data-id="${c.id}">Annuler l’étape</button>` : ''}
+      <button class="btn del ${arm === c.id ? 'arm' : ''}" data-del="${c.id}">${arm === c.id ? 'Confirmer' : 'Supprimer'}</button></div></div>
+  </article>`).join('') : `<div class="empty">Aucune commande ici pour le moment.</div>`;
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { LuDB.majCommande(b.dataset.id, { statut: b.dataset.s }); arm = null; render(); toast(b.dataset.s === 'prete' ? 'Commande prête' : 'Commande mise à jour'); });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if (arm === b.dataset.del) { LuDB.supprimerCommande(arm); arm = null; render(); toast('Commande supprimée'); }
+    else { arm = b.dataset.del; render(); setTimeout(() => { if (arm === b.dataset.del) { arm = null; render(); } }, 4000); }
+  });
+  renderStock(); renderParfums();
+}
+function renderStock() {
+  if (document.activeElement && document.activeElement.closest('#stock')) return;
+  const cell = (id, ml, label) => { const n = LuDB.stock(id, ml);
+    return `<div class="cell ${n === 0 ? 'out' : n <= 3 ? 'low' : ''}"><small>${label}${n === 0 ? ' · épuisé' : ''}</small>
+      <div class="step"><button data-id="${id}" data-ml="${ml}" data-d="-1" aria-label="Moins">−</button><input inputmode="numeric" value="${n}" data-id="${id}" data-ml="${ml}" aria-label="${label}"><button data-id="${id}" data-ml="${ml}" data-d="1" aria-label="Plus">+</button></div></div>`; };
+  $('#stock').innerHTML = LuDB.produits().map((p, i) => `<div class="srow"><div class="th" style="background:radial-gradient(circle at 50% 40%,${p.c.bg2},${p.c.bg1})">${scene(p, 'st' + i, { decor: false })}</div>
+    <div><b>${esc(p.nom)}</b><small>${esc(p.famille)}</small></div><div class="cells">${FORMATS.filter(f => +p.prix?.[f.ml] > 0).map(f => cell(p.id, f.ml, f.ml + ' ml')).join('')}</div></div>`).join('')
+    + `<div class="srow"><div class="th" style="background:linear-gradient(135deg,#2a1f17,#1a1310);color:var(--gold);font-family:var(--serif);font-size:24px">5</div>
+    <div><b>${COFFRET.nom}</b><small>5 × 2 ml</small></div><div class="cells">${cell('coffret', 1, 'Coffrets')}</div></div>`;
+  document.querySelectorAll('#stock button[data-d]').forEach(b => b.onclick = () => {
+    const n = LuDB.stock(b.dataset.id, b.dataset.ml) + +b.dataset.d; LuDB.setStock(b.dataset.id, b.dataset.ml, n); renderStock();
+  });
+  document.querySelectorAll('#stock input').forEach(i => i.onchange = () => { LuDB.setStock(i.dataset.id, i.dataset.ml, parseInt(i.value) || 0); i.blur(); renderStock(); toast('Stock mis à jour'); });
+}
+
+/* ---------- Parfums : liste ---------- */
+let armP = null;
+function renderParfums() {
+  const l = LuDB.produits();
+  $('#plist').innerHTML = l.length ? l.map((p, i) => `<div class="prow ${p.visible === false ? 'off' : ''}">
+    <div class="ord-btns"><button data-mv="-1" data-id="${esc(p.id)}" ${i ? '' : 'disabled'} aria-label="Monter">▲</button><button data-mv="1" data-id="${esc(p.id)}" ${i < l.length - 1 ? '' : 'disabled'} aria-label="Descendre">▼</button></div>
+    <div class="th" style="background:radial-gradient(circle at 50% 40%,${p.c.bg2},${p.c.bg1})">${scene(p, 'pl' + i, { decor: false })}</div>
+    <div><b>${esc(p.nom)}</b><small><span class="sw" style="background:${p.couleur}"></span>${esc(p.famille || '')} · ${DECORS[p.decor] || DECORS.lueur}${p.visible === false ? ' · masqué' : ''}</small></div>
+    <div class="pacts"><button class="btn" data-vis="${esc(p.id)}">${p.visible === false ? 'Afficher' : 'Masquer'}</button><button class="btn gold" data-ed="${esc(p.id)}">Modifier</button>
+      <button class="btn del ${armP === p.id ? 'arm' : ''}" data-delp="${esc(p.id)}">${armP === p.id ? 'Confirmer' : 'Supprimer'}</button></div></div>`).join('')
+    : `<div class="empty">Aucun parfum. Ajoutez le premier.</div>`;
+  document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { LuDB.deplacer(b.dataset.id, +b.dataset.mv); renderParfums(); });
+  document.querySelectorAll('[data-vis]').forEach(b => b.onclick = () => { const p = LuDB.produit(b.dataset.vis); p.visible = p.visible === false; LuDB.enregistrerProduit(p); renderParfums(); toast(p.visible ? 'Parfum affiché sur le site' : 'Parfum masqué du site'); });
+  document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => ouvrirEditeur(b.dataset.ed));
+  document.querySelectorAll('[data-delp]').forEach(b => b.onclick = () => {
+    if (armP === b.dataset.delp) { LuDB.supprimerProduit(armP); armP = null; render(); toast('Parfum supprimé'); }
+    else { armP = b.dataset.delp; renderParfums(); setTimeout(() => { if (armP === b.dataset.delp) { armP = null; renderParfums(); } }, 4000); }
+  });
+}
+$('#addP').onclick = () => ouvrirEditeur(null);
+
+/* ---------- Parfums : éditeur avec aperçu en direct ---------- */
+let E = null;
+function ouvrirEditeur(id) {
+  const p = id ? LuDB.produit(id) : null;
+  E = p ? JSON.parse(JSON.stringify((({ c, ...r }) => r)(p))) : { nom: '', famille: '', accroche: '', couleur: NUANCIER[Math.floor(Math.random() * NUANCIER.length)], decor: 'lueur',
+    notes: { tete: '', coeur: '', fond: '' }, prix: { 5: 18, 10: 32, 50: 120 }, stock: { 5: 20, 10: 10, 50: 5 }, visible: true };
+  E.photoCouleur = null;
+  $('#edTitre').textContent = p ? 'Modifier le parfum' : 'Nouveau parfum';
+  $('#eNom').value = E.nom; $('#eFam').value = E.famille || ''; $('#eAcc').value = E.accroche || '';
+  $('#eT').value = E.notes?.tete || ''; $('#eC').value = E.notes?.coeur || ''; $('#eF').value = E.notes?.fond || '';
+  $('#eVis').checked = E.visible !== false; $('#eNomErr').style.display = 'none';
+  $('#eFmt').innerHTML = FORMATS.map(f => `<div class="fmt"><span>${f.label}</span><input inputmode="decimal" data-px="${f.ml}" placeholder="Prix $" value="${E.prix?.[f.ml] ?? ''}"><input inputmode="numeric" data-st="${f.ml}" placeholder="Stock" value="${E.stock?.[f.ml] ?? 0}"></div>`).join('');
+  $('#ed').classList.add('on'); document.body.style.overflow = 'hidden';
+  $('.form').scrollTop = 0;
+  majApercu();
+}
+function lireForm() {
+  E.nom = $('#eNom').value.trim(); E.famille = $('#eFam').value.trim(); E.accroche = $('#eAcc').value.trim();
+  E.notes = { tete: $('#eT').value.trim(), coeur: $('#eC').value.trim(), fond: $('#eF').value.trim() };
+  E.visible = $('#eVis').checked;
+  E.prix = {}; E.stock = {};
+  document.querySelectorAll('[data-px]').forEach(i => { const v = parseFloat(i.value.replace(',', '.')); if (v > 0) E.prix[i.dataset.px] = Math.round(v * 100) / 100; });
+  document.querySelectorAll('[data-st]').forEach(i => E.stock[i.dataset.st] = Math.max(0, parseInt(i.value) || 0));
+}
+function majApercu() {
+  const pv = { ...E, id: E.id || 'apercu', nom: $('#eNom').value.trim() || 'Nom du parfum', c: luPalette(E.couleur) };
+  const c = pv.c, st = $('#prev').style;
+  $('#prev').style.background = `radial-gradient(70% 80% at 50% 45%, ${c.bg2} 0%, ${c.bg1} 75%)`;
+  st.setProperty('--p-ink', c.ink); st.setProperty('--p-mute', c.mute); st.setProperty('--p-accent', c.accent);
+  $('#pvArt').innerHTML = scene(pv, 'pv');
+  $('#pvNom').textContent = pv.nom; $('#pvFam').textContent = $('#eFam').value || 'Famille'; $('#pvAcc').textContent = $('#eAcc').value || 'Phrase d’accroche';
+  const custom = !NUANCIER.includes(E.couleur.toLowerCase());
+  $('#eSws').innerHTML = NUANCIER.map(h => `<button data-col="${h}" class="${h === E.couleur.toLowerCase() ? 'on' : ''}" style="background:${h}" aria-label="Couleur ${h}"></button>`).join('')
+    + `<label class="pick ${custom ? 'on' : ''}" title="Autre couleur" style="${custom ? `background:${E.couleur};border:2px solid var(--ink)` : ''}">${custom ? '' : '+'}<input type="color" id="eCol" value="${E.couleur}"></label><span class="hexv">${E.couleur.toUpperCase()}</span>`;
+  document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { E.couleur = b.dataset.col; majApercu(); });
+  $('#eCol').oninput = e => { E.couleur = e.target.value; clearTimeout(E._t); E._t = setTimeout(majApercu, 60); };
+  $('#eDecs').innerHTML = Object.entries(DECORS).map(([k, v], i) => `<button data-dec="${k}" class="${E.decor === k ? 'on' : ''}"><span class="m" style="background:radial-gradient(circle at 50% 45%,${c.bg2},${c.bg1})">${scene({ ...pv, photo: null, decor: k }, 'dc' + i)}</span>${v}</button>`).join('');
+  document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { E.decor = b.dataset.dec; majApercu(); });
+  $('#ePh').style.backgroundImage = E.photo ? `url(${E.photo})` : '';
+  $('#eNoPh').style.display = E.photo ? '' : 'none';
+  $('#eFromPh').style.display = E.photo && E.photoCouleur ? 'inline-block' : 'none';
+}
+['#eNom', '#eFam', '#eAcc'].forEach(s => $(s).addEventListener('input', () => { $('#pvNom').textContent = $('#eNom').value.trim() || 'Nom du parfum'; $('#pvFam').textContent = $('#eFam').value || 'Famille'; $('#pvAcc').textContent = $('#eAcc').value || 'Phrase d’accroche'; }));
+$('#eNom').addEventListener('change', () => { lireForm(); majApercu(); });
+$('#eFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const r = await luReduirePhoto(f); E.photo = r.url; E.photoCouleur = r.couleur;
+    if (r.couleur) { E.couleur = r.couleur; toast('Couleur tirée de la photo'); }
+    lireForm(); majApercu(); } catch (err) { toast('Cette image ne peut pas être lue'); }
+  e.target.value = '';
+};
+$('#eNoPh').onclick = () => { E.photo = null; E.photoCouleur = null; lireForm(); majApercu(); };
+$('#eFromPh').onclick = () => { if (E.photoCouleur) { E.couleur = E.photoCouleur; lireForm(); majApercu(); } };
+$('#eCancel').onclick = () => { $('#ed').classList.remove('on'); document.body.style.overflow = ''; E = null; };
+$('#eSave').onclick = () => {
+  lireForm();
+  if (!E.nom) { $('#eNomErr').style.display = 'block'; $('#eNom').focus(); return; }
+  if (!Object.keys(E.prix).length) return toast('Indiquez au moins un prix');
+  const { photoCouleur, _t, ...p } = E;
+  if (!LuDB.enregistrerProduit(p)) return;
+  $('#ed').classList.remove('on'); document.body.style.overflow = ''; E = null;
+  render(); toast('Parfum enregistré : le site est à jour');
+};
+
+$('#reset').onclick = async () => { await LuDB.reinitialiser(); vus = null; render(); toast('Démo remise à zéro'); };
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+LuDB.init().then(() => LuDB.ecouter(() => { if ($('#app').style.display === 'block' && !E) render(); }));
+setInterval(() => { if ($('#app').style.display === 'block' && !document.activeElement.closest?.('#stock')) render(); }, 60000);
+</script>
+</body>
+</html>
