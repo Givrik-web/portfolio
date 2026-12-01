@@ -58,7 +58,7 @@
 
   /* ---------- Application ---------- */
   .app{display:none;min-height:100vh}
-  .side{position:fixed;left:0;top:0;bottom:0;width:232px;background:var(--ink);color:#d9ccba;display:flex;flex-direction:column;padding:22px 14px;z-index:30}
+  .side{position:fixed;left:0;top:0;bottom:0;width:208px;background:var(--ink);color:#d9ccba;display:flex;flex-direction:column;padding:22px 14px;z-index:30}
   .side .logo{color:#fff;padding:0 10px 22px}
   .side nav{display:grid;gap:4px}
   .nav-btn{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:12px 12px;font-size:.92rem;font-weight:600;color:#cbbda9;text-align:left;position:relative;transition:background .2s var(--ease),color .2s var(--ease)}
@@ -70,17 +70,17 @@
   .live{display:flex;align-items:center;gap:8px;font-size:.76rem;color:#9d8f7d;padding:8px 12px}
   .live i{width:8px;height:8px;border-radius:50%;background:#5fc28a;animation:blink 1.6s infinite}
   @keyframes blink{50%{opacity:.3}}
-  .main{margin-left:232px;min-width:0}
-  .top{display:flex;align-items:center;gap:14px;padding:26px 32px 6px;max-width:1180px}
-  .top h1{font-size:2.2rem;line-height:1.05}
+  .main{margin-left:208px;min-width:0}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 28px 0;max-width:1180px}
+  .top h1{font-size:1.75rem;line-height:1.05}
   .top p{color:var(--muted);font-size:.9rem;margin-top:4px}
   .top .spacer{flex:1}
   .top .mlogo{display:none}
-  main{padding:18px 32px 60px;max-width:1180px}
+  main{padding:12px 28px 48px;max-width:1180px}
   .panel[hidden]{display:none}
 
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
-  .card h3{font-size:1.3rem;margin-bottom:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:15px 18px;min-width:0}
+  .card h3{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .card h3 small{font-family:var(--sans);font-size:.76rem;color:var(--muted);font-weight:600}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .wide{grid-column:1/-1}
@@ -95,10 +95,10 @@
   .help b{color:var(--ink)}
 
   /* ---------- Accueil ---------- */
-  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
-  .td{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);padding:18px;border:0;text-align:left;transition:transform .2s var(--ease)}
+  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+  .td{display:flex;flex-direction:column;gap:5px;border-radius:var(--r);padding:13px 16px;border:0;text-align:left;transition:transform .2s var(--ease)}
   .td:hover{transform:translateY(-2px)}
-  .td b{font-family:var(--serif);font-size:2.3rem;font-weight:500;line-height:1}
+  .td b{font-family:var(--serif);font-size:1.8rem;font-weight:500;line-height:1}
   .td span{font-size:.88rem;font-weight:600}
   .td em{font-style:normal;font-size:.78rem;font-weight:700;margin-top:auto;opacity:.85}
   .td.t1{background:var(--wine);color:#fff}
@@ -107,23 +107,37 @@
   .td.t4{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
   .td.zero{opacity:.55}
   .sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
-  .sec-title h2{font-size:1.6rem}
+  .sec-title h2{font-size:1.3rem}
   .sec-title .chips{margin:0}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}
-  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--soft2))}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;overflow:visible;display:grid;gap:4px;align-content:start;position:relative}
+  .kpi small{display:flex;align-items:center}
+  .kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-radius:0 3px 3px 0;width:4px;background:var(--c,var(--soft2))}
   .kpi small{font-size:.76rem;font-weight:700;color:var(--muted)}
-  .kpi b{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1}
+  .kpi b{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.1}
   .kpi span{font-size:.76rem;color:var(--muted)}
   .kpi .up{color:var(--ok);font-weight:800}.kpi .down{color:var(--err);font-weight:800}
   .kpi.pos b{color:var(--ok)}.kpi.neg b{color:var(--err)}
-  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
-  .quick button{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:.88rem;text-align:left}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .quick button{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:700;font-size:.88rem;text-align:left}
   .quick button:hover{border-color:var(--wine);color:var(--wine)}
   .quick i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;background:var(--wine-l);color:var(--wine)}
   .quick button:nth-child(2) i{background:var(--blue-l);color:var(--blue)}
   .quick button:nth-child(3) i{background:var(--err-l);color:var(--err)}
   .quick button:nth-child(4) i{background:var(--gold-l);color:var(--gold-d)}
+  .seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+  .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-size:.82rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .info{position:relative;display:inline-grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid var(--soft2);background:var(--paper);color:var(--muted);font:italic 700 .68rem/1 Georgia,serif;margin-left:5px;padding:0;letter-spacing:0;text-transform:none}
+  .info:hover,.info:focus{background:var(--ink);color:#fff;border-color:var(--ink);outline:none}
+  .info::after{content:attr(data-tip);position:absolute;left:-8px;top:calc(100% + 8px);width:max-content;max-width:min(240px,70vw);background:var(--ink);color:#fff;font:500 .78rem/1.45 var(--sans);padding:9px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:none;pointer-events:none;z-index:40;text-align:left;white-space:normal}
+  .info:hover::after,.info:focus::after,.info.on::after{display:block}
+  .info.r::after{left:auto;right:-8px}
+  .list-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .sumline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .sumline span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 14px;display:grid}
+  .sumline small{font-size:.7rem;font-weight:700;color:var(--muted)}
+  .sumline b{font-size:1rem}
   .more{margin-top:16px}
   .more > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);margin-bottom:14px}
   .more > summary::-webkit-details-marker{display:none}
@@ -149,14 +163,14 @@
   .value small{font-size:.76rem;color:var(--muted);font-weight:600}
   .legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:-6px 0 6px;font-weight:600}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .legend .in{background:var(--wine)}.legend .out{background:var(--gold)}
+  .legend .in{background:var(--wine)}.legend .out{background:#5aa77a}
   .mchart{display:flex;gap:6px;align-items:stretch;padding-top:22px}
   .mc{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
-  .mc-bars{height:170px;width:100%;display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
+  .mc-bars{height:120px;width:100%;display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}
   .mb{width:min(34px,40%);border-radius:6px 6px 0 0;position:relative}
-  .mb.in{background:var(--wine)}.mb.out{background:var(--gold)}
+  .mb.in{background:var(--wine)}.mb.out{background:#5aa77a}
   .mb span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted);padding-bottom:3px;white-space:nowrap}
-  .mc b{font-size:.8rem;margin-top:4px}
+  .mc b{font-size:.72rem;margin-top:4px;white-space:nowrap;font-weight:600;color:var(--muted)}
   .mc small{font-size:.72rem;font-weight:800}.mc small.p{color:var(--ok)}.mc small.n{color:var(--err)}
 
   /* ---------- Commandes ---------- */
@@ -240,6 +254,7 @@
   .subnav button{border:0;background:none;padding:9px 15px;border-radius:10px;font-size:.86rem;font-weight:700;color:var(--muted);white-space:nowrap}
   .subnav button[aria-selected="true"]{background:var(--ink);color:#fff}
   .m-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .m-head > *{min-width:0}
   .m-add{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
   .tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
   .card .tbl-wrap{border:0;border-radius:0;background:none}
@@ -310,11 +325,12 @@
     .top{flex-wrap:wrap}
     main{padding:12px 16px 40px}
     .grid2{grid-template-columns:1fr}
+    .m-head{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
     .todo{gap:8px}.td{padding:12px}.td b{font-size:1.7rem}.td span{font-size:.76rem}.td em{display:none}
-    .quick{grid-template-columns:1fr}
+    .quick{grid-template-columns:repeat(3,1fr)}
     .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}
     .kpis{gap:8px}.kpi{padding:14px}.kpi b{font-size:1.5rem}
-    .quick{gap:6px}.quick button{padding:10px 12px;font-size:.84rem}
+    .quick{gap:6px}.quick button{flex-direction:column;gap:5px;padding:10px 4px;font-size:.74rem;text-align:center}.quick i{flex-basis:auto;width:30px;height:30px}
     .o-body{grid-template-columns:1fr}
     .o-head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"av who sum" "av pill sum";gap:4px 12px}
     .o-head .av{grid-area:av}.o-head .who{grid-area:who}.o-head .sum{grid-area:sum}.o-head .st-pill{grid-area:pill;justify-self:start}
@@ -421,8 +437,7 @@
           <input type="search" id="p-q" placeholder="Chercher un parfum…" aria-label="Chercher un parfum">
           <button class="btn wine" id="p-add">+ Ajouter un parfum</button>
         </div>
-        <div class="chips" id="p-filters"></div>
-        <div class="help"><span>💡</span><span>Inscris le <b>prix</b> et <b>ton gain</b> sur chaque décant (ex. prix 27 $, gain 12 $). C'est enregistré dès que tu sors de la case. L'interrupteur met un parfum en <b>rupture</b> sur le site.</span></div>
+        <div class="list-top"><div class="chips" id="p-filters" style="margin:0"></div><button type="button" class="info" aria-label="Explication" data-tip="Inscris le prix et ton gain sur chaque décant (ex. prix 27 $, gain 12 $). C'est enregistré dès que tu sors de la case. L'interrupteur met un parfum en rupture sur le site.">i</button></div>
         <div class="plist" id="plist"></div>
       </section>
 
@@ -539,7 +554,7 @@
   };
   const AVC = ['#6d1f33', '#8f6a37', '#2f5f8a', '#2f7a4f', '#7a4b8a', '#16110e'];
   let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', pFilter = 'tout', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null, tab = 'home';
-  let achats = [], ventes = [], depenses = [], journal = [], mView = 'resume', period = '30', hFilter = 'tout', hShow = 60;
+  let achats = [], ventes = [], depenses = [], journal = [], mView = 'resume', homeP = 'semaine', moneyP = 'mois', listP = 'tout', hFilter = 'tout', hShow = 60;
   if (DB.demo) el('demo-note').hidden = false;
 
   const log = (type, text) => DB.addDoc('journal', { at: Date.now(), type, text }).catch(() => {});
@@ -560,11 +575,20 @@
       total: Number(o.subtotal) + Number(o.deliveryFee || 0) - Number(o.discount || 0) }));
     return [...site, ...ventes].sort((a, b) => b.date - a.date);
   }
+  // Périodes : aujourd'hui, cette semaine (depuis lundi), ce mois, depuis le début.
+  // « prev » = la même durée écoulée dans la période d'avant (comme Shopify).
+  function startOf(p, d = new Date()){
+    if (p === 'jour') return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    if (p === 'semaine') { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.getTime(); }
+    if (p === 'mois') return new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+    return 0;
+  }
   function range(p, prev){
-    const now = Date.now(), d = new Date();
+    const now = Date.now(), a = startOf(p);
     if (p === 'tout') return prev ? null : [0, Infinity];
-    if (p === 'mois') { const a = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); return prev ? [new Date(d.getFullYear(), d.getMonth() - 1, 1).getTime(), a] : [a, Infinity]; }
-    const n = Number(p) * 864e5; return prev ? [now - 2 * n, now - n] : [now - n, Infinity];
+    if (!prev) return [a, Infinity];
+    if (p === 'mois') { const d = new Date(); const pa = new Date(d.getFullYear(), d.getMonth() - 1, 1).getTime(); return [pa, pa + (now - a)]; }
+    const len = p === 'jour' ? 864e5 : 7 * 864e5; return [a - len, now - len];
   }
   const inR = (ms, r) => r && ms >= r[0] && ms < r[1];
   function stockRows(){
@@ -595,16 +619,18 @@
     const achat = achats.filter(a => inR(a.date, r)).reduce((s, a) => s + Number(a.cost), 0), autres = depenses.filter(d => inR(d.date, r)).reduce((s, d) => s + Number(d.amount), 0);
     return { S, entre, nDec, achat, autres, gain: S.reduce((s, x) => s + saleGain(x), 0), depense: achat + autres, profit: entre - achat - autres, panier: S.length ? entre / S.length : 0, rabais: S.reduce((s, x) => s + (x.discount || 0), 0) };
   }
-  const delta = (a, b) => { if (b == null || !b) return ''; const v = Math.round((a - b) / Math.abs(b) * 100); return v === 0 ? '<span>stable</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${Math.abs(v)} %</span> <span>vs période d'avant</span>`; };
-  const PER_L = { '7': '7 jours', '30': '30 jours', mois: 'Ce mois', tout: 'Depuis le début' };
-  const periodChips = () => `<div class="chips" role="group" aria-label="Période">${Object.entries(PER_L).map(([k, l]) => `<button class="chip" data-period="${k}" aria-pressed="${period === k}">${l}</button>`).join('')}</div>`;
+  const VS = { jour: 'hier', semaine: 'sem. dernière', mois: 'mois dernier' };
+  const delta = (a, b, p) => { if (b == null) return ''; if (!b) return ''; const v = Math.round((a - b) / Math.abs(b) * 100); return v === 0 ? `<span>pareil que ${VS[p] === 'hier' ? 'hier' : 'la ' + (p === 'mois' ? 'période' : 'semaine') + " d'avant"}</span>` : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${Math.abs(v)} %</span> <span>vs ${VS[p]}</span>`; };
+  const PER_L = { jour: "Aujourd'hui", semaine: 'Cette semaine', mois: 'Ce mois', tout: 'Depuis le début' };
+  const periodChips = (cur, keys, attr = 'period') => `<div class="seg" role="group" aria-label="Période">${keys.map(k => `<button data-${attr}="${k}" aria-pressed="${cur === k}">${PER_L[k]}</button>`).join('')}</div>`;
+  const tip = t => `<button type="button" class="info" aria-label="Explication" data-tip="${dmEsc(t)}">i</button>`;
 
   /* ---------- Accueil ---------- */
   function renderHome(){
     const box = el('p-home'); if (tab !== 'home' && !window.__testAll) return;
     const nNew = orders.filter(o => o.status === 'nouvelle').length, nConf = orders.filter(o => o.status === 'confirmee' || o.status === 'contactee').length;
     const rows = stockRows(), low = rows.filter(isLow), out = perfumes.filter(p => !p.stock);
-    const cur = stats(range(period)), pr = range(period, true), old = pr ? stats(pr) : null;
+    const cur = stats(range(homeP)), pr = range(homeP, true), old = pr ? stats(pr) : null;
     const s = n => n > 1 ? 's' : '';
     // Meilleurs vendeurs
     const top = {}; cur.S.forEach(x => x.items.forEach(i => { const t = top[i.perfumeId] = top[i.perfumeId] || { name: i.name, brand: i.brand, qty: 0 }; t.qty += i.qty; }));
@@ -631,15 +657,15 @@
         <button data-new="achat"><i>🧴</i>Noter un achat</button>
         <button data-new="depense"><i>－</i>Noter une dépense</button>
       </div>
-      <div class="sec-title"><h2>Tes chiffres</h2>${periodChips()}</div>
+      <div class="sec-title"><h2>Tes chiffres</h2>${periodChips(homeP, ['jour', 'semaine', 'mois'])}</div>
       <div class="kpis">
-        <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(cur.entre))}</b>${old ? `<div>${delta(cur.entre, old.entre)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
-        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain</small><b>${dmMoney(Math.round(cur.gain))}</b><span>après ${dmMoney(Math.round(cur.rabais))} de rabais</span></div>
-        <div class="kpi" style="--c:var(--gold)"><small>Décants vendus</small><b>${cur.nDec}</b>${old ? `<div>${delta(cur.nDec, old.nDec)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
+        <div class="kpi" style="--c:var(--wine)"><small>Ventes ${tip("Tout l'argent reçu : commandes du site marquées « Remise » et ventes notées à la main (DM, en personne).")}</small><b>${dmMoney(Math.round(cur.entre))}</b><div>${delta(cur.entre, old && old.entre, homeP)}</div></div>
+        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain ${tip("Ce que vous gagnez vraiment : le gain inscrit sur chaque parfum × décants vendus, moins les rabais donnés.")}</small><b>${dmMoney(Math.round(cur.gain))}</b><div>${delta(cur.gain, old && old.gain, homeP)}</div></div>
+        <div class="kpi" style="--c:var(--gold)"><small>Décants vendus</small><b>${cur.nDec}</b><span>${cur.S.length} vente${s(cur.S.length)}${cur.rabais ? ` · ${dmMoney(Math.round(cur.rabais))} de rabais` : ''}</span></div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>Meilleurs vendeurs</h3>${topL.length ? `<ol class="bars">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-        <div class="card"><h3>Ventes par mois</h3>${monthChart(allSales())}</div>
+        <div class="card"><h3>Meilleurs vendeurs <small>${PER_L[homeP].toLowerCase()}</small></h3>${topL.length ? `<ol class="bars">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+        <div class="card"><h3>${{ jour: 'Les 7 derniers jours', semaine: 'Par semaine', mois: 'Par mois' }[homeP]}</h3>${trendChart(homeP)}</div>
       </div>
       <details class="more"><summary>Voir plus de chiffres</summary>
       <div class="grid2">
@@ -650,22 +676,21 @@
           <p class="muted" style="margin-top:10px">≈ ${rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()), 0)} décants encore possibles avec les bouteilles entamées.</p></div>
       </div></details>`;
   }
-  function monthChart(sales){
-    const now = new Date(), months = [];
-    for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), in: 0, out: 0 }); }
-    const at = ms => { const d = new Date(ms); return months.find(x => x.y === d.getFullYear() && x.m === d.getMonth()); };
-    sales.forEach(s => { const x = at(s.date); if (x) x.in += s.total; });
-    achats.forEach(a => { const x = at(a.date); if (x) x.out += Number(a.cost); });
-    depenses.forEach(d => { const x = at(d.date); if (x) x.out += Number(d.amount); });
-    while (months.length > 3 && !months[0].in && !months[0].out) months.shift();
-    const max = Math.max(50, ...months.map(x => Math.max(x.in, x.out))), h = v => Math.max(v ? 2 : 0, Math.round(v / max * 100));
-    return `<div class="legend"><span><i class="in"></i>Ventes</span><span><i class="out"></i>Dépenses</span></div>
-      <div class="mchart" role="img" aria-label="Ventes et dépenses par mois">${months.map(x => `<div class="mc">
-        <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${MOIS[x.m]} : ${dmMoney(x.in)} de ventes"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.out)}%" title="${MOIS[x.m]} : ${dmMoney(x.out)} dépensés"><span>${x.out ? Math.round(x.out) : ''}</span></div></div>
-        <b>${MOIS[x.m]}</b><small class="${x.in - x.out >= 0 ? 'p' : 'n'}">${x.in || x.out ? (x.in - x.out >= 0 ? '+' : '−') + Math.abs(Math.round(x.in - x.out)) + ' $' : ''}</small></div>`).join('')}</div>`;
+  function trendChart(unit){
+    const sales = allSales(), B = [], d = new Date(), J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    if (unit === 'jour') for (let i = 6; i >= 0; i--) { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i).getTime(); B.push({ a, b: a + 864e5, l: i ? J[new Date(a).getDay()] : 'auj.' }); }
+    else if (unit === 'semaine') { const w = startOf('semaine'); for (let i = 5; i >= 0; i--) { const a = w - i * 7 * 864e5; B.push({ a, b: a + 7 * 864e5, l: i ? new Date(a).getDate() + ' ' + MOIS[new Date(a).getMonth()] : 'cette sem.' }); } }
+    else for (let i = 5; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); B.push({ a: x.getTime(), b: new Date(d.getFullYear(), d.getMonth() - i + 1, 1).getTime(), l: MOIS[x.getMonth()] }); }
+    B.forEach(x => { x.in = 0; x.g = 0; });
+    sales.forEach(s => { const x = B.find(b => s.date >= b.a && s.date < b.b); if (x) { x.in += s.total; x.g += saleGain(s); } });
+    const max = Math.max(20, ...B.map(x => x.in)), h = v => Math.max(v > 0 ? 2 : 0, Math.round(v / max * 100));
+    return `<div class="legend"><span><i class="in"></i>Ventes</span><span><i class="out"></i>Ton gain</span></div>
+      <div class="mchart" role="img" aria-label="Ventes et gain">${B.map(x => `<div class="mc">
+        <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${x.l} : ${dmMoney(Math.round(x.in))} de ventes"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.g)}%" title="${x.l} : ${dmMoney(Math.round(x.g))} de gain"></div></div>
+        <b>${x.l}</b></div>`).join('')}</div>`;
   }
   el('p-home').addEventListener('click', e => {
-    const per = e.target.closest('[data-period]'); if (per) { period = per.dataset.period; renderHome(); return; }
+    const per = e.target.closest('[data-period]'); if (per) { homeP = per.dataset.period; renderHome(); return; }
     const go = e.target.closest('[data-go]'); if (go) { const [t, f] = go.dataset.go.split(':'); if (t === 'orders') oFilter = f; else pFilter = f; showTab(t); return; }
     const n = e.target.closest('[data-new]'); if (n) n.dataset.new === 'parfum' ? openModal(null) : openForm(n.dataset.new);
   });
@@ -820,41 +845,45 @@
     box.innerHTML = mView === 'resume' ? resumeHTML() : mView === 'ventes' ? ventesHTML() : mView === 'achats' ? achatsHTML() : mView === 'depenses' ? depensesHTML() : histoHTML();
   }
   function resumeHTML(){
-    const c = stats(range(period)), reste = c.gain - c.autres;
+    const c = stats(range(moneyP)), reste = c.gain - c.autres;
     const rows = perfumes.map(p => { const g = gainOf(p); let n = 0, tot = 0; c.S.forEach(x => x.items.forEach(i => { if (i.perfumeId === p.id) { n += i.qty; if (g != null) tot += i.qty * (g - (p.price - i.price)); } })); return { p, g, n, tot }; })
       .sort((a, b) => b.tot - a.tot || b.n - a.n);
-    return `${periodChips()}
+    return `<div class="list-top">${periodChips(moneyP, ['semaine', 'mois', 'tout'])}</div>
       <div class="kpis">
         <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(c.entre))}</b><span>${c.S.length} vente${c.S.length > 1 ? 's' : ''} · ${dmMoney(Math.round(c.rabais))} de rabais</span></div>
-        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain sur les décants</small><b>${dmMoney(Math.round(c.gain))}</b><span>rabais déjà enlevés</span></div>
-        <div class="kpi ${reste >= 0 ? 'pos' : 'neg'}" style="--c:var(--gold)"><small>Il te reste</small><b>${reste < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(reste)))}</b><span>gain − ${dmMoney(Math.round(c.autres))} d'autres dépenses</span></div>
+        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain ${tip('Gain inscrit sur chaque parfum × décants vendus, moins les rabais. Le gain se change dans Parfums.')}</small><b>${dmMoney(Math.round(c.gain))}</b><span>rabais déjà enlevés</span></div>
+        <div class="kpi ${reste >= 0 ? 'pos' : 'neg'}" style="--c:var(--gold)"><small>Il te reste ${tip("Ton gain moins les autres dépenses (flacons vides, étiquettes, pub, livraison). C'est le vrai profit de la période.")}</small><b>${reste < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(reste)))}</b><span>gain − ${dmMoney(Math.round(c.autres))} d'autres dépenses</span></div>
       </div>
-      <div class="card"><h3>Gain par parfum <small>${PER_L[period].toLowerCase()}</small></h3>
+      <div class="card"><h3>Gain par parfum <small>${PER_L[moneyP].toLowerCase()}</small></h3>
         <div class="tbl-wrap"><table class="tbl stack cmp"><thead><tr><th>Parfum</th><th>Prix</th><th>Ton gain / décant</th><th>Vendus</th><th>Gain total</th></tr></thead><tbody>
         ${rows.map(r => `<tr><td class="m"><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td class="x" data-l="Prix">${dmMoney(r.p.price)}</td><td class="x" data-l="Gain par décant">${r.g != null ? `<span class="pill ok">${dmMoney(r.g)}</span>${Number(r.p.gain) > 0 ? '' : ' <small style="display:inline">calculé</small>'}` : '<span class="pill warn">à inscrire</span>'}</td><td class="x" data-l="Vendus">${r.n}</td><td class="t"><b>${dmMoney(Math.round(r.tot))}</b></td></tr>`).join('')}
         </tbody></table></div></div>`;
   }
   const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
   const chPill = c => `<span class="pill ${c === 'Site' ? 'site' : c === 'Instagram' ? 'ig' : ''}">${dmEsc(c)}</span>`;
+  const sumLine = (items) => `<div class="sumline">${items.map(([k, v, c]) => `<span><small>${k}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b></span>`).join('')}</div>`;
   function ventesHTML(){
-    const l = allSales();
-    return `<div class="help"><span>💡</span><span>Les commandes du site marquées <b>Remise</b> s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne avec <b>+ Vente</b>, avec le <b>rabais</b> donné au client s'il y en a un.</span></div>
+    const r = range(listP), l = allSales().filter(x => inR(x.date, r));
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Les commandes du site marquées « Remise » s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne, avec le rabais donné au client.")}</div>
+      ${sumLine([['Ventes', l.length], ['Payé', dmMoney(Math.round(l.reduce((s, x) => s + x.total, 0)))], ['Rabais', dmMoney(Math.round(l.reduce((s, x) => s + (x.discount || 0), 0)))], ['Ton gain', dmMoney(Math.round(l.reduce((s, x) => s + saleGain(x), 0))), 'var(--ok)']])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Client</th><th>Décants</th><th>Rabais</th><th>Gain</th><th>Payé</th><th></th></tr></thead><tbody>
       ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m">${chPill(s.channel)}${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? `<span class="pill warn">−${dmMoney(s.discount)}</span>` : ''}</td><td class="x" data-l="Gain"><b style="color:var(--ok)">${dmMoney(Math.round(saleGain(s) * 100) / 100)}</b></td><td class="t"><b>${dmMoney(s.total)}</b></td>
-        <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente pour le moment.</div>'}`;
+        <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente sur cette période.</div>'}`;
   }
   function achatsHTML(){
-    const l = [...achats].sort((a, b) => b.date - a.date);
-    return `<div class="help"><span>💡</span><span>Note chaque <b>grande bouteille</b> achetée : le coût d'un décant et le niveau de stock se calculent tout seuls.</span></div>
+    const r = range(listP), l = achats.filter(x => inR(x.date, r)).sort((a, b) => b.date - a.date);
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Note chaque grande bouteille achetée : le niveau de stock et le coût d'un décant se calculent tout seuls.")}</div>
+      ${sumLine([['Bouteilles', l.length], ['Payé', dmMoney(Math.round(l.reduce((s, x) => s + Number(x.cost), 0)))], ['Achetés', l.reduce((s, x) => s + Number(x.ml), 0) + ' ml']])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Parfum</th><th>Format</th><th>Prix payé</th><th>Coût d'un décant</th><th></th></tr></thead><tbody>
       ${l.map(a => `<tr><td class="d">${dayStr(a.date)}</td><td class="m"><b>${dmEsc(a.name)}</b><small>${dmEsc(a.brand)}${a.supplier ? ' · ' + dmEsc(a.supplier) : ''}</small></td><td class="x" data-l="Format">${a.ml} ml</td><td class="t"><b>${dmMoney(a.cost)}</b></td>
-        <td class="x" data-l="Coût d’un décant">${dmMoney(Math.round(a.cost / a.ml * per() * 100) / 100)}</td><td class="a"><button class="btn danger sm" data-del="achats:${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucun achat noté.</div>'}`;
+        <td class="x" data-l="Coût d’un décant">${dmMoney(Math.round(a.cost / a.ml * per() * 100) / 100)}</td><td class="a"><button class="btn danger sm" data-del="achats:${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucun achat sur cette période.</div>'}`;
   }
   function depensesHTML(){
-    const l = [...depenses].sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
-    return `<div class="help"><span>💡</span><span>Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité… Total depuis le début : <b>${dmMoney(tot)}</b>.</span></div>
+    const r = range(listP), l = depenses.filter(x => inR(x.date, r)).sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité…")}</div>
+      ${sumLine([['Dépenses', l.length], ['Total', dmMoney(Math.round(tot))]])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Catégorie</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>
-      ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense notée.</div>'}`;
+      ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense sur cette période.</div>'}`;
   }
   function events(){
     const ev = [];
@@ -865,19 +894,26 @@
     journal.forEach(j => ev.push(j));
     return ev.sort((a, b) => b.at - a.at);
   }
+  function weekLabel(ms){
+    const w = startOf('semaine', new Date(ms)), cur = startOf('semaine');
+    if (w === cur) return 'Cette semaine'; if (w === cur - 7 * 864e5) return 'Semaine dernière';
+    const e = new Date(w + 6 * 864e5), b = new Date(w); return `Semaine du ${b.getDate()} ${MOIS[b.getMonth()]} au ${e.getDate()} ${MOIS[e.getMonth()]}`;
+  }
   function histoHTML(){
-    const T = { tout: 'Tout', commande: 'Commandes', vente: 'Ventes', achat: 'Achats', depense: 'Dépenses', prix: 'Prix et stock', statut: 'Statuts et rabais', parfum: 'Catalogue' };
-    const all = events(), l = all.filter(e => hFilter === 'tout' || e.type === hFilter), shown = l.slice(0, hShow);
-    let lastDay = '';
+    const T = { tout: 'Tout', commande: 'Commandes', vente: 'Ventes', argent: 'Achats et dépenses', modif: 'Changements' };
+    const G = { commande: 'commande', vente: 'vente', achat: 'argent', depense: 'argent', prix: 'modif', statut: 'modif', parfum: 'modif' };
+    const all = events(), l = all.filter(e => hFilter === 'tout' || G[e.type] === hFilter), shown = l.slice(0, hShow);
+    let lastW = '';
     return `<div class="chips">${Object.entries(T).map(([k, v]) => `<button class="chip" data-hf="${k}" aria-pressed="${hFilter === k}">${v}</button>`).join('')}</div>
-      <div class="histo">${shown.map(e => { const d = dayStr(e.at), head = d !== lastDay ? `<h4>${d}</h4>` : ''; lastDay = d;
-        return `${head}<div class="ev t-${e.type}"><i></i><span>${dmEsc(e.text)}</span><time>${new Date(e.at).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')}</time></div>`; }).join('') || '<div class="empty">Rien pour le moment.</div>'}</div>
+      <div class="histo">${shown.map(e => { const w = weekLabel(e.at), head = w !== lastW ? `<h4>${w}</h4>` : ''; lastW = w; const d = new Date(e.at);
+        return `${head}<div class="ev t-${e.type}"><i></i><span>${dmEsc(e.text)}</span><time>${d.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' })} · ${d.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')}</time></div>`; }).join('') || '<div class="empty">Rien pour le moment.</div>'}</div>
       ${l.length > hShow ? `<button class="btn ghost" id="h-more" style="margin-top:12px">Voir plus (${l.length - hShow})</button>` : ''}`;
   }
   el('m-nav').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; mView = b.dataset.g; document.querySelectorAll('#m-nav [data-g]').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderMoney(); };
   el('m-add').onclick = e => { const b = e.target.closest('[data-new]'); if (b) openForm(b.dataset.new); };
   el('m-body').addEventListener('click', async e => {
-    const pe = e.target.closest('[data-period]'); if (pe) { period = pe.dataset.period; renderMoney(); return; }
+    const pe = e.target.closest('[data-period]'); if (pe) { moneyP = pe.dataset.period; renderMoney(); return; }
+    const lp = e.target.closest('[data-lp]'); if (lp) { listP = lp.dataset.lp; renderMoney(); return; }
     const hf = e.target.closest('[data-hf]'); if (hf) { hFilter = hf.dataset.hf; hShow = 60; renderMoney(); return; }
     if (e.target.id === 'h-more') { hShow += 60; renderMoney(); return; }
     const del = e.target.closest('[data-del]');
@@ -1016,6 +1052,13 @@
     DB.watchCol('journal', l => { journal = l; if (mView === 'histo') renderMoney(); });
   }
 
+  // Les « i » : au toucher sur cellulaire, et la bulle reste dans l'écran
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.info');
+    document.querySelectorAll('.info.on').forEach(x => x !== b && x.classList.remove('on'));
+    if (!b) return;
+    const r = b.getBoundingClientRect(); b.classList.toggle('r', r.left > innerWidth - 140); b.classList.toggle('on');
+  });
   /* ---------- Réglages ---------- */
   function fillSettings(){
     if (document.activeElement && document.activeElement.closest('#settings')) return;
