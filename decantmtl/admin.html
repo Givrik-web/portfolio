@@ -95,7 +95,7 @@
   .help b{color:var(--ink)}
 
   /* ---------- Accueil ---------- */
-  .todo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
   .td{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);padding:18px;border:0;text-align:left;transition:transform .2s var(--ease)}
   .td:hover{transform:translateY(-2px)}
   .td b{font-family:var(--serif);font-size:2.3rem;font-weight:500;line-height:1}
@@ -109,7 +109,7 @@
   .sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
   .sec-title h2{font-size:1.6rem}
   .sec-title .chips{margin:0}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}
   .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--soft2))}
   .kpi small{font-size:.76rem;font-weight:700;color:var(--muted)}
@@ -117,13 +117,18 @@
   .kpi span{font-size:.76rem;color:var(--muted)}
   .kpi .up{color:var(--ok);font-weight:800}.kpi .down{color:var(--err);font-weight:800}
   .kpi.pos b{color:var(--ok)}.kpi.neg b{color:var(--err)}
-  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
   .quick button{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:.88rem;text-align:left}
   .quick button:hover{border-color:var(--wine);color:var(--wine)}
   .quick i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;background:var(--wine-l);color:var(--wine)}
   .quick button:nth-child(2) i{background:var(--blue-l);color:var(--blue)}
   .quick button:nth-child(3) i{background:var(--err-l);color:var(--err)}
   .quick button:nth-child(4) i{background:var(--gold-l);color:var(--gold-d)}
+  .more{margin-top:16px}
+  .more > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);margin-bottom:14px}
+  .more > summary::-webkit-details-marker{display:none}
+  .more > summary::after{content:"▾";color:var(--wine)}
+  .more[open] > summary::after{content:"▴"}
   .bars{list-style:none;display:grid;gap:12px}
   .bars li{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto;gap:12px;align-items:center}
   .bars b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,6 +186,8 @@
   .o-info{display:grid;gap:7px;font-size:.86rem;align-content:start}
   .o-info > span{display:flex;gap:8px;align-items:flex-start}
   .o-info svg.i{width:17px;height:17px;flex-basis:17px;color:var(--muted);margin-top:1px}
+  .o-disc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:.82rem;font-weight:700;color:var(--ok);background:var(--ok-l);border-radius:10px;padding:7px 10px}
+  .o-disc .price-in{flex:0 0 100px}.o-disc input{padding:7px 24px 7px 10px;font-size:.88rem}
   .o-note{background:var(--gold-l);border-radius:8px;padding:8px 10px;font-size:.84rem}
   .o-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
   .o-act .next{flex:1 1 220px}
@@ -202,7 +209,9 @@
   .p-tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   .p-tools input{flex:1;min-width:200px;border-radius:12px}
   .plist{display:grid;gap:8px}
-  .prow{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1.2fr) 100px auto auto;gap:16px;align-items:center}
+  .prow{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr) 96px 96px auto auto;gap:14px;align-items:center}
+  .pin{gap:3px}.pin small{font-size:.66rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .pin.gain small{color:var(--ok)}.pin.gain input{border-color:#bfdcc9;background:#f6fbf7;color:var(--ok)}
   .prow.out{background:#f8f1ea}
   .prow .th{width:52px;height:64px;border-radius:10px;background:var(--tint,var(--soft));display:grid;place-items:center;overflow:hidden}
   .prow .th .vial{width:58%}
@@ -213,7 +222,7 @@
   .lvl{display:grid;gap:5px;font-size:.78rem}
   .lvl .bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
   .lvl .bar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
-  .lvl.low .bar i{background:var(--gold)}.lvl.empty .bar i{background:var(--err)}
+  .lvl.low .bar i{background:var(--gold)}.lvl.vid .bar i{background:var(--err)}
   .lvl b{font-weight:800}
   .lvl .mg{color:var(--muted)}
   .lvl .mg em{font-style:normal;font-weight:800;color:var(--ok)}
@@ -281,9 +290,8 @@
   .toast.on{transform:translate(-50%,0);visibility:visible}
 
   @media (max-width:1050px){
-    .todo,.kpis,.quick{grid-template-columns:1fr 1fr}
-    .prow{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 92px;grid-template-areas:"th nm lv pr" "th nm st ed"}
-    .prow .th{grid-area:th}.prow .nm{grid-area:nm}.prow .lvl{grid-area:lv}.prow .price-in{grid-area:pr}.prow .toggle{grid-area:st}.prow .ed{grid-area:ed;justify-self:end}
+    .prow{grid-template-columns:52px minmax(0,1fr) 92px 92px;grid-template-areas:"th nm pr gn" "th lv st ed"}
+    .prow .th{grid-area:th}.prow .nm{grid-area:nm}.prow .lvl{grid-area:lv}.prow .pin{grid-area:pr}.prow .pin.gain{grid-area:gn}.prow .toggle{grid-area:st}.prow .ed{grid-area:ed;justify-self:end}
   }
   @media (max-width:820px){
     .login{grid-template-columns:1fr}
@@ -302,15 +310,17 @@
     .top{flex-wrap:wrap}
     main{padding:12px 16px 40px}
     .grid2{grid-template-columns:1fr}
-    .todo{gap:8px}.td{padding:14px}.td b{font-size:1.9rem}
+    .todo{gap:8px}.td{padding:12px}.td b{font-size:1.7rem}.td span{font-size:.76rem}.td em{display:none}
+    .quick{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}
     .kpis{gap:8px}.kpi{padding:14px}.kpi b{font-size:1.5rem}
-    .quick{gap:8px}.quick button{padding:11px;font-size:.82rem}
+    .quick{gap:6px}.quick button{padding:10px 12px;font-size:.84rem}
     .o-body{grid-template-columns:1fr}
     .o-head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"av who sum" "av pill sum";gap:4px 12px}
     .o-head .av{grid-area:av}.o-head .who{grid-area:who}.o-head .sum{grid-area:sum}.o-head .st-pill{grid-area:pill;justify-self:start}
     .o-act .next{flex:1 1 100%}.o-act .btn.ghost{flex:1 1 0}
     .o-head .sum b{font-size:1.25rem}
-    .prow{grid-template-columns:48px minmax(0,1fr) 88px;grid-template-areas:"th nm pr" "lv lv lv" "st st ed";row-gap:10px}
+    .prow{grid-template-columns:48px minmax(0,1fr) 1fr;grid-template-areas:"th nm nm" "pr pr gn" "lv lv lv" "st st ed";row-gap:10px}
     .form,.settings .two{grid-template-columns:1fr}
     .value{grid-template-columns:1fr 1fr}
     .tbl{font-size:.8rem}.tbl th,.tbl td{padding:9px 8px}
@@ -322,6 +332,7 @@
     .tbl.stack td.m{order:1;flex:1;min-width:0}.tbl.stack td.t{order:2;font-size:1rem}
     .tbl.stack td.x{order:3;flex:1 1 100%}.tbl.stack td.x[data-l]::before{content:attr(data-l) " : ";color:var(--muted)}
     .tbl.stack td.x:empty{display:none}
+    .tbl.stack.cmp td.m{flex:1 1 calc(100% - 100px)}.tbl.stack.cmp td.x{flex:0 0 auto;font-size:.78rem}
     .tbl.stack td.d{order:4;flex:1;font-size:.76rem;color:var(--muted)}.tbl.stack td.a{order:5}
     .tbl.stack td.a:empty{display:none}
     .mc-bars{height:140px;gap:2px}.mb span{font-size:.6rem}.mc b{font-size:.72rem}.mc small{font-size:.64rem}
@@ -411,7 +422,7 @@
           <button class="btn wine" id="p-add">+ Ajouter un parfum</button>
         </div>
         <div class="chips" id="p-filters"></div>
-        <div class="help"><span>💡</span><span>Change un <b>prix</b> directement dans la case (enregistré dès que tu sors de la case). L'interrupteur cache un parfum du site quand il est en <b>rupture</b>. Le niveau se calcule avec les bouteilles achetées et les décants vendus.</span></div>
+        <div class="help"><span>💡</span><span>Inscris le <b>prix</b> et <b>ton gain</b> sur chaque décant (ex. prix 27 $, gain 12 $). C'est enregistré dès que tu sors de la case. L'interrupteur met un parfum en <b>rupture</b> sur le site.</span></div>
         <div class="plist" id="plist"></div>
       </section>
 
@@ -468,6 +479,7 @@
       <label>Marque<input id="pf-brand" required maxlength="40" placeholder="Dior"></label>
       <label>Nom du parfum<input id="pf-name" required maxlength="60" placeholder="Sauvage Eau de Parfum"></label>
       <label>Prix du décant de 10 ml ($)<input id="pf-price" type="number" required min="1" step="0.5" placeholder="25"></label>
+      <label>Ton gain sur un décant ($) <small>(ce que tu gagnes)</small><input id="pf-gain" type="number" min="0" step="0.5" placeholder="12"></label>
       <label>Pour qui<select id="pf-genre"><option value="homme">Homme</option><option value="femme">Femme</option><option value="unisexe">Unisexe</option></select></label>
       <label>Famille<select id="pf-fam"></select></label>
       <label>Popularité (1 à 10)<input id="pf-pop" type="number" min="1" max="10" value="5"></label>
@@ -564,12 +576,24 @@
       return { p, ml, cost, n, left, unit, margin: unit != null ? (p.price - unit) / p.price : null, buys: buys.length, bottle: last ? Number(last.ml) : 0 };
     });
   }
+  // Gain (intérêt) par décant : celui inscrit par l'équipe, sinon calculé avec le prix de la bouteille
+  function gainOf(p){
+    if (!p) return null;
+    if (Number(p.gain) > 0) return Number(p.gain);
+    const buys = achats.filter(a => a.perfumeId === p.id), ml = buys.reduce((s, a) => s + Number(a.ml), 0), cost = buys.reduce((s, a) => s + Number(a.cost), 0);
+    return ml ? Math.round((p.price - cost / ml * per()) * 100) / 100 : null;
+  }
+  function saleGain(x){
+    let g = 0;
+    x.items.forEach(i => { const p = perfumes.find(q => q.id === i.perfumeId), u = gainOf(p); if (u != null) g += i.qty * (u - ((p.price || i.price) - i.price)); });
+    return g - (x.discount || 0);
+  }
   const isLow = r => r.buys && r.left < (Number(settings.lowStock) || 30);
   function stats(r){
     const S = allSales().filter(s => inR(s.date, r));
     const entre = S.reduce((s, x) => s + x.total, 0), nDec = S.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0);
     const achat = achats.filter(a => inR(a.date, r)).reduce((s, a) => s + Number(a.cost), 0), autres = depenses.filter(d => inR(d.date, r)).reduce((s, d) => s + Number(d.amount), 0);
-    return { S, entre, nDec, achat, autres, depense: achat + autres, profit: entre - achat - autres, panier: S.length ? entre / S.length : 0, rabais: S.reduce((s, x) => s + (x.discount || 0), 0) };
+    return { S, entre, nDec, achat, autres, gain: S.reduce((s, x) => s + saleGain(x), 0), depense: achat + autres, profit: entre - achat - autres, panier: S.length ? entre / S.length : 0, rabais: S.reduce((s, x) => s + (x.discount || 0), 0) };
   }
   const delta = (a, b) => { if (b == null || !b) return ''; const v = Math.round((a - b) / Math.abs(b) * 100); return v === 0 ? '<span>stable</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${Math.abs(v)} %</span> <span>vs période d'avant</span>`; };
   const PER_L = { '7': '7 jours', '30': '30 jours', mois: 'Ce mois', tout: 'Depuis le début' };
@@ -597,34 +621,34 @@
     const h = new Date().getHours(), hello = h < 12 ? 'Bon matin' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
     el('pg-title').textContent = hello + ' 👋';
     box.innerHTML = `
-      <div class="sec-title"><h2>À faire maintenant</h2></div>
       <div class="todo">
         <button class="td t1 ${nNew ? '' : 'zero'}" data-go="orders:nouvelle"><b>${nNew}</b><span>Commande${s(nNew)} à contacter</span><em>Voir →</em></button>
         <button class="td t2 ${nConf ? '' : 'zero'}" data-go="orders:open"><b>${nConf}</b><span>Commande${s(nConf)} en cours</span><em>Voir →</em></button>
         <button class="td t3 ${low.length ? '' : 'zero'}" data-go="stock:low"><b>${low.length}</b><span>Parfum${s(low.length)} à racheter</span><em>Voir →</em></button>
-        <button class="td t4 ${out.length ? '' : 'zero'}" data-go="stock:out"><b>${out.length}</b><span>En rupture sur le site</span><em>Voir →</em></button>
       </div>
       <div class="quick">
         <button data-new="vente"><i>＋</i>Noter une vente</button>
         <button data-new="achat"><i>🧴</i>Noter un achat</button>
         <button data-new="depense"><i>－</i>Noter une dépense</button>
-        <button data-new="parfum"><i>✦</i>Ajouter un parfum</button>
       </div>
-      <div class="sec-title"><h2>Comment ça va</h2>${periodChips()}</div>
+      <div class="sec-title"><h2>Tes chiffres</h2>${periodChips()}</div>
       <div class="kpis">
         <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(cur.entre))}</b>${old ? `<div>${delta(cur.entre, old.entre)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
-        <div class="kpi ${cur.profit >= 0 ? 'pos' : 'neg'}" style="--c:var(--ok)"><small>Profit (ventes − dépenses)</small><b>${cur.profit < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(cur.profit)))}</b><span>${dmMoney(Math.round(cur.depense))} dépensés</span></div>
+        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain</small><b>${dmMoney(Math.round(cur.gain))}</b><span>après ${dmMoney(Math.round(cur.rabais))} de rabais</span></div>
         <div class="kpi" style="--c:var(--gold)"><small>Décants vendus</small><b>${cur.nDec}</b>${old ? `<div>${delta(cur.nDec, old.nDec)}</div>` : `<span>${cur.S.length} vente${s(cur.S.length)}</span>`}</div>
-        <div class="kpi" style="--c:var(--blue)"><small>Panier moyen</small><b>${dmMoney(Math.round(cur.panier))}</b><span>par client · ${dmMoney(Math.round(cur.rabais))} de rabais</span></div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>Meilleurs vendeurs <small>${PER_L[period].toLowerCase()}</small></h3>${topL.length ? `<ol class="bars">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-        <div class="card"><h3>Meilleurs clients <small>depuis le début</small></h3>${clL.length ? `<ul class="clients">${clL.map(c => `<li><span class="av" style="--c:${colorOf(c.name)}">${dmEsc(initials(c.name))}</span><div><b>${dmEsc(c.name)}</b><small>${c.n} achat${s(c.n)} · dernier ${ago(c.last)}</small></div><em>${dmMoney(Math.round(c.tot))}</em></li>`).join('')}</ul>` : '<p class="muted">Écris le nom du client quand tu notes une vente pour le voir ici.</p>'}</div>
-        <div class="card"><h3>D'où viennent les ventes <small>${PER_L[period].toLowerCase()}</small></h3>${chL.length ? `<ul class="bars">${chL.map(([k, v]) => `<li><div><b>${dmEsc(k)}</b><small>${dmMoney(Math.round(v))}</small></div><span class="tb"><i style="width:${Math.round(v / chT * 100)}%;--c:${CHC[k] || 'var(--muted)'}"></i></span><em>${Math.round(v / chT * 100)} %</em></li>`).join('')}</ul>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-        <div class="card"><h3>Ce qui reste en stock</h3><div class="value"><div><small>Valeur payée</small><b>${dmMoney(Math.round(vCost))}</b></div><div><small>Si tout est vendu</small><b style="color:var(--ok)">${dmMoney(Math.round(vSell))}</b></div></div>
+        <div class="card"><h3>Meilleurs vendeurs</h3>${topL.length ? `<ol class="bars">${topL.map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+        <div class="card"><h3>Ventes par mois</h3>${monthChart(allSales())}</div>
+      </div>
+      <details class="more"><summary>Voir plus de chiffres</summary>
+      <div class="grid2">
+        <div class="card"><h3>Meilleurs clients</h3>${clL.length ? `<ul class="clients">${clL.map(c => `<li><span class="av" style="--c:${colorOf(c.name)}">${dmEsc(initials(c.name))}</span><div><b>${dmEsc(c.name)}</b><small>${c.n} achat${s(c.n)} · dernier ${ago(c.last)}</small></div><em>${dmMoney(Math.round(c.tot))}</em></li>`).join('')}</ul>` : '<p class="muted">Écris le nom du client quand tu notes une vente pour le voir ici.</p>'}</div>
+        <div class="card"><h3>D'où viennent les ventes</h3>${chL.length ? `<ul class="bars">${chL.map(([k, v]) => `<li><div><b>${dmEsc(k)}</b><small>${dmMoney(Math.round(v))}</small></div><span class="tb"><i style="width:${Math.round(v / chT * 100)}%;--c:${CHC[k] || 'var(--muted)'}"></i></span><em>${Math.round(v / chT * 100)} %</em></li>`).join('')}</ul>` : '<p class="muted">Aucune vente sur cette période.</p>'}
+          <p class="muted" style="margin-top:14px">Panier moyen : <b style="color:var(--ink)">${dmMoney(Math.round(cur.panier))}</b> par client</p></div>
+        <div class="card wide"><h3>Ce qui reste en stock</h3><div class="value"><div><small>Valeur payée</small><b>${dmMoney(Math.round(vCost))}</b></div><div><small>Si tout est vendu</small><b style="color:var(--ok)">${dmMoney(Math.round(vSell))}</b></div></div>
           <p class="muted" style="margin-top:10px">≈ ${rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()), 0)} décants encore possibles avec les bouteilles entamées.</p></div>
-        <div class="card wide"><h3>Ventes et dépenses par mois</h3>${monthChart(allSales())}</div>
-      </div>`;
+      </div></details>`;
   }
   function monthChart(sales){
     const now = new Date(), months = [];
@@ -671,7 +695,8 @@
       <div class="steps ${o.status === 'remise' ? 'done' : o.status === 'annulee' ? 'cancel' : ''}" aria-label="Étape : ${STATUTS[o.status]}">${['Reçue', 'Contactée', 'Confirmée', 'Remise'].map((l, i) => `<div class="${o.status !== 'annulee' && i <= idx ? 'on' : ''}">${l}</div>`).join('')}</div>
       <div class="o-body">
         <div class="o-items">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.brand)} ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
-          ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total à encaisser</span><span>${dmMoney(o.total)}</span></div></div>
+          ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total à encaisser</span><span>${dmMoney(o.total)}</span></div>
+          ${o.status === 'annulee' ? '' : `<label class="o-disc">Rabais pour ce client<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>`}</div>
         <div class="o-info">
           <span>${ic('phone')}<span><a href="tel:+1${tel}"><b>${dmEsc(o.phone)}</b></a> · préfère <b>${how}</b></span></span>
           ${o.insta ? `<span>${ic('ig')}${dmEsc(o.insta)}</span>` : ''}
@@ -681,8 +706,7 @@
       </div>
       ${o.status === 'annulee' || o.status === 'remise' ? `<div class="o-act">${contactBtns}<span style="flex:1"></span><button class="btn ghost sm" data-set="${o.id}:${o.status === 'remise' ? 'confirmee' : 'nouvelle'}">↺ ${o.status === 'remise' ? 'Pas encore remise' : 'Réactiver'}</button></div>`
         : `<div class="o-act"><button class="btn ${o.status === 'confirmee' ? 'ok' : 'wine'} next" data-set="${o.id}:${nx[1]}">${nx[0]}</button>${contactBtns}</div>
-      <details class="o-more"><summary>Rabais, annuler…</summary><div class="in">
-        <label>Rabais ($)<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>
+      <details class="o-more"><summary>Annuler ou revenir en arrière</summary><div class="in">
         ${idx > 0 ? `<button class="btn ghost sm" data-set="${o.id}:${FLOW[idx - 1]}">← Étape d'avant</button>` : ''}
         <button class="btn danger sm" data-cancel="${o.id}">Annuler la commande</button></div></details>`}
     </article>`;
@@ -712,11 +736,11 @@
   el('p-q').addEventListener('input', renderPerfumes);
   el('p-filters').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; pFilter = b.dataset.f; renderPerfumes(); };
   function levelHTML(r){
-    if (!r.buys) return `<div class="lvl"><span class="muted" style="font-size:.78rem">Aucune bouteille notée</span><span class="mg">Ajoute un achat pour voir le niveau et la marge</span></div>`;
+    if (!r.buys) return `<div class="lvl"><span class="muted" style="font-size:.78rem">Aucune bouteille notée</span></div>`;
     const left = Math.max(0, r.left), pct = r.bottle ? Math.min(100, Math.round(left / r.bottle * 100)) : 0, nd = Math.floor(left / per());
-    const cls = r.left <= 0 ? 'empty' : isLow(r) ? 'low' : '';
+    const cls = r.left <= 0 ? 'vid' : isLow(r) ? 'low' : '';
     return `<div class="lvl ${cls}"><span><b>${r.left <= 0 ? 'Vide' : `${Math.round(left)} ml`}</b>${r.left > 0 ? ` · ≈ ${nd} décant${nd > 1 ? 's' : ''}` : ' · à racheter'}</span><span class="bar"><i style="width:${Math.max(r.left > 0 ? 4 : 100, pct)}%"></i></span>
-      <span class="mg">Coût ${dmMoney(Math.round(r.unit * 100) / 100)} · marge <em class="${r.margin < .3 ? 'w' : ''}">${Math.round(r.margin * 100)} %</em> · ${r.n} vendu${r.n > 1 ? 's' : ''}</span></div>`;
+</div>`;
   }
   function renderPerfumes(){
     const rows = stockRows(), q = el('p-q').value.toLowerCase();
@@ -728,7 +752,8 @@
         <div class="th" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, 'a' + p.id)}</div>
         <div class="nm"><small>${dmEsc(p.brand)}</small><b>${dmEsc(p.name)}</b><span>${(FAMILLES[p.famille] || {}).label || ''} · ${GENRES[p.genre] || ''}${p.nouveau ? ' · Nouveau' : ''}</span></div>
         ${levelHTML(r)}
-        <span class="price-in"><input type="number" min="1" step="0.5" value="${p.price}" data-price="${p.id}" aria-label="Prix de ${dmEsc(p.name)}"></span>
+        <label class="pin"><small>Prix</small><span class="price-in"><input type="number" min="1" step="0.5" value="${p.price}" data-price="${p.id}" aria-label="Prix de ${dmEsc(p.name)}"></span></label>
+        <label class="pin gain"><small>Ton gain</small><span class="price-in"><input type="number" min="0" step="0.5" value="${Number(p.gain) > 0 ? p.gain : ''}" placeholder="${gainOf(p) != null ? Math.round(gainOf(p)) : '?'}" data-gain="${p.id}" aria-label="Gain sur ${dmEsc(p.name)}"></span></label>
         <label class="toggle"><input type="checkbox" data-stock="${p.id}" ${p.stock ? 'checked' : ''}><span class="sw"></span><span>${p.stock ? 'En vente' : 'Rupture'}</span></label>
         <button class="btn ghost sm ed" data-edit="${p.id}">Modifier</button>
       </div>`; }).join('') : '<div class="empty">Aucun parfum ici.</div>';
@@ -741,9 +766,16 @@
       if (v === p.price) return;
       await DB.savePerfume({ ...p, price: v }); toast(`${p.name} : ${dmMoney(v)}`); log('prix', `Prix de ${p.brand} ${p.name} : ${dmMoney(p.price)} → ${dmMoney(v)}`);
     }
+    const gn = e.target.closest('[data-gain]');
+    if (gn) {
+      const p = perfumes.find(x => x.id === gn.dataset.gain), v = gn.value === '' ? 0 : Math.round(Number(gn.value) * 2) / 2;
+      if (!p || v < 0 || v >= p.price) { gn.value = Number(p && p.gain) > 0 ? p.gain : ''; toast('Le gain doit être plus petit que le prix.'); return; }
+      if (v === Number(p.gain || 0)) return;
+      await DB.savePerfume({ ...p, gain: v }); toast(v ? `${p.name} : tu gagnes ${dmMoney(v)} par décant` : `${p.name} : gain calculé automatiquement`); log('prix', `Gain sur ${p.brand} ${p.name} : ${dmMoney(v)} par décant`);
+    }
     if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en vente' : 'rupture de stock'}`); log('prix', `${p.brand} ${p.name} : ${st.checked ? 'remis en stock' : 'mis en rupture'}`); }
   });
-  el('plist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-price]')) e.target.blur(); });
+  el('plist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-price],[data-gain]')) e.target.blur(); });
   el('plist').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openModal(perfumes.find(x => x.id === b.dataset.edit)); });
   el('p-add').onclick = () => openModal(null);
 
@@ -755,7 +787,7 @@
   function openModal(p){
     editing = p; photo = p ? p.photo || null : null;
     el('m-title').textContent = p ? 'Modifier le parfum' : 'Ajouter un parfum';
-    el('pf-brand').value = p ? p.brand : ''; el('pf-name').value = p ? p.name : ''; el('pf-price').value = p ? p.price : '';
+    el('pf-brand').value = p ? p.brand : ''; el('pf-name').value = p ? p.name : ''; el('pf-price').value = p ? p.price : ''; el('pf-gain').value = p && Number(p.gain) > 0 ? p.gain : '';
     el('pf-genre').value = p ? p.genre : 'unisexe'; el('pf-fam').value = p ? p.famille : 'boise'; el('pf-pop').value = p ? p.pop || 5 : 5;
     el('pf-notes').value = p ? p.notes || '' : ''; el('pf-stock').checked = p ? !!p.stock : true; el('pf-new').checked = p ? !!p.nouveau : true;
     el('pf-err').textContent = ''; el('pf-del').hidden = !p; el('pf-del').classList.remove('sure'); el('pf-del').textContent = 'Supprimer';
@@ -769,7 +801,7 @@
     const brand = el('pf-brand').value.trim(), name = el('pf-name').value.trim(), price = Math.round(Number(el('pf-price').value) * 2) / 2;
     if (!brand || !name || !(price > 0)) { el('pf-err').textContent = 'Il faut au moins la marque, le nom et un prix.'; return; }
     const p = { ...(editing || {}), brand, name, price, genre: el('pf-genre').value, famille: el('pf-fam').value, notes: el('pf-notes').value.trim(),
-      pop: Math.max(1, Math.min(10, Number(el('pf-pop').value) || 5)), stock: el('pf-stock').checked, nouveau: el('pf-new').checked, photo: photo || null };
+      pop: Math.max(1, Math.min(10, Number(el('pf-pop').value) || 5)), gain: Math.max(0, Math.min(price - .5, Math.round(Number(el('pf-gain').value) * 2) / 2 || 0)), stock: el('pf-stock').checked, nouveau: el('pf-new').checked, photo: photo || null };
     el('pf-save').disabled = true;
     try { await DB.savePerfume(p); toast(editing ? 'Parfum modifié' : `${name} ajouté au site`);
       log('parfum', editing ? `${brand} ${name} modifié${editing.price !== price ? ` (prix ${dmMoney(editing.price)} → ${dmMoney(price)})` : ''}` : `${brand} ${name} ajouté au catalogue à ${dmMoney(price)}`); closeModal(); }
@@ -788,32 +820,27 @@
     box.innerHTML = mView === 'resume' ? resumeHTML() : mView === 'ventes' ? ventesHTML() : mView === 'achats' ? achatsHTML() : mView === 'depenses' ? depensesHTML() : histoHTML();
   }
   function resumeHTML(){
-    const c = stats(range(period)), rows = stockRows();
+    const c = stats(range(period)), reste = c.gain - c.autres;
+    const rows = perfumes.map(p => { const g = gainOf(p); let n = 0, tot = 0; c.S.forEach(x => x.items.forEach(i => { if (i.perfumeId === p.id) { n += i.qty; if (g != null) tot += i.qty * (g - (p.price - i.price)); } })); return { p, g, n, tot }; })
+      .sort((a, b) => b.tot - a.tot || b.n - a.n);
     return `${periodChips()}
-      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
-        <div class="kpi" style="--c:var(--wine)"><small>Argent entré</small><b>${dmMoney(Math.round(c.entre))}</b><span>${c.S.length} vente${c.S.length > 1 ? 's' : ''}</span></div>
-        <div class="kpi" style="--c:var(--gold)"><small>Argent dépensé</small><b>${dmMoney(Math.round(c.depense))}</b><span>${dmMoney(Math.round(c.achat))} en parfums · ${dmMoney(Math.round(c.autres))} autres</span></div>
-        <div class="kpi ${c.profit >= 0 ? 'pos' : 'neg'}" style="--c:var(--ok)"><small>Ce qu'il reste (profit)</small><b>${c.profit < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(c.profit)))}</b><span>entré − dépensé</span></div>
+      <div class="kpis">
+        <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(c.entre))}</b><span>${c.S.length} vente${c.S.length > 1 ? 's' : ''} · ${dmMoney(Math.round(c.rabais))} de rabais</span></div>
+        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain sur les décants</small><b>${dmMoney(Math.round(c.gain))}</b><span>rabais déjà enlevés</span></div>
+        <div class="kpi ${reste >= 0 ? 'pos' : 'neg'}" style="--c:var(--gold)"><small>Il te reste</small><b>${reste < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(reste)))}</b><span>gain − ${dmMoney(Math.round(c.autres))} d'autres dépenses</span></div>
       </div>
-      <div class="grid2">
-        <div class="card wide"><h3>Ventes et dépenses par mois</h3>${monthChart(allSales())}</div>
-        <div class="card wide"><h3>Rentabilité par parfum <small>combien tu gagnes sur chaque décant</small></h3>${stockTable(rows)}</div>
-      </div>`;
-  }
-  function stockTable(rows){
-    const list = rows.filter(r => r.buys).sort((a, b) => (b.margin ?? -1) - (a.margin ?? -1)), none = rows.filter(r => !r.buys);
-    return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Parfum</th><th>Coût d'un décant</th><th>Prix de vente</th><th>Gain par décant</th><th>Marge</th><th>Vendus</th></tr></thead><tbody>
-      ${list.map(r => `<tr><td><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td>${dmMoney(Math.round(r.unit * 100) / 100)}</td><td>${dmMoney(r.p.price)}</td><td><b>${dmMoney(Math.round((r.p.price - r.unit) * 100) / 100)}</b></td>
-        <td><span class="pill ${r.margin < .3 ? 'warn' : 'ok'}">${Math.round(r.margin * 100)} %</span></td><td>${r.n}</td></tr>`).join('')}
-      </tbody></table></div>${none.length ? `<p class="muted" style="margin-top:10px">Sans achat noté : ${none.map(r => dmEsc(r.p.name)).join(', ')}.</p>` : ''}`;
+      <div class="card"><h3>Gain par parfum <small>${PER_L[period].toLowerCase()}</small></h3>
+        <div class="tbl-wrap"><table class="tbl stack cmp"><thead><tr><th>Parfum</th><th>Prix</th><th>Ton gain / décant</th><th>Vendus</th><th>Gain total</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td class="m"><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td class="x" data-l="Prix">${dmMoney(r.p.price)}</td><td class="x" data-l="Gain par décant">${r.g != null ? `<span class="pill ok">${dmMoney(r.g)}</span>${Number(r.p.gain) > 0 ? '' : ' <small style="display:inline">calculé</small>'}` : '<span class="pill warn">à inscrire</span>'}</td><td class="x" data-l="Vendus">${r.n}</td><td class="t"><b>${dmMoney(Math.round(r.tot))}</b></td></tr>`).join('')}
+        </tbody></table></div></div>`;
   }
   const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
   const chPill = c => `<span class="pill ${c === 'Site' ? 'site' : c === 'Instagram' ? 'ig' : ''}">${dmEsc(c)}</span>`;
   function ventesHTML(){
     const l = allSales();
-    return `<div class="help"><span>💡</span><span>Les commandes du site marquées <b>Remise</b> s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne avec <b>+ Vente</b>.</span></div>
-      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Canal</th><th>Décants</th><th>Rabais</th><th>Total</th><th></th></tr></thead><tbody>
-      ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m">${chPill(s.channel)}${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? '−' + dmMoney(s.discount) : ''}</td><td class="t"><b>${dmMoney(s.total)}</b></td>
+    return `<div class="help"><span>💡</span><span>Les commandes du site marquées <b>Remise</b> s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne avec <b>+ Vente</b>, avec le <b>rabais</b> donné au client s'il y en a un.</span></div>
+      ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Client</th><th>Décants</th><th>Rabais</th><th>Gain</th><th>Payé</th><th></th></tr></thead><tbody>
+      ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m">${chPill(s.channel)}${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? `<span class="pill warn">−${dmMoney(s.discount)}</span>` : ''}</td><td class="x" data-l="Gain"><b style="color:var(--ok)">${dmMoney(Math.round(saleGain(s) * 100) / 100)}</b></td><td class="t"><b>${dmMoney(s.total)}</b></td>
         <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente pour le moment.</div>'}`;
   }
   function achatsHTML(){
@@ -874,10 +901,11 @@
         <label class="full">Client <small>(facultatif, pour voir tes meilleurs clients)</small><input id="v-client" maxlength="60"></label>
         <div class="full"><div class="sl head"><span>Parfum</span><span>Qté</span><span>Prix ($)</span><span></span></div><div id="v-lines">${saleLine()}</div>
           <button type="button" class="btn ghost sm" id="v-addline" style="margin-top:8px">+ Un autre parfum</button></div>
-        <label>Rabais ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
-        <div class="vt"><small>Total</small><b id="v-total">0 $</b></div>
+        <label>Rabais donné au client ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
+        <div class="vt"><small>Total payé</small><b id="v-total">0 $</b><small id="v-gain" style="color:var(--ok);font-weight:800"></small></div>
         <label class="full">Note<input id="v-note" maxlength="120"></label></div>`;
-      const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); t -= Number(el('v-disc').value) || 0; el('v-total').textContent = dmMoney(Math.max(0, t)); };
+      const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); let g = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value), u = gainOf(p); if (u != null) g += (Number(l.querySelector('.sl-q').value) || 0) * (u - (p.price - (Number(l.querySelector('.sl-u').value) || 0))); });
+        const dsc = Number(el('v-disc').value) || 0; t -= dsc; el('v-total').textContent = dmMoney(Math.max(0, t)); el('v-gain').textContent = `Ton gain : ${dmMoney(Math.round((g - dsc) * 100) / 100)}`; };
       body.oninput = e => { if (e.target.classList.contains('sl-p')) { const p = perfumes.find(x => x.id === e.target.value); e.target.parentNode.querySelector('.sl-u').value = p.price; } calc(); };
       body.onchange = body.oninput;
       body.onclick = e => { if (e.target.id === 'v-addline') { el('v-lines').insertAdjacentHTML('beforeend', saleLine()); calc(); } if (e.target.closest('.sl-x') && body.querySelectorAll('.sl:not(.head)').length > 1) { e.target.closest('.sl').remove(); calc(); } };

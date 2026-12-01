@@ -161,7 +161,7 @@ window.DB = (() => {
     const K = { p: 'dm-perfumes', o: 'dm-orders', s: 'dm-settings' };
     const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
     const write = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); window.dispatchEvent(new StorageEvent('storage', { key: k })); };
-    if (!localStorage.getItem(K.p)) localStorage.setItem(K.p, JSON.stringify(DM_SEED.map((p, i) => ({ ...p, id: 'p' + (i + 1), createdAt: Date.now() - (DM_SEED.length - i) * 864e5 }))));
+    if (!localStorage.getItem(K.p)) localStorage.setItem(K.p, JSON.stringify(DM_SEED.map((p, i) => ({ ...p, gain: Math.round(p.price * .45), id: 'p' + (i + 1), createdAt: Date.now() - (DM_SEED.length - i) * 864e5 }))));
     const watch = (k, d, cb) => { cb(read(k, d)); const h = e => { if (e.key === k) cb(read(k, d)); }; addEventListener('storage', h); return () => removeEventListener('storage', h); };
     let authCb = null;
     if (!localStorage.getItem(K.o)) localStorage.setItem(K.o, JSON.stringify(dmSeedOrders(read(K.p, []))));
