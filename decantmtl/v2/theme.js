@@ -54,8 +54,14 @@ function luCouleurPhoto(img) {
 }
 
 /* Un parfum DecantMTL → ce dont l'écran a besoin */
+/* Couleurs de page en version claire (le client préfère le blanc) : fond blanc teinté, texte foncé */
+function luPaletteBlanc(hex) {
+  const [h, s0] = luHexHsl(hex), s = Math.max(s0, .08);
+  return { base: hex, bg2: hsl(h, s * .55, .975), bg1: hsl(h, Math.min(.7, s * .7), .895), ink: hsl(h, .32, .13), mute: hsl(h, .14, .36),
+    accent: hsl(h, Math.min(.7, s), .36), glow: hsl(h, Math.min(1, s), .55).replace(')', ' / .45)') };
+}
 function dmLook(p) {
   const f = FAM_LOOK[p.famille] || FAM_LOOK.muse;
   const couleur = /^#[0-9a-f]{6}$/i.test(p.couleur || '') ? p.couleur : f[0];
-  return { ...p, id: p.id || 'apercu', nom: p.name || 'Parfum', couleur, decor: DECORS[p.decor] ? p.decor : f[1], etiquette: 'DECANT', sousEtiquette: p.brand, c: luPalette(couleur) };
+  return { ...p, id: p.id || 'apercu', nom: p.name || 'Parfum', couleur, decor: DECORS[p.decor] ? p.decor : f[1], etiquette: 'DECANT', sousEtiquette: p.brand, c: luPalette(couleur), w: luPaletteBlanc(couleur) };
 }

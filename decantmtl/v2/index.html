@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DecantMTL · Décants de parfums à Montréal</title>
 <meta name="description" content="Décants de 10 ml de parfums authentiques. Ramassage et livraison à Montréal.">
-<meta name="theme-color" content="#2a0509">
+<meta name="theme-color" content="#fbf8f4">
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -19,8 +19,9 @@
 @font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 
-:root{--bg1:#2a0509;--bg2:#5c0d18;--ink:#fbeee9;--mute:#e3b9b3;--accent:#f2b8a0;
-  --dark:#0f0c0b;--dark2:#181312;--cream:#f3ece4;--soft:#b9ada3;--gold:#d8b56a;--line:rgba(243,236,228,.14);
+:root{--bg1:#f1e6e2;--bg2:#fdfaf8;--ink:#2a1a17;--mute:#6b5752;--accent:#8a3a36;
+  /* version claire : fond blanc crème, texte foncé (le client préfère le blanc) */
+  --dark:#fbf8f4;--dark2:#f3ede5;--cream:#1f1915;--soft:#6d625a;--gold:#a57c38;--line:rgba(31,25,21,.12);
   --serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,'Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
@@ -33,7 +34,7 @@ img,svg{display:block;max-width:100%}
 /* ---------- En-tête ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;
   padding:22px clamp(16px,4vw,56px);color:var(--ink);transition:background .5s,color .8s,padding .4s}
-.top.scrolled{background:rgba(15,12,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream);padding-block:14px}
+.top.scrolled{background:rgba(251,248,244,.86);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream);padding-block:14px}
 .logo{display:flex;flex-direction:column;line-height:1}
 .logo b{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:.34em}
 .logo small{font-size:9px;letter-spacing:.38em;text-transform:uppercase;opacity:.75;margin-top:5px}
@@ -79,6 +80,15 @@ img,svg{display:block;max-width:100%}
 .scenes .sc.on .flacon{transform:none;opacity:1}
 .scenes .sc.on .deco-back{transform:none}
 .scenes .sc .flacon{cursor:pointer}
+/* Rendu 3D « pub de luxe » : remplace les illustrations quand le navigateur le permet */
+.scenes .lux{position:absolute;inset:-4% -6%;width:112%;height:108%;display:block;opacity:0;transition:opacity .45s ease;cursor:pointer;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 64%,transparent 100%)}
+.scenes.has3d .lux{opacity:1}
+.scenes.has3d .lux.swap{opacity:0}
+.scenes.has3d .sc{visibility:hidden}
+.card .art img,.fiche .art img{display:block;width:100%;height:100%;object-fit:cover;animation:apparait .6s ease}
+.fiche .art:has(img){padding:0;overflow:hidden}
+.fiche .art img{max-height:none!important}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
 
 /* animations douces */
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -124,12 +134,12 @@ section.blk{padding:clamp(70px,10vw,130px) clamp(16px,5vw,80px)}
 .card .row b{font-family:var(--serif);font-weight:500;font-size:20px}
 .card .row span{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 
-.coffret{background:linear-gradient(120deg,#1b1411,#2a1f17 60%,#1a1310);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;overflow:hidden}
+.coffret{background:linear-gradient(120deg,#f7f0e7,#efe4d6 60%,#f6efe6);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;overflow:hidden}
 .minis{display:flex;justify-content:center;align-items:end;padding:40px 30px 0;gap:0}
 .minis svg{width:22%;margin:0 -2.5%;height:auto}
 .minis svg:nth-child(odd){transform:translateY(-14px)}
 .coffret .in{padding:50px clamp(24px,4vw,60px)}
-.coffret .btn.fill{background:var(--gold);color:#1a1310}
+.coffret .btn.fill{background:var(--gold);color:#fff}
 .coffret .price{color:var(--gold);font-size:30px;margin:20px 0 26px;display:block}
 
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:54px}
@@ -143,7 +153,7 @@ footer .logo{color:var(--cream)}
 footer small a{color:var(--gold)}
 
 /* ---------- Fiche produit ---------- */
-.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
+.veil{position:fixed;inset:0;background:rgba(40,30,25,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
 .veil.on{opacity:1;pointer-events:auto}
 .fiche{position:fixed;z-index:70;inset:4vh 4vw;max-width:1180px;margin:0 auto;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
   background:radial-gradient(110% 90% at 30% 45%,var(--f-bg2),var(--f-bg1));color:var(--f-ink);opacity:0;transform:translateY(30px) scale(.98);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -171,10 +181,10 @@ footer small a{color:var(--gold)}
 .qty span{min-width:24px;text-align:center}
 .buy .btn:disabled{opacity:.5;cursor:not-allowed}
 .buy .btn{flex:1;justify-content:center;height:52px;background:var(--f-ink);color:var(--f-bg1)}
-.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);color:#fff;z-index:3}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);color:#1f1915;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 
 /* ---------- Panier ---------- */
-.drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(460px,100%);background:#141010;color:var(--cream);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(460px,100%);background:#fbf8f4;color:var(--cream);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(40,25,15,.18)}
 .drawer{visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 .drawer.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
@@ -195,15 +205,15 @@ footer small a{color:var(--gold)}
 .seg button{padding:13px 8px;font-size:13px;text-align:center}
 .seg button small{display:block;font-size:11px;color:var(--soft);margin-top:2px}
 .seg button.on{background:var(--cream);color:var(--dark)}
-.seg button.on small{color:#5c524a}
+.seg button.on small{color:rgba(255,255,255,.72)}
 .fields{display:grid;gap:10px}
 .fields input{width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--cream);font:inherit;font-size:16px}
 .fields input:focus{outline:none;border-color:var(--gold)}
 .fields input.err{border-color:#e0675b}
-.tot{padding:18px 26px 26px;border-top:1px solid var(--line);background:#100c0c}
+.tot{padding:18px 26px 26px;border-top:1px solid var(--line);background:#f4eee6}
 .tot div{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding:3px 0}
 .tot div.big{color:var(--cream);font-family:var(--serif);font-size:26px;padding-top:10px}
-.tot .btn{width:100%;justify-content:center;margin-top:16px;background:var(--gold);color:#1a1310}
+.tot .btn{width:100%;justify-content:center;margin-top:16px;background:var(--gold);color:#fff}
 .tot p{font-size:11px;color:var(--soft);text-align:center;margin-top:10px;letter-spacing:.04em}
 .ok{text-align:center;padding:60px 10px}
 .ok .seal{width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 24px;color:var(--gold)}
@@ -241,7 +251,8 @@ footer small a{color:var(--gold)}
   .trio{grid-template-columns:1fr}
   .fiche{inset:0;border-radius:0;grid-template-columns:1fr;grid-template-rows:38vh 1fr}
   .fiche .art{padding:10px 10px 0}
-  .fiche .art svg{max-height:38vh}
+  .fiche .art svg,.fiche .art img{max-height:38vh}
+  .scenes.has3d{min-height:min(56vh,460px)}
   .fiche .info{padding:22px 18px 18px}
   .fiche h2{font-size:42px;margin:8px 0 10px}
   .pyr{margin:18px 0}
@@ -283,7 +294,7 @@ footer small a{color:var(--gold)}
 .faq summary:after{content:"+";color:var(--gold);transition:transform .3s}
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq details p{color:var(--soft);line-height:1.7;margin-top:12px;max-width:620px}
-.btn.gold{background:var(--gold);color:#1a1310}
+.btn.gold{background:var(--gold);color:#fff}
 .legend{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:16px 0 8px}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .seg3 button{padding:12px 6px;font-size:13px}
@@ -447,6 +458,7 @@ footer small a{color:var(--gold)}
 
 <div class="toast" id="toast"></div>
 
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script src="../data.js"></script>
 <script src="theme.js"></script>
 <script src="scene.js"></script>
@@ -463,6 +475,26 @@ const feather = svg => svg.replace('<svg ', '<svg class="feather" ');
 const nomCourt = n => n.replace(/\s+(Eau de Parfum|Eau de Toilette|Parfum)$/i, '');
 const famLabel = p => (FAMILLES[p.famille] || {}).label || '';
 
+/* ---------- Images 3D (générées dans le navigateur, puis gardées en mémoire) ---------- */
+let L3 = false; const IMG = new Map(), luxCanvas = document.createElement('canvas'); luxCanvas.className = 'lux';
+const cle = (p, t) => [t, p.id, p.couleur, p.decor, p.brand, p.photo ? p.photo.length + p.photo.slice(-40) : ''].join('|');
+function image(p, t, w = 520, h = 520) { // t : 'g' carte du catalogue, 'f' fiche (au format de la fiche)
+  const k = cle(p, t + w + 'x' + h); if (IMG.has(k)) return IMG.get(k);
+  const url = L3 && Lux3D.snapshot(p, w, h); if (url) IMG.set(k, url); return url || null;
+}
+const artHTML = (p, t, svg) => { const u = L3 && IMG.get(cle(p, t + '520x520')); return u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : svg; };
+let file = [], enCours = false;
+function remplirCartes() { // une image à la fois, quand le navigateur est libre, pour ne jamais bloquer la page
+  if (!L3) return; file = [...document.querySelectorAll('.card[data-id]')].filter(c => !c.querySelector('.art img'));
+  if (!enCours) { enCours = true; suivante(); }
+}
+function suivante() {
+  const c = file.shift(); if (!c) { enCours = false; return; }
+  const p = P(c.dataset.id); if (p && c.isConnected) { const u = image(p, 'g'); if (u) c.querySelector('.art').innerHTML = `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">`; }
+  (window.requestIdleCallback || (f => setTimeout(f, 60)))(suivante, { timeout: 400 });
+}
+function luxPause(v) { if (L3) Lux3D.pause(v); }
+
 /* ---------- Accueil : les coups de cœur, un par écran ---------- */
 function construire() {
   const garde = LISTE[cur]?.id;
@@ -472,8 +504,9 @@ function construire() {
   tri.forEach(p => { if (LISTE.length < HERO_MAX && !vus.has(p.couleur)) { vus.add(p.couleur); LISTE.push(p); } });
   tri.forEach(p => { if (LISTE.length < HERO_MAX && !LISTE.includes(p)) LISTE.push(p); });
   N = LISTE.length;
-  $('#bgs').innerHTML = LISTE.map(p => `<div style="background:radial-gradient(70% 80% at 68% 52%, ${p.c.bg2} 0%, ${p.c.bg1} 70%)"></div>`).join('');
+  $('#bgs').innerHTML = LISTE.map(p => `<div style="background:radial-gradient(70% 80% at 68% 52%, ${p.w.bg2} 0%, ${p.w.bg1} 75%)"></div>`).join('');
   $('#scenes').innerHTML = LISTE.map((p, i) => `<div class="sc" data-i="${i}">${feather(scene(p, 'h' + i))}</div>`).join('');
+  $('#scenes').appendChild(luxCanvas);
   $('#dots').innerHTML = LISTE.map(p => `<button aria-label="${esc(p.name)}"><i></i></button>`).join('');
   $('#dots').style.setProperty('--dur', DUR + 'ms');
   document.querySelectorAll('#dots button').forEach((b, k) => b.onclick = () => show(k));
@@ -485,10 +518,11 @@ function show(i, first) {
   if (!N) return;
   cur = (i + N) % N;
   const p = LISTE[cur], r = document.documentElement.style;
-  ['bg1', 'bg2', 'ink', 'mute', 'accent'].forEach(k => r.setProperty('--' + k, p.c[k]));
-  document.querySelector('meta[name=theme-color]').content = p.c.base;
+  ['bg1', 'bg2', 'ink', 'mute', 'accent'].forEach(k => r.setProperty('--' + k, p.w[k]));
+  document.querySelector('meta[name=theme-color]').content = p.w.bg1;
   document.querySelectorAll('#bgs>div').forEach((d, k) => d.classList.toggle('on', k === cur));
   document.querySelectorAll('#scenes .sc').forEach((d, k) => d.classList.toggle('on', k === cur));
+  if (L3) { clearTimeout(show.t); if (first) { Lux3D.show(p); luxCanvas.classList.remove('swap'); } else { luxCanvas.classList.add('swap'); clearTimeout(show.t); show.t = setTimeout(() => { Lux3D.show(LISTE[cur]); luxCanvas.classList.remove('swap'); }, 420); } }
   document.querySelectorAll('#dots button').forEach((d, k) => { d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', k === cur); });
   $('#count').innerHTML = `${deux(cur + 1)} <span>/ ${deux(N)}</span>`;
   const fill = () => {
@@ -501,7 +535,7 @@ function show(i, first) {
     $('#ghost').textContent = n;
     $('#txt').classList.remove('out');
   };
-  if (first) fill(); else { $('#txt').classList.add('out'); setTimeout(fill, 380); }
+  clearTimeout(show.f); if (first) fill(); else { $('#txt').classList.add('out'); show.f = setTimeout(fill, 380); }
   restart();
 }
 function restart() { clearTimeout(timer); if (!paused && N > 1) timer = setTimeout(() => show(cur + 1), DUR); }
@@ -539,9 +573,9 @@ function catalogue() {
   l = l.sort((a, b) => (b.stock - a.stock) || t(a, b));
   $('#countLine').textContent = `${l.length} parfum${l.length > 1 ? 's' : ''}`;
   $('#grid').style.setProperty('--cols', 4);
-  $('#grid').innerHTML = l.length ? l.map((p, i) => `<div class="card ${p.stock ? '' : 'out'}" data-id="${esc(p.id)}" role="button" tabindex="0" style="--k-bg1:${p.c.bg1};--k-bg2:${p.c.bg2};--k-ink:${p.c.ink};--k-glow:${p.c.glow}">
+  $('#grid').innerHTML = l.length ? l.map((p, i) => `<div class="card ${p.stock ? '' : 'out'}" data-id="${esc(p.id)}" role="button" tabindex="0" style="--k-bg1:${p.w.bg1};--k-bg2:${p.w.bg2};--k-ink:${p.w.ink};--k-glow:${p.w.glow}">
     ${p.nouveau ? '<span class="badge">Nouveau</span>' : !p.stock ? '<span class="badge">Rupture</span>' : ''}
-    <div class="art">${scene(p, 'g' + i)}</div>
+    <div class="art">${artHTML(p, 'g', scene(p, 'g' + i))}</div>
     <div class="meta"><div class="brand">${esc(p.brand)}</div><h3>${esc(nomCourt(p.name))}</h3><p>${esc(famLabel(p))} · ${esc(GENRES[p.genre] || '')}</p>
     <div class="row"><b>${dmMoney(p.price)}</b>${p.stock ? `<button class="add" data-add="${esc(p.id)}">Ajouter</button>` : '<span>Bientôt</span>'}</div></div></div>`).join('')
     : `<p class="lead">Aucun parfum pour ce filtre.</p>`;
@@ -549,21 +583,23 @@ function catalogue() {
     c.onclick = e => { const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); ajouter(a.dataset.add, 1, false); } else openFiche(c.dataset.id); };
     c.onkeydown = e => { if (e.key === 'Enter') openFiche(c.dataset.id); };
   });
+  remplirCartes();
 }
 
 /* ---------- Fiche ---------- */
 let fP = null, fQ = 1;
 function openFiche(id) {
   fP = P(id); if (!fP) return; const p = fP, f = $('#fiche').style;
-  f.setProperty('--f-bg1', p.c.bg1); f.setProperty('--f-bg2', p.c.bg2); f.setProperty('--f-ink', p.c.ink);
-  f.setProperty('--f-mute', p.c.mute); f.setProperty('--f-accent', p.c.accent);
-  $('#fArt').innerHTML = feather(scene(p, 'f'));
+  f.setProperty('--f-bg1', p.w.bg1); f.setProperty('--f-bg2', p.w.bg2); f.setProperty('--f-ink', p.w.ink);
+  f.setProperty('--f-mute', p.w.mute); f.setProperty('--f-accent', p.w.accent);
+  const a = $('#fArt').getBoundingClientRect(), z = Math.min(1, 760 / Math.max(a.width, a.height, 1));
+  const u = a.width > 50 ? image(p, 'f', Math.round(a.width * z), Math.round(a.height * z)) : null; $('#fArt').innerHTML = u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : feather(scene(p, 'f'));
   $('#fFam').textContent = [famLabel(p), GENRES[p.genre]].filter(Boolean).join(' · ');
   $('#fBrand').textContent = p.brand; $('#fNom').textContent = nomCourt(p.name);
   $('#fPyr').innerHTML = `<div><b>Notes</b>${esc(p.notes || '—')}</div><div><b>Format</b>Vaporisateur de 10 ml</div><div><b>Origine</b>Transvasé à la main d’une bouteille originale</div>`;
   $('#fFmt').innerHTML = `<button class="on" disabled style="opacity:1;text-decoration:none;cursor:default"><b>${dmMoney(p.price)}</b><span>Décant 10 ml</span><em>${p.stock ? 'En stock' : 'Rupture de stock'}</em></button>`;
   fQ = 1; syncFiche();
-  pause(true);
+  pause(true); luxPause(true);
   $('#veil').classList.add('on'); $('#fiche').classList.add('on');
   document.body.style.overflow = 'hidden';
 }
@@ -615,7 +651,7 @@ function renderCart() {
     return;
   }
   const t = totaux();
-  $('#db').innerHTML = lignes().map(({ p, qty }, i) => `<div class="line"><div class="th" style="background:radial-gradient(circle at 50% 40%,${p.c.bg2},${p.c.bg1})">${scene(p, 'c' + i, { decor: false })}</div>
+  $('#db').innerHTML = lignes().map(({ p, qty }, i) => `<div class="line"><div class="th" style="background:radial-gradient(circle at 50% 40%,${p.w.bg2},${p.w.bg1})">${scene(p, 'c' + i, { decor: false })}</div>
       <div><b>${esc(nomCourt(p.name))}</b><small>${esc(p.brand)} · 10 ml${p.stock ? '' : ' · <span style="color:#e0675b">rupture, retiré du total</span>'}</small>
       <div class="mini"><button data-q="${esc(p.id)}" data-d="-1" aria-label="Moins">−</button><span>${qty}</span><button data-q="${esc(p.id)}" data-d="1" aria-label="Plus">+</button><button class="rm" data-rm="${esc(p.id)}">Retirer</button></div></div>
       <div class="p">${dmMoney(p.price * qty)}</div></div>`).join('') + `
@@ -660,12 +696,23 @@ async function envoyer() {
   try { await DB.placeOrder(order); derniere = order; panier = {}; savePanier(); Object.keys(form).forEach(k => delete form[k]); vue = 'fait'; renderCart(); $('#db').scrollTop = 0; }
   catch (e) { $('#ferr').textContent = 'La commande n’a pas pu être envoyée. Vérifie ta connexion et réessaie.'; $('#ferr').style.display = 'block'; b.disabled = false; b.textContent = 'Envoyer ma commande'; }
 }
-function openCart() { renderCart(); pause(true); $('#veil').classList.add('on'); $('#drawer').classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeAll() { ['#veil', '#fiche', '#drawer'].forEach(s => $(s).classList.remove('on')); document.body.style.overflow = ''; pause(false); }
+function openCart() { renderCart(); pause(true); luxPause(true); $('#veil').classList.add('on'); $('#drawer').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeAll() { ['#veil', '#fiche', '#drawer'].forEach(s => $(s).classList.remove('on')); document.body.style.overflow = ''; pause(false); luxPause(heroCache); }
 $('#openCart').onclick = openCart;
 $('#veil').onclick = closeAll;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- Démarrage du rendu 3D (sinon les illustrations restent) ---------- */
+let heroCache = false;
+function lancer3D() {
+  if (L3 || !window.Lux3D || !Lux3D.start(luxCanvas)) return;
+  L3 = true; $('#scenes').classList.add('has3d');
+  if (N) Lux3D.show(LISTE[cur]);
+  new IntersectionObserver(([e]) => { heroCache = !e.isIntersecting; if (!document.querySelector('.fiche.on,.drawer.on')) Lux3D.pause(heroCache); }).observe($('#scenes'));
+  remplirCartes();
+}
+if (window.Lux3D) lancer3D(); else addEventListener('lux3d-ready', lancer3D);
 
 /* ---------- Données en direct (les mêmes que la gestion DecantMTL) ---------- */
 DB.watchPerfumes(list => {
@@ -682,5 +729,6 @@ DB.watchSettings(s => {
   $('#howDelay').textContent = `Pas de paiement en ligne : on te contacte d’ici ${settings.delay} pour confirmer ta commande et le paiement.`;
 });
 </script>
+<script type="module" src="lux3d.js"></script>
 </body>
 </html>
