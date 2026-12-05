@@ -85,9 +85,19 @@ img,svg{display:block;max-width:100%}
 .scenes.has3d .lux{opacity:1}
 .scenes.has3d .lux.swap{opacity:0}
 .scenes.has3d .sc{visibility:hidden}
+.scenes.has3d.photo .sc{visibility:visible}
+.scenes.has3d.photo .lux{opacity:0}
 .card .art img,.fiche .art img{display:block;width:100%;height:100%;object-fit:cover;animation:apparait .6s ease}
 .fiche .art:has(img){padding:0;overflow:hidden}
 .fiche .art img{max-height:none!important}
+.fiche .art:has(.fph){position:relative;padding:20px 20px 14px;display:flex!important;flex-direction:column;background:radial-gradient(70% 60% at 50% 45%,#fff,var(--f-bg1,#eee))}
+.fph{width:100%;flex:1;min-height:0;display:grid;place-items:center}
+.fph svg{width:100%;height:100%;max-height:78vh}
+.fiche .art .thumbs{flex:none;display:flex;justify-content:center;gap:8px;padding:0 12px;flex-wrap:wrap}
+.thumbs button{width:52px;height:62px;border-radius:10px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.1);padding:4px;opacity:.75;transition:opacity .2s,box-shadow .2s}
+.thumbs button.on{opacity:1;box-shadow:0 0 0 2px var(--f-ink,#222)}
+.thumbs img{width:100%!important;height:100%!important;object-fit:contain!important;animation:none!important}
+@media (max-width:860px){.fph svg{max-height:30vh}.fiche .art:has(.fph){padding:8px 10px 8px}.thumbs button{width:40px;height:48px}}
 @keyframes apparait{from{opacity:0}to{opacity:1}}
 
 /* animations douces */
@@ -480,12 +490,12 @@ let L3 = false; const IMG = new Map(), luxCanvas = document.createElement('canva
 const cle = (p, t) => [t, p.id, p.couleur, p.decor, p.brand, p.photo ? p.photo.length + p.photo.slice(-40) : ''].join('|');
 function image(p, t, w = 520, h = 520) { // t : 'g' carte du catalogue, 'f' fiche (au format de la fiche)
   const k = cle(p, t + w + 'x' + h); if (IMG.has(k)) return IMG.get(k);
-  const url = L3 && Lux3D.snapshot(p, w, h); if (url) IMG.set(k, url); return url || null;
+  const url = L3 && !p.photo && Lux3D.snapshot(p, w, h); if (url) IMG.set(k, url); return url || null;
 }
-const artHTML = (p, t, svg) => { const u = L3 && IMG.get(cle(p, t + '520x520')); return u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : svg; };
+const artHTML = (p, t, svg) => { const u = L3 && !p.photo && IMG.get(cle(p, t + '520x520')); return u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : svg; };
 let file = [], enCours = false;
 function remplirCartes() { // une image à la fois, quand le navigateur est libre, pour ne jamais bloquer la page
-  if (!L3) return; file = [...document.querySelectorAll('.card[data-id]')].filter(c => !c.querySelector('.art img'));
+  if (!L3) return; file = [...document.querySelectorAll('.card[data-id]')].filter(c => !c.querySelector('.art img') && !(P(c.dataset.id) || {}).photo);
   if (!enCours) { enCours = true; suivante(); }
 }
 function suivante() {
@@ -522,7 +532,8 @@ function show(i, first) {
   document.querySelector('meta[name=theme-color]').content = p.w.bg1;
   document.querySelectorAll('#bgs>div').forEach((d, k) => d.classList.toggle('on', k === cur));
   document.querySelectorAll('#scenes .sc').forEach((d, k) => d.classList.toggle('on', k === cur));
-  if (L3) { clearTimeout(show.t); if (first) { Lux3D.show(p); luxCanvas.classList.remove('swap'); } else { luxCanvas.classList.add('swap'); clearTimeout(show.t); show.t = setTimeout(() => { Lux3D.show(LISTE[cur]); luxCanvas.classList.remove('swap'); }, 420); } }
+  $('#scenes').classList.toggle('photo', !!p.photo); if (L3) Lux3D.pause(!!p.photo || heroCache);
+  if (L3 && !p.photo) { clearTimeout(show.t); if (first) { Lux3D.show(p); luxCanvas.classList.remove('swap'); } else { luxCanvas.classList.add('swap'); clearTimeout(show.t); show.t = setTimeout(() => { Lux3D.show(LISTE[cur]); luxCanvas.classList.remove('swap'); }, 420); } }
   document.querySelectorAll('#dots button').forEach((d, k) => { d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', k === cur); });
   $('#count').innerHTML = `${deux(cur + 1)} <span>/ ${deux(N)}</span>`;
   const fill = () => {
@@ -593,7 +604,7 @@ function openFiche(id) {
   f.setProperty('--f-bg1', p.w.bg1); f.setProperty('--f-bg2', p.w.bg2); f.setProperty('--f-ink', p.w.ink);
   f.setProperty('--f-mute', p.w.mute); f.setProperty('--f-accent', p.w.accent);
   const a = $('#fArt').getBoundingClientRect(), z = Math.min(1, 760 / Math.max(a.width, a.height, 1));
-  const u = a.width > 50 ? image(p, 'f', Math.round(a.width * z), Math.round(a.height * z)) : null; $('#fArt').innerHTML = u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : feather(scene(p, 'f'));
+  const u = a.width > 50 ? image(p, 'f', Math.round(a.width * z), Math.round(a.height * z)) : null; if (p.photo) fichePhoto(0); else $('#fArt').innerHTML = u ? `<img src="${u}" alt="${esc(p.brand + ' ' + p.name)}">` : feather(scene(p, 'f'));
   $('#fFam').textContent = [famLabel(p), GENRES[p.genre]].filter(Boolean).join(' · ');
   $('#fBrand').textContent = p.brand; $('#fNom').textContent = nomCourt(p.name);
   $('#fPyr').innerHTML = `<div><b>Notes</b>${esc(p.notes || '—')}</div><div><b>Format</b>Vaporisateur de 10 ml</div><div><b>Origine</b>Transvasé à la main d’une bouteille originale</div>`;
@@ -602,6 +613,13 @@ function openFiche(id) {
   pause(true); luxPause(true);
   $('#veil').classList.add('on'); $('#fiche').classList.add('on');
   document.body.style.overflow = 'hidden';
+}
+/* Fiche avec photos : grande photo + vignettes pour passer de l'une à l'autre */
+function fichePhoto(i) {
+  const p = fP, ph = p.photos, x = ph[i];
+  $('#fArt').innerHTML = `<div class="fph">${scene({ ...p, photo: x.u, photoDetouree: x.d }, 'fp' + i)}</div>`
+    + (ph.length > 1 ? `<div class="thumbs">${ph.map((y, k) => `<button class="${k === i ? 'on' : ''}" data-th="${k}" aria-label="Photo ${k + 1}"><img src="${y.u}" alt=""></button>`).join('')}</div>` : '');
+  $('#fArt').querySelectorAll('[data-th]').forEach(b => b.onclick = () => fichePhoto(+b.dataset.th));
 }
 function syncFiche() {
   $('#qv').textContent = fQ;
@@ -709,7 +727,7 @@ function lancer3D() {
   if (L3 || !window.Lux3D || !Lux3D.start(luxCanvas)) return;
   L3 = true; $('#scenes').classList.add('has3d');
   if (N) Lux3D.show(LISTE[cur]);
-  new IntersectionObserver(([e]) => { heroCache = !e.isIntersecting; if (!document.querySelector('.fiche.on,.drawer.on')) Lux3D.pause(heroCache); }).observe($('#scenes'));
+  new IntersectionObserver(([e]) => { heroCache = !e.isIntersecting; if (!document.querySelector('.fiche.on,.drawer.on')) Lux3D.pause(heroCache || $('#scenes').classList.contains('photo')); }).observe($('#scenes'));
   remplirCartes();
 }
 if (window.Lux3D) lancer3D(); else addEventListener('lux3d-ready', lancer3D);

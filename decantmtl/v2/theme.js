@@ -60,8 +60,76 @@ function luPaletteBlanc(hex) {
   return { base: hex, bg2: hsl(h, s * .55, .975), bg1: hsl(h, Math.min(.7, s * .7), .895), ink: hsl(h, .32, .13), mute: hsl(h, .14, .36),
     accent: hsl(h, Math.min(.7, s), .36), glow: hsl(h, Math.min(1, s), .55).replace(')', ' / .45)') };
 }
+/* Image légère pour la base de données : WebP si le navigateur sait le faire, sinon PNG (détourée) ou JPEG */
+function luLeger(canvas, alpha) {
+  const w = canvas.toDataURL('image/webp', .84);
+  if (w.startsWith('data:image/webp')) return w;
+  return alpha ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', .84);
+}
+/* Liste des photos d'un parfum (une ou plusieurs ; anciens parfums : un seul champ photo) */
+function luPhotos(p) {
+  if (Array.isArray(p.photos)) return p.photos.filter(x => x && x.u);
+  return p.photo ? [{ u: p.photo, d: p.photoDetouree !== false }] : [];
+}
 function dmLook(p) {
   const f = FAM_LOOK[p.famille] || FAM_LOOK.muse;
   const couleur = /^#[0-9a-f]{6}$/i.test(p.couleur || '') ? p.couleur : f[0];
-  return { ...p, id: p.id || 'apercu', nom: p.name || 'Parfum', couleur, decor: DECORS[p.decor] ? p.decor : f[1], etiquette: 'DECANT', sousEtiquette: p.brand, c: luPalette(couleur), w: luPaletteBlanc(couleur) };
+  const photos = luPhotos(p);
+  return { ...p, photos, photo: photos[0] ? photos[0].u : null, photoDetouree: photos[0] ? photos[0].d : null, id: p.id || 'apercu', nom: p.name || 'Parfum', couleur, decor: DECORS[p.decor] ? p.decor : f[1], etiquette: 'DECANT', sousEtiquette: p.brand, c: luPalette(couleur), w: luPaletteBlanc(couleur) };
+}
+
+/* Détourage automatique : enlève le fond clair (blanc, gris pâle) autour du flacon.
+   Remplissage depuis les bords, bord adouci, puis recadrage serré. Renvoie un PNG transparent,
+   ou null si le fond n'est pas assez uni (on garde alors la photo telle quelle). */
+function luDetoure(src) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 800 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      const D = x.getImageData(0, 0, w, h), d = D.data;
+      // couleur du fond : moyenne des pixels du bord
+      let r = 0, g = 0, b = 0, n = 0;
+      const edge = i => { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; };
+      for (let X = 0; X < w; X++) { edge(X * 4); edge(((h - 1) * w + X) * 4); }
+      for (let Y = 0; Y < h; Y++) { edge(Y * w * 4); edge((Y * w + w - 1) * 4); }
+      r /= n; g /= n; b /= n;
+      if ((r + g + b) / 3 < 150) return res(null); // fond trop foncé : pas de détourage
+      const dist = i => Math.max(Math.abs(d[i] - r), Math.abs(d[i + 1] - g), Math.abs(d[i + 2] - b));
+      const T = 34, seen = new Uint8Array(w * h), st = [];
+      for (let X = 0; X < w; X++) st.push(X, (h - 1) * w + X);
+      for (let Y = 0; Y < h; Y++) st.push(Y * w, Y * w + w - 1);
+      let bg = 0;
+      while (st.length) { const k = st.pop(); if (seen[k]) continue; const i = k * 4; if (dist(i) > T) continue;
+        seen[k] = 1; bg++; const X = k % w, Y = (k / w) | 0;
+        if (X > 0) st.push(k - 1); if (X < w - 1) st.push(k + 1); if (Y > 0) st.push(k - w); if (Y < h - 1) st.push(k + w); }
+      if (bg < w * h * .2 || bg > w * h * .97) return res(null); // rien de clair à enlever, ou tout est fond
+      // alpha : 0 sur le fond, adouci sur 2 px autour du flacon
+      let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (let k = 0; k < w * h; k++) {
+        const i = k * 4;
+        if (seen[k]) { d[i + 3] = 0; continue; }
+        const X = k % w, Y = (k / w) | 0; let nb = 0;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = X + dx, yy = Y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < h && seen[yy * w + xx]) nb++; }
+        if (nb) d[i + 3] = Math.round(255 * Math.min(1, Math.max(dist(i) / 60, 1 - nb / 25)));
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      }
+      x.putImageData(D, 0, 0);
+      const m = 6, cw = Math.min(w, x1 - x0 + 1 + m * 2), ch = Math.min(h, y1 - y0 + 1 + m * 2), o = document.createElement('canvas'); o.width = cw; o.height = ch;
+      o.getContext('2d').drawImage(c, Math.max(0, x0 - m), Math.max(0, y0 - m), cw, ch, 0, 0, cw, ch);
+      res(luLeger(o, true));
+    };
+    im.onerror = () => res(null); im.src = src;
+  });
+}
+
+/* Prépare une photo choisie par le commerçant : réduite, fond blanc enlevé si possible */
+async function luPreparePhoto(file) {
+  const src = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
+  const det = await luDetoure(src);
+  if (det) return { u: det, d: true };
+  const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+  const k = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return { u: luLeger(c, false), d: false };
 }

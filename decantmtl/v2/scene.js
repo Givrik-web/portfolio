@@ -58,13 +58,16 @@
 
   /* ---------- Photo du produit (si le commerçant en ajoute une) ---------- */
   function photo(p, u) {
-    const arch = 'M178 596 V280 A122 122 0 0 1 422 280 V596 Z';
-    return `<g class="flacon"><defs><clipPath id="${u}arch"><path d="${arch}"/></clipPath></defs>
-      <ellipse cx="300" cy="602" rx="170" ry="18" fill="url(#${u}shadow)"/>
-      <path d="${arch}" fill="#fff"/>
-      <image href="${p.photo}" x="178" y="158" width="244" height="438" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}arch)"/>
-      <path d="${arch}" fill="none" stroke="url(#${u}gold)" stroke-width="5"/>
-      <path d="M192 590 V282 A108 108 0 0 1 408 282" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+    if (p.photoDetouree === false) { // photo avec son propre fond : cadre arrondi simple
+      return `<g class="flacon"><defs><clipPath id="${u}card"><rect x="110" y="70" width="380" height="540" rx="28"/></clipPath></defs>
+        <ellipse cx="300" cy="618" rx="190" ry="16" fill="url(#${u}shadow)"/>
+        <image href="${p.photo}" x="110" y="70" width="380" height="540" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}card)"/></g>`;
+    }
+    // flacon détouré : posé sur un sol clair, ombre de contact et léger reflet
+    return `<g class="flacon">
+      <ellipse cx="300" cy="590" rx="140" ry="13" fill="url(#${u}shadow)"/>
+      <ellipse cx="300" cy="589" rx="78" ry="5" fill="#000" opacity=".2"/>
+      <image href="${p.photo}" x="120" y="90" width="360" height="500" preserveAspectRatio="xMidYMax meet"/>
     </g>`;
   }
 
@@ -188,7 +191,7 @@
     seed = p.id.length * 97 + 13;
     const u = uid + '-';
     C = p.c;
-    const d = opts.decor === false ? { back: '', front: '' } : (decor[p.decor] || decor.lueur)(p, u);
+    const d = opts.decor === false || (p.photo && opts.photo !== false) ? { back: '', front: '' } : (decor[p.decor] || decor.lueur)(p, u);
     return `<svg viewBox="0 0 600 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flacon ${p.nom}" preserveAspectRatio="xMidYMid meet">
       ${defs(p, u)}
       <circle cx="300" cy="400" r="300" fill="url(#${u}glow)"/>

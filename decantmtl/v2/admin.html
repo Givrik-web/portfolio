@@ -292,6 +292,14 @@
   .preview .pv .vial{width:58%}
   .preview .pv .photo{width:100%;height:100%;object-fit:cover}
   .preview small{color:var(--muted);font-size:.8rem}
+  .preview{align-items:flex-start}
+  .phs{display:flex;gap:8px;flex-wrap:wrap}
+  .phs:empty{display:none}
+  .ph{position:relative;width:64px;height:78px;border-radius:9px;background:#fff;border:1px solid var(--line,#e5ddd2);padding:0;overflow:visible;cursor:pointer}
+  .ph img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+  .ph.first{outline:2px solid var(--wine,#6d1f33);outline-offset:1px}
+  .ph.first:after{content:"Sur le site";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--wine,#6d1f33);color:#fff;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:6px;white-space:nowrap}
+  .ph .x{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#1d1714;color:#fff;font-size:14px;line-height:22px;cursor:pointer}
   .look{display:grid;grid-template-columns:150px 1fr;gap:14px;background:var(--bg);border-radius:12px;padding:12px;align-items:start}
   .look .sc2{width:150px;height:165px;border-radius:12px;overflow:hidden}
   .look .sc2 svg{width:100%;height:100%}
@@ -517,12 +525,14 @@
       </div>
       <div class="full preview">
         <div class="pv" id="pf-pv"></div>
-        <div style="display:grid;gap:8px">
-          <small>Sans photo, le site affiche un flacon dessiné à la couleur de la famille.</small>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <label class="btn ghost sm" style="display:inline-flex">Ajouter une photo<input type="file" id="pf-photo" accept="image/*" hidden></label>
-            <button type="button" class="btn ghost sm" id="pf-nophoto" hidden>Retirer la photo</button>
+        <div style="display:grid;gap:8px;min-width:0;flex:1">
+          <b style="font-size:.9rem">Photos <small style="font-weight:400">(décant ou bouteille complète, jusqu'à 6)</small></b>
+          <div class="phs" id="pf-phs"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <label class="btn ghost sm" style="display:inline-flex">+ Ajouter des photos<input type="file" id="pf-photo" accept="image/*" multiple hidden></label>
+            <small id="pf-phcol"></small>
           </div>
+          <small>Astuce : photo prise près d'une fenêtre, sur un fond blanc. Le fond est enlevé tout seul. La 1<sup>re</sup> photo est celle du site; touche une autre photo pour la mettre en premier. Sans photo, le site montre un flacon en 3D.</small>
         </div>
       </div>
       <div class="full look">
@@ -577,7 +587,7 @@
     settings: ['Réglages', 'Livraison, ramassage et calculs du stock.']
   };
   const AVC = ['#6d1f33', '#8f6a37', '#2f5f8a', '#2f7a4f', '#7a4b8a', '#16110e'];
-  let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', pFilter = 'tout', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null, tab = 'home';
+  let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', pFilter = 'tout', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photos = [], tab = 'home';
   let achats = [], ventes = [], depenses = [], journal = [], mView = 'resume', homeP = 'semaine', moneyP = 'mois', listP = 'tout', hFilter = 'tout', hShow = 60;
   if (DB.demo) el('demo-note').hidden = false;
 
@@ -828,7 +838,7 @@
   el('plist').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openModal(perfumes.find(x => x.id === b.dataset.edit)); });
   el('p-add').onclick = () => openModal(null);
 
-  function draft(){ return { brand: el('pf-brand').value.trim() || 'Marque', name: el('pf-name').value.trim(), famille: el('pf-fam').value, photo }; }
+  function draft(){ return { brand: el('pf-brand').value.trim() || 'Marque', name: el('pf-name').value.trim(), famille: el('pf-fam').value, photos }; }
   let couleur = '', decor = '';
   function drawLook(){
     const d = dmLook({ ...draft(), couleur, decor });
@@ -843,12 +853,29 @@
   }
   el('pf-dec').onchange = e => { decor = e.target.value; drawLook(); };
   el('pf-name').addEventListener('input', () => { clearTimeout(drawLook.n); drawLook.n = setTimeout(drawLook, 200); });
-  function drawPreview(){ el('pf-pv').innerHTML = dmVisual(draft(), 'pv'); el('pf-nophoto').hidden = !photo; drawLook(); }
+  function drawPreview(){
+    el('pf-pv').innerHTML = photos[0] ? `<img class="photo" src="${photos[0].u}" alt="" style="object-fit:contain">` : dmVisual(draft(), 'pv');
+    el('pf-phs').innerHTML = photos.map((x, i) => `<div class="ph ${i ? '' : 'first'}" data-ph="${i}" title="${i ? 'Mettre en premier' : 'Photo du site'}"><img src="${x.u}" alt=""><button type="button" class="x" data-rm="${i}" aria-label="Retirer cette photo">×</button></div>`).join('');
+    drawLook(); }
+  el('pf-phs').addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]'); if (rm) { photos.splice(+rm.dataset.rm, 1); el('pf-phcol').textContent = 'Photo retirée.'; drawPreview(); return; }
+    const ph = e.target.closest('[data-ph]'); if (ph && +ph.dataset.ph) { photos.unshift(photos.splice(+ph.dataset.ph, 1)[0]); el('pf-phcol').textContent = 'Photo mise en premier.'; drawPreview(); } });
   ['pf-brand', 'pf-fam'].forEach(id => el(id).addEventListener('input', drawPreview));
-  el('pf-photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { photo = await dmResizePhoto(f); const im = new Image(); im.onload = () => { const c = luCouleurPhoto(im); if (c) { couleur = c; el('pf-phcol').textContent = 'Couleur tirée de la photo.'; } drawPreview(); }; im.src = photo; drawPreview(); } catch (err) { toast('Photo illisible, essaie un autre fichier.'); } e.target.value = ''; };
-  el('pf-nophoto').onclick = () => { photo = null; drawPreview(); };
+  el('pf-photo').onchange = async e => {
+    const files = [...e.target.files].slice(0, Math.max(0, 6 - photos.length)); e.target.value = '';
+    if (!files.length) { toast('Maximum 6 photos par parfum. Retire-en une avant.'); return; }
+    let rate = 0, garde = 0;
+    for (let k = 0; k < files.length; k++) {
+      el('pf-phcol').textContent = `Préparation de la photo ${k + 1} sur ${files.length}…`;
+      try { const x = await luPreparePhoto(files[k]); photos.push(x); if (!x.d) garde++;
+        if (photos.length === 1 && !couleur) { const im = new Image(); im.onload = () => { const c = luCouleurPhoto(im); if (c) { couleur = c; drawLook(); } }; im.src = x.u; }
+      } catch (err) { rate++; }
+      drawPreview();
+    }
+    el('pf-phcol').textContent = (rate ? `${rate} photo(s) illisible(s). ` : '') + (garde ? `Fond gardé sur ${garde} photo(s) (pas assez uni).` : 'Photo(s) ajoutée(s), fond enlevé.');
+  };
   function openModal(p){
-    editing = p; photo = p ? p.photo || null : null; couleur = p && p.couleur || ''; decor = p && p.decor || ''; el('pf-phcol').textContent = '';
+    editing = p; photos = p ? luPhotos(p).map(x => ({ ...x })) : []; couleur = p && p.couleur || ''; decor = p && p.decor || ''; el('pf-phcol').textContent = '';
     el('m-title').textContent = p ? 'Modifier le parfum' : 'Ajouter un parfum';
     el('pf-brand').value = p ? p.brand : ''; el('pf-name').value = p ? p.name : ''; el('pf-price').value = p ? p.price : ''; el('pf-gain').value = p && Number(p.gain) > 0 ? p.gain : '';
     el('pf-genre').value = p ? p.genre : 'unisexe'; el('pf-fam').value = p ? p.famille : 'boise'; el('pf-pop').value = p ? p.pop || 5 : 5;
@@ -864,7 +891,8 @@
     const brand = el('pf-brand').value.trim(), name = el('pf-name').value.trim(), price = Math.round(Number(el('pf-price').value) * 2) / 2;
     if (!brand || !name || !(price > 0)) { el('pf-err').textContent = 'Il faut au moins la marque, le nom et un prix.'; return; }
     const p = { ...(editing || {}), brand, name, price, genre: el('pf-genre').value, famille: el('pf-fam').value, notes: el('pf-notes').value.trim(),
-      pop: Math.max(1, Math.min(10, Number(el('pf-pop').value) || 5)), gain: Math.max(0, Math.min(price - .5, Math.round(Number(el('pf-gain').value) * 2) / 2 || 0)), stock: el('pf-stock').checked, nouveau: el('pf-new').checked, photo: photo || null, couleur: couleur || null, decor: decor || null };
+      pop: Math.max(1, Math.min(10, Number(el('pf-pop').value) || 5)), gain: Math.max(0, Math.min(price - .5, Math.round(Number(el('pf-gain').value) * 2) / 2 || 0)), stock: el('pf-stock').checked, nouveau: el('pf-new').checked, photos, photo: photos[0] ? photos[0].u : null, photoDetouree: photos[0] ? photos[0].d : null, couleur: couleur || null, decor: decor || null };
+    const poids = JSON.stringify(photos).length; if (poids > 880000) { el('pf-err').textContent = 'Photos trop lourdes pour ce parfum : retire une photo puis enregistre.'; return; }
     el('pf-save').disabled = true;
     try { await DB.savePerfume(p); toast(editing ? 'Parfum modifié' : `${name} ajouté au site`);
       log('parfum', editing ? `${brand} ${name} modifié${editing.price !== price ? ` (prix ${dmMoney(editing.price)} → ${dmMoney(price)})` : ''}` : `${brand} ${name} ajouté au catalogue à ${dmMoney(price)}`); closeModal(); }
