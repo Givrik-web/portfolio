@@ -22,7 +22,7 @@ const DM_T = {
     minMsg: 'Commande minimum : {x}. Ajoute encore {y}.',
     whatsapp: 'WhatsApp', byWhatsapp: 'sur WhatsApp', waHello: 'Bonjour DecantMTL ! J’ai une question.',
     faqWa: 'Nous écrire sur WhatsApp', faqPWa: 'Une autre question ? On répond vite sur WhatsApp.', faqPPhone: 'Une autre question ? Appelle-nous ou écris-nous.', askWa: 'Une question ? Écris-nous sur',
-    preview: "Démo préparée par Givrik pour DecantMTL · parfums et prix d'exemple",
+    docTitle: 'DecantMTL — Parfums de luxe en décants de 10 ml · Montréal', docDesc: 'DecantMTL : décants de 10 ml de parfums authentiques (Dior, Chanel, Creed, Tom Ford…). Commande en ligne, ramassage ou livraison à Montréal.',
     top: 'Décants authentiques en 10 ml · Ramassage et livraison à Montréal',
     topFree: 'Décants authentiques en 10 ml · <b>Livraison gratuite dès {x}</b> à Montréal',
     navParfums: 'Parfums', navHow: 'Comment ça marche', navFaq: 'Questions', cart: 'Panier', cartOpen: 'Ouvrir le panier', langLabel: 'Langue',
@@ -79,7 +79,7 @@ const DM_T = {
     minMsg: 'Minimum order: {x}. Add {y} more.',
     whatsapp: 'WhatsApp', byWhatsapp: 'on WhatsApp', waHello: 'Hi DecantMTL! I have a question.',
     faqWa: 'Message us on WhatsApp', faqPWa: 'Another question? We reply fast on WhatsApp.', faqPPhone: 'Another question? Call or text us.', askWa: 'A question? Message us on',
-    preview: 'Demo prepared by Givrik for DecantMTL · sample perfumes and prices',
+    docTitle: 'DecantMTL — Luxury perfume in 10 ml decants · Montreal', docDesc: 'DecantMTL: 10 ml decants of authentic perfumes (Dior, Chanel, Creed, Tom Ford…). Order online, pickup or delivery in Montreal.',
     top: 'Authentic 10 ml decants · Pickup and delivery in Montreal',
     topFree: 'Authentic 10 ml decants · <b>Free delivery from {x}</b> in Montreal',
     navParfums: 'Perfumes', navHow: 'How it works', navFaq: 'FAQ', cart: 'Cart', cartOpen: 'Open the cart', langLabel: 'Language',
@@ -136,7 +136,7 @@ const DM_T = {
     minMsg: 'الحد الأدنى للطلب: {x}. أضف {y}.',
     whatsapp: 'واتساب', byWhatsapp: 'على واتساب', waHello: 'مرحبًا DecantMTL! عندي سؤال.',
     faqWa: 'راسلنا على واتساب', faqPWa: 'عندك سؤال آخر؟ نرد بسرعة على واتساب.', faqPPhone: 'عندك سؤال آخر؟ اتصل بنا أو راسلنا.', askWa: 'عندك سؤال؟ راسلنا على',
-    preview: 'نسخة تجريبية من Givrik لـ DecantMTL · عطور وأسعار على سبيل المثال',
+    docTitle: 'DecantMTL — عطور فاخرة بحجم 10 مل · مونتريال', docDesc: 'DecantMTL: ديكانت 10 مل من عطور أصلية (ديور، شانيل، كريد، توم فورد…). اطلب عبر الإنترنت، استلام أو توصيل في مونتريال.',
     top: 'ديكانت أصلي بحجم 10 مل · استلام وتوصيل في مونتريال',
     topFree: 'ديكانت أصلي بحجم 10 مل · <b>توصيل مجاني ابتداءً من {x}</b> في مونتريال',
     navParfums: 'العطور', navHow: 'كيف نعمل', navFaq: 'الأسئلة', cart: 'السلة', cartOpen: 'فتح السلة', langLabel: 'اللغة',
@@ -265,6 +265,7 @@ function dmLangSave(l){ try { localStorage.setItem('dm-lang', l); } catch (e) {}
 function dmApplyStatic(root = document){
   const h = document.documentElement;
   h.lang = dmLang; h.dir = DM_LANGS[dmLang].rtl ? 'rtl' : 'ltr';
+  if (DM_T[dmLang].docTitle && !document.getElementById('login-form')) { document.title = dmT('docTitle'); const md = document.querySelector('meta[name=description]'); if (md) md.content = dmT('docDesc'); }
   root.querySelectorAll('[data-t]').forEach(e => { e.textContent = dmT(e.dataset.t); });
   root.querySelectorAll('[data-th]').forEach(e => { e.innerHTML = dmT(e.dataset.th); });
   root.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = dmT(e.dataset.tp); });

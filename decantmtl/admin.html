@@ -95,17 +95,6 @@
   .help b{color:var(--ink)}
 
   /* ---------- Accueil ---------- */
-  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-  .td{display:flex;flex-direction:column;gap:5px;border-radius:var(--r);padding:13px 16px;border:0;text-align:left;transition:transform .2s var(--ease)}
-  .td:hover{transform:translateY(-2px)}
-  .td b{font-family:var(--sans);font-size:1.8rem;font-weight:800;line-height:1}
-  .td span{font-size:.88rem;font-weight:600}
-  .td em{font-style:normal;font-size:.78rem;font-weight:700;margin-top:auto;opacity:.85}
-  .td.t1{background:var(--wine);color:#fff}
-  .td.t2{background:var(--gold);color:var(--ink)}
-  .td.t3{background:var(--ink);color:#fff}
-  .td.t4{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
-  .td.zero{opacity:.55}
   .sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
   .sec-title h2{font-size:1.3rem}
   .sec-title .chips{margin:0}
@@ -183,16 +172,6 @@
   .o-head .who{flex:1;min-width:0}
   .o-head .who b{font-size:1.05rem;display:block}
   .o-head .who small{color:var(--muted);font-size:.8rem}
-  .o-head .sum{text-align:right}
-  .o-head .sum b{font-family:var(--sans);font-size:1.5rem;font-weight:800;display:block;line-height:1}
-  .o-head .sum small{font-size:.76rem;color:var(--muted)}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 18px 14px}
-  .steps div{font-size:.7rem;font-weight:700;color:var(--muted);display:grid;gap:6px}
-  .steps div::before{content:"";height:5px;border-radius:3px;background:var(--soft)}
-  .steps div.on{color:var(--ink)}
-  .steps div.on::before{background:var(--wine)}
-  .steps.done div::before{background:var(--ok)}
-  .steps.cancel div::before{background:#e5c3bf}
   .o-body{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:14px 18px;border-top:1px solid var(--line);background:#f8fafd}
   .o-items{font-size:.88rem;display:grid;gap:4px}
   .o-items div{display:flex;justify-content:space-between;gap:12px}
@@ -206,13 +185,6 @@
   .o-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
   .o-act .next{flex:1 1 220px}
   .o-act .btn.ghost{flex:0 0 auto}
-  .o-more{border-top:1px solid var(--line);padding:0 18px}
-  .o-more summary{cursor:pointer;list-style:none;font-size:.8rem;font-weight:700;color:var(--muted);padding:11px 0}
-  .o-more summary::-webkit-details-marker{display:none}
-  .o-more summary::before{content:"＋ "}
-  .o-more[open] summary::before{content:"－ "}
-  .o-more .in{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding-bottom:14px}
-  .o-more label{flex:0 0 150px}
   .price-in{position:relative;display:block}
   .price-in input{padding:9px 26px 9px 12px;text-align:right;font-weight:700}
   .price-in::after{content:"$";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
@@ -238,9 +210,6 @@
   .lvl .bar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
   .lvl.low .bar i{background:var(--gold)}.lvl.vid .bar i{background:var(--err)}
   .lvl b{font-weight:800}
-  .lvl .mg{color:var(--muted)}
-  .lvl .mg em{font-style:normal;font-weight:800;color:var(--ok)}
-  .lvl .mg em.w{color:var(--gold-d)}
   .toggle{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer}
   .toggle input{position:absolute;opacity:0;width:1px;height:1px}
   .toggle .sw{width:40px;height:24px;border-radius:12px;background:#d6c9b7;position:relative;transition:background .2s var(--ease);flex:0 0 40px}
@@ -360,7 +329,7 @@
     details.order > summary{grid-template-columns:38px minmax(0,1fr) auto auto 170px 14px}
   }
   /* Thème moderne : titres et chiffres en police simple */
-  h1,h2,h3,.kpi b,.tot,.px,.td b,.value b,.vt b,.o-head .sum b,.prow .nm b{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
+  h1,h2,h3,.kpi b,.tot,.px,.value b,.vt b,.prow .nm b{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
   .prow .nm b{font-weight:700}.top h1{font-size:1.6rem}.kpi b{font-size:1.55rem}.kpi::before{display:none}
   .logo b{font-family:var(--sans);font-weight:800;letter-spacing:.08em}
   /* Cellulaire : pas de zoom auto d'iPhone sur les champs, fiches en plein écran avec boutons fixes en bas */
@@ -397,16 +366,14 @@
     main{padding:12px 16px 40px}
     .grid2{grid-template-columns:1fr}
     .m-head{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-    .todo{gap:8px}.td{padding:12px}.td b{font-size:1.7rem}.td span{font-size:.76rem}.td em{display:none}
     .quick{grid-template-columns:repeat(3,1fr)}
     .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}
     .kpis{gap:8px}.kpi{padding:14px}.kpi b{font-size:1.5rem}
     .quick{gap:6px}.quick button{flex-direction:column;gap:5px;padding:10px 4px;font-size:.74rem;text-align:center}.quick i{flex-basis:auto;width:30px;height:30px}
     .o-body{grid-template-columns:1fr}
     .o-head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"av who sum" "av pill sum";gap:4px 12px}
-    .o-head .av{grid-area:av}.o-head .who{grid-area:who}.o-head .sum{grid-area:sum}.o-head .st-pill{grid-area:pill;justify-self:start}
+    .o-head .av{grid-area:av}.o-head .who{grid-area:who}.o-head .st-pill{grid-area:pill;justify-self:start}
     .o-act .next{flex:1 1 100%}.o-act .btn.ghost{flex:1 1 0}
-    .o-head .sum b{font-size:1.25rem}
 
     .dash{max-width:none}
     .kpis.two .kpi:first-child{grid-column:auto}
