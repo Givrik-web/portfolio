@@ -15,6 +15,13 @@ let dmLang = 'fr';
 
 const DM_T = {
   fr: {
+    newEyebrow: 'Tout juste arrivés', newH: 'Nouveautés', seeNew: 'Voir les nouveautés', seeSeason: 'Voir tous',
+    seasonEyebrow: 'La sélection de la saison', seasonH_hiver: "Parfums d'hiver", seasonH_printemps: 'Parfums de printemps', seasonH_ete: "Parfums d'été", seasonH_automne: "Parfums d'automne",
+    seasonAria: 'Saison', seasonAll: 'Toutes les saisons', season_hiver: 'Hiver', season_printemps: 'Printemps', season_ete: 'Été', season_automne: 'Automne', now: 'maintenant',
+    promoPh: 'Code promo', promoApply: 'Appliquer', promoOk: 'Code {c} : −{x}', promoRemove: 'Retirer', promoBad: 'Ce code ne fonctionne pas.', promoLine: 'Rabais ({c})',
+    minMsg: 'Commande minimum : {x}. Ajoute encore {y}.',
+    whatsapp: 'WhatsApp', byWhatsapp: 'sur WhatsApp', waHello: 'Bonjour DecantMTL ! J’ai une question.',
+    faqWa: 'Nous écrire sur WhatsApp', faqPWa: 'Une autre question ? On répond vite sur WhatsApp.', faqPPhone: 'Une autre question ? Appelle-nous ou écris-nous.', askWa: 'Une question ? Écris-nous sur',
     preview: "Démo préparée par Givrik pour DecantMTL · parfums et prix d'exemple",
     top: 'Décants authentiques en 10 ml · Ramassage et livraison à Montréal',
     topFree: 'Décants authentiques en 10 ml · <b>Livraison gratuite dès {x}</b> à Montréal',
@@ -65,6 +72,13 @@ const DM_T = {
     zoneDef: 'Île de Montréal', pickDef: 'Montréal, adresse exacte envoyée par message'
   },
   en: {
+    newEyebrow: 'Just arrived', newH: 'New in', seeNew: 'See what’s new', seeSeason: 'See all',
+    seasonEyebrow: 'This season’s picks', seasonH_hiver: 'Winter scents', seasonH_printemps: 'Spring scents', seasonH_ete: 'Summer scents', seasonH_automne: 'Fall scents',
+    seasonAria: 'Season', seasonAll: 'All seasons', season_hiver: 'Winter', season_printemps: 'Spring', season_ete: 'Summer', season_automne: 'Fall', now: 'now',
+    promoPh: 'Promo code', promoApply: 'Apply', promoOk: 'Code {c}: −{x}', promoRemove: 'Remove', promoBad: 'This code doesn’t work.', promoLine: 'Discount ({c})',
+    minMsg: 'Minimum order: {x}. Add {y} more.',
+    whatsapp: 'WhatsApp', byWhatsapp: 'on WhatsApp', waHello: 'Hi DecantMTL! I have a question.',
+    faqWa: 'Message us on WhatsApp', faqPWa: 'Another question? We reply fast on WhatsApp.', faqPPhone: 'Another question? Call or text us.', askWa: 'A question? Message us on',
     preview: 'Demo prepared by Givrik for DecantMTL · sample perfumes and prices',
     top: 'Authentic 10 ml decants · Pickup and delivery in Montreal',
     topFree: 'Authentic 10 ml decants · <b>Free delivery from {x}</b> in Montreal',
@@ -115,6 +129,13 @@ const DM_T = {
     zoneDef: 'Island of Montreal', pickDef: 'Montreal, exact address sent by message'
   },
   ar: {
+    newEyebrow: 'وصل حديثًا', newH: 'الجديد', seeNew: 'عرض الجديد', seeSeason: 'عرض الكل',
+    seasonEyebrow: 'مختارات الموسم', seasonH_hiver: 'عطور الشتاء', seasonH_printemps: 'عطور الربيع', seasonH_ete: 'عطور الصيف', seasonH_automne: 'عطور الخريف',
+    seasonAria: 'الموسم', seasonAll: 'كل المواسم', season_hiver: 'الشتاء', season_printemps: 'الربيع', season_ete: 'الصيف', season_automne: 'الخريف', now: 'الآن',
+    promoPh: 'رمز الخصم', promoApply: 'تطبيق', promoOk: 'الرمز {c}: −{x}', promoRemove: 'إزالة', promoBad: 'هذا الرمز غير صالح.', promoLine: 'خصم ({c})',
+    minMsg: 'الحد الأدنى للطلب: {x}. أضف {y}.',
+    whatsapp: 'واتساب', byWhatsapp: 'على واتساب', waHello: 'مرحبًا DecantMTL! عندي سؤال.',
+    faqWa: 'راسلنا على واتساب', faqPWa: 'عندك سؤال آخر؟ نرد بسرعة على واتساب.', faqPPhone: 'عندك سؤال آخر؟ اتصل بنا أو راسلنا.', askWa: 'عندك سؤال؟ راسلنا على',
     preview: 'نسخة تجريبية من Givrik لـ DecantMTL · عطور وأسعار على سبيل المثال',
     top: 'ديكانت أصلي بحجم 10 مل · استلام وتوصيل في مونتريال',
     topFree: 'ديكانت أصلي بحجم 10 مل · <b>توصيل مجاني ابتداءً من {x}</b> في مونتريال',

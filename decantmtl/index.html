@@ -105,7 +105,7 @@
   .perk span{font-size:.86rem;color:var(--muted)}
 
   /* Barre de recherche + filtres */
-  .tools{display:grid;grid-template-columns:1fr auto auto;gap:12px;margin-bottom:14px}
+  .tools{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;margin-bottom:14px}
   .search{position:relative}
   .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
   .search input{width:100%;padding:13px 16px 13px 44px;border:1px solid var(--line);border-radius:50px;font:inherit;font-size:.93rem;background:var(--paper)}
@@ -234,6 +234,34 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:50px;font-size:.88rem;z-index:70;transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center;visibility:hidden}
   .toast.on{transform:translate(-50%,0);visibility:visible}
 
+  /* Collections (Nouveautés, Saison) façon Shopify */
+  .cols{padding:64px 0 0}
+  .cols[hidden],.col[hidden]{display:none}
+  .col + .col{margin-top:48px}
+  .col-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+  .col-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+  .col-head .eyebrow{margin-bottom:6px}
+  .see{background:none;border:0;border-bottom:1px solid var(--ink);padding:4px 0;font-size:.86rem;font-weight:600;white-space:nowrap}
+  .see:hover{color:var(--wine);border-color:var(--wine)}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px) / 4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+  .rail .card{scroll-snap-align:start}
+  .season-pill{display:inline-flex;align-items:center;gap:6px}
+  /* Code promo */
+  .promo-box{display:flex;gap:8px;margin-bottom:12px}
+  .promo-box input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:50px;font:inherit;font-size:.9rem;background:#fff;text-transform:uppercase}
+  .promo-box button{border:1px solid var(--ink);background:transparent;border-radius:50px;padding:0 16px;font-size:.84rem;font-weight:600}
+  .promo-ok{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e2ede5;color:var(--ok);border-radius:12px;padding:9px 14px;font-size:.86rem;font-weight:600;margin-bottom:12px}
+  .promo-ok button{background:none;border:0;color:var(--ok);text-decoration:underline;font-size:.8rem}
+  .promo-msg{font-size:.8rem;color:var(--err);margin:-6px 0 10px 6px}
+  .min-msg{background:var(--gold-l);color:var(--gold-d);border-radius:12px;padding:10px 14px;font-size:.84rem;margin-bottom:12px}
+  .tot .disc{color:var(--ok)}
+  /* WhatsApp */
+  .wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:55;transition:transform .2s var(--ease)}
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float[hidden]{display:none}
+  [dir="rtl"] .see .arr{display:inline-block;transform:scaleX(-1)}
+  [dir="rtl"] .wa-float{right:auto;left:18px}
+  body.drawer-on .wa-float{display:none}
   /* Langues */
   .nav-r{display:flex;align-items:center;gap:10px}
   .langs{display:flex;border:1px solid var(--line);border-radius:50px;padding:3px;background:var(--paper)}
@@ -270,6 +298,7 @@
   @keyframes marq-r{to{transform:translateX(50%)}}
   @media (max-width:960px){
     .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rail{grid-auto-columns:calc((100% - 40px) / 3)}
     .steps{grid-template-columns:1fr 1fr}
     .faqwrap{grid-template-columns:1fr;gap:20px}
     .faq-side{position:static}
@@ -296,6 +325,12 @@
     .card .row{flex-direction:column;align-items:stretch;gap:8px}
     .card .stepper{justify-content:space-between}
     .tools{grid-template-columns:1fr 1fr}
+    .tools #f-sort{grid-column:1/-1}
+    .cols{padding-top:44px}
+    .rail{grid-auto-columns:calc((100% - 12px) / 2.25);gap:12px;margin-right:-4%;padding-right:4%}
+    .col-head h2{font-size:1.8rem}
+    .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+    [dir="rtl"] .rail{margin-right:0;padding-right:0;margin-left:-4%;padding-left:4%}
     .search{grid-column:1/-1}
     .steps{grid-template-columns:1fr}
     footer .container{grid-template-columns:1fr}
@@ -350,6 +385,19 @@
   </div>
 </div>
 
+<section class="cols" id="collections" hidden>
+  <div class="container">
+    <div class="col" id="col-new" hidden>
+      <div class="col-head"><div><span class="eyebrow" data-t="newEyebrow">Tout juste arrivés</span><h2 data-t="newH">Nouveautés</h2></div><button class="see" data-see="new"><span data-t="seeNew">Voir les nouveautés</span> <span class="arr">→</span></button></div>
+      <div class="rail" id="rail-new"></div>
+    </div>
+    <div class="col" id="col-season" hidden>
+      <div class="col-head"><div><span class="eyebrow" id="season-eyebrow"></span><h2 id="season-h"></h2></div><button class="see" data-see="season"><span data-t="seeSeason">Voir tous</span> <span class="arr">→</span></button></div>
+      <div class="rail" id="rail-season"></div>
+    </div>
+  </div>
+</section>
+
 <section id="parfums">
   <div class="container">
     <div class="head">
@@ -359,6 +407,7 @@
     <div class="tools">
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une marque, un parfum, une note…" aria-label="Chercher un parfum" data-tp="search" data-ta="searchAria"></label>
       <select id="f-fam" aria-label="Famille olfactive" data-ta="famAria"></select>
+      <select id="f-season" aria-label="Saison" data-ta="seasonAria"></select>
       <select id="f-sort" aria-label="Trier" data-ta="sortAria"><option value="pop" data-t="sPop">Les plus populaires</option><option value="new" data-t="sNew">Nouveautés</option><option value="asc" data-t="sAsc">Prix croissant</option><option value="desc" data-t="sDesc">Prix décroissant</option></select>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Pour qui" data-ta="forWho">
@@ -386,7 +435,7 @@
 
 <section id="faq">
   <div class="container faqwrap">
-    <div class="faq-side"><h2 data-t="faqH">Questions</h2><p data-t="faqP">Une autre question ? On répond vite sur Instagram.</p><a class="btn gold" href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" data-t="faqBtn">Écrire à @decantmtl_</a></div>
+    <div class="faq-side"><h2 data-t="faqH">Questions</h2><p id="faq-side-p">Une autre question ? On répond vite sur Instagram.</p><a class="btn gold" id="faq-ig" href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" >Écrire à @decantmtl_</a></div>
     <div class="faq">
     <details><summary data-t="q1">C'est quoi, un décant ?</summary><p data-t="a1">Un décant, c'est une petite quantité d'un parfum authentique, transvasée de la bouteille d'origine dans un vaporisateur de 10 ml. Tu portes le vrai parfum, sans payer le grand format.</p></details>
     <details><summary data-t="q2">Les parfums sont-ils authentiques ?</summary><p data-t="a2">Oui. Chaque décant vient d'une bouteille originale achetée chez un détaillant. DecantMTL n'est affilié à aucune des maisons de parfum présentées.</p></details>
@@ -403,7 +452,7 @@
       <a href="#" class="logo"><b>DECANT</b><span>MTL</span></a>
       <p style="margin-top:10px;max-width:320px" data-t="footP">Décants de 10 ml de parfums authentiques. Ramassage et livraison à Montréal.</p>
     </div>
-    <div><h4 data-t="follow">Nous suivre</h4><a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener">Instagram @decantmtl_</a></div>
+    <div><h4 data-t="follow">Nous suivre</h4><p id="foot-contact"><a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener">Instagram @decantmtl_</a></p></div>
     <div><h4 data-t="shop">Boutique</h4><p><a href="#parfums" data-t="allP">Tous les parfums</a><br><a href="#faq" data-t="navFaq">Questions</a><br><a href="admin.html" data-t="team">Espace équipe</a></p></div>
     <div class="legal"><span>© <span id="year"></span> DecantMTL. <span data-t="legal">Les noms de marques appartiennent à leurs propriétaires ; DecantMTL n'est affilié à aucune maison de parfum.</span></span><span><span data-t="siteBy">Site par</span> <a href="https://givrik.com/" target="_blank" rel="noopener">Givrik</a></span></div>
   </div>
@@ -415,6 +464,7 @@
   <div class="d-body" id="d-body"></div>
   <div class="d-foot" id="d-foot"></div>
 </aside>
+<a class="wa-float" id="wa-float" hidden target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
@@ -422,14 +472,16 @@
 <script>
   const el = id => document.getElementById(id);
   let perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, view = 'cart', lastOrder = null;
-  const filt = { q: '', g: '', fam: '', sort: 'pop' };
+  const filt = { q: '', g: '', fam: '', season: '', nw: false, sort: 'pop' };
+  let promoCode = '', promoErr = '';
+  try { promoCode = sessionStorage.getItem('dm-promo') || ''; } catch (e) {}
   const cart = { get(){ try { return JSON.parse(localStorage.getItem('dm-cart')) || {}; } catch(e){ return {}; } }, set(c){ localStorage.setItem('dm-cart', JSON.stringify(c)); } };
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   el('year').textContent = new Date().getFullYear();
   dmLang = dmLangPick(null); dmApplyStatic();
 
   // Familles dans le menu
-  function renderFams(){ el('f-fam').innerHTML = `<option value="">${dmT('famAll')}</option>` + Object.keys(FAMILLES).map(k => `<option value="${k}">${dmFamL(k)}</option>`).join(''); el('f-fam').value = filt.fam; }
+  function renderFams(){ el('f-season').innerHTML = `<option value="">${dmT('seasonAll')}</option>` + Object.keys(SAISONS).map(k => `<option value="${k}">${dmT('season_' + k)}${k === dmSaisonNow() ? ' · ' + dmT('now') : ''}</option>`).join(''); el('f-season').value = filt.season; el('f-fam').innerHTML = `<option value="">${dmT('famAll')}</option>` + Object.keys(FAMILLES).map(k => `<option value="${k}">${dmFamL(k)}</option>`).join(''); el('f-fam').value = filt.fam; }
 
   // ---------- Langue ----------
   let langReady = false;
@@ -449,7 +501,7 @@
   // ---------- Catalogue ----------
   function visible(){
     const q = norm(filt.q);
-    let list = perfumes.filter(p => (!filt.g || p.genre === filt.g) && (!filt.fam || p.famille === filt.fam) &&
+    let list = perfumes.filter(p => (!filt.g || p.genre === filt.g) && (!filt.fam || p.famille === filt.fam) && (!filt.season || dmSaisons(p).includes(filt.season)) && (!filt.nw || p.nouveau) &&
       (!q || norm(`${p.brand} ${p.name} ${p.notes} ${dmNotesL(p.notes)} ${FAMILLES[p.famille]?.label} ${dmFamL(p.famille)}`).includes(q)));
     const s = filt.sort;
     list.sort((a, b) => s === 'asc' ? a.price - b.price : s === 'desc' ? b.price - a.price : s === 'new' ? (b.createdAt || 0) - (a.createdAt || 0) : (b.stock - a.stock) || (b.pop || 0) - (a.pop || 0));
@@ -464,9 +516,15 @@
   function renderGrid(){
     const list = visible();
     el('count').textContent = dmT(list.length === 1 ? 'count1' : 'countN', { n: list.length });
-    el('grid').innerHTML = list.length ? list.map(p => `
+    const nc = el('nw-chip'); if (nc) nc.remove();
+    if (filt.nw) el('count').insertAdjacentHTML('beforebegin', `<button class="chip" id="nw-chip" aria-pressed="true">${dmT('newH')} ✕</button>`);
+    el('grid').innerHTML = list.length ? list.map(p => cardHTML(p)).join('') : `<div class="empty">${dmT('none')}<br><button class="back" id="reset">${dmT('showAll')}</button></div>`;
+    renderCols();
+  }
+  function cardHTML(p, k = 'g'){
+    return `
       <article class="card" data-id="${p.id}">
-        <div class="img" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, 'g' + p.id)}${!p.stock ? `<span class="badge out">${dmT('out')}</span>` : p.nouveau ? `<span class="badge">${dmT('isNew')}</span>` : ''}</div>
+        <div class="img" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, k + p.id)}${!p.stock ? `<span class="badge out">${dmT('out')}</span>` : p.nouveau ? `<span class="badge">${dmT('isNew')}</span>` : ''}</div>
         <div class="body">
           <span class="brand">${dmEsc(p.brand)}</span>
           <h3>${dmEsc(p.name)}</h3>
@@ -474,7 +532,18 @@
           <span class="fam"><i style="background:${(FAMILLES[p.famille] || FAMILLES.muse).tint}"></i>${dmFamL(p.famille)} · ${dmGenreL(p.genre)}</span>
           <div class="row"><span class="price">${dmMoneyL(p.price)}<small>${dmT('ml')}</small></span><span class="act">${cardActions(p)}</span></div>
         </div>
-      </article>`).join('') : `<div class="empty">${dmT('none')}<br><button class="back" id="reset">${dmT('showAll')}</button></div>`;
+      </article>`;
+  }
+  // Collections : nouveautés + parfums de la saison en cours
+  const SEASON_NOW = dmSaisonNow();
+  function renderCols(){
+    const pop = (a, b) => (b.stock - a.stock) || (b.pop || 0) - (a.pop || 0);
+    const nw = perfumes.filter(p => p.nouveau).sort(pop), se = perfumes.filter(p => dmSaisons(p).includes(SEASON_NOW)).sort(pop).slice(0, 8);
+    el('col-new').hidden = !nw.length; el('col-season').hidden = !se.length; el('collections').hidden = !nw.length && !se.length;
+    el('rail-new').innerHTML = nw.map(p => cardHTML(p, 'n')).join('');
+    el('rail-season').innerHTML = se.map(p => cardHTML(p, 's')).join('');
+    el('season-eyebrow').textContent = dmT('seasonEyebrow');
+    el('season-h').textContent = dmT('seasonH_' + SEASON_NOW);
   }
   function refreshActions(){
     document.querySelectorAll('.card').forEach(c => { const p = perfumes.find(x => x.id === c.dataset.id); if (p) c.querySelector('.act').innerHTML = cardActions(p); });
@@ -494,16 +563,25 @@
     const fee = settings.deliveryFee ? (settings.freeFrom ? dmT('feeFrom', { x: dmMoneyL(settings.deliveryFee), y: dmMoneyL(settings.freeFrom) }) : dmMoneyL(settings.deliveryFee)) : dmT('feeFree');
     el('faq-ship').textContent = dmT('a4', { p: dmSet('pickup', settings.pickup), z: dmSet('zone', settings.zone), fee });
     el('how-delay').textContent = dmT('s3', { d: dmSet('delay', settings.delay) });
-    el('topbar').innerHTML = settings.freeFrom && settings.deliveryFee ? dmT('topFree', { x: dmMoneyL(settings.freeFrom) }) : dmT('top');
+    if (settings.announce) el('topbar').textContent = settings.announce;
+    else el('topbar').innerHTML = settings.freeFrom && settings.deliveryFee ? dmT('topFree', { x: dmMoneyL(settings.freeFrom) }) : dmT('top');
+    renderContacts();
     el('how-get').textContent = dmT('s4', { z: dmSet('zone', settings.zone) });
   }
 
   el('q').addEventListener('input', e => { filt.q = e.target.value; renderGrid(); });
-  el('f-fam').onchange = e => { filt.fam = e.target.value; renderGrid(); };
+  el('f-fam').onchange = e => { filt.fam = e.target.value; filt.nw = false; renderGrid(); };
   el('f-sort').onchange = e => { filt.sort = e.target.value; renderGrid(); };
-  el('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; filt.g = b.dataset.g; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderGrid(); };
+  el('f-season').onchange = e => { filt.season = e.target.value; filt.nw = false; renderGrid(); };
+  el('collections').addEventListener('click', e => {
+    const see = e.target.closest('[data-see]');
+    if (see) { Object.assign(filt, { q: '', g: '', fam: '', season: see.dataset.see === 'season' ? dmSaisonNow() : '', nw: see.dataset.see === 'new' }); el('q').value = ''; renderFams(); document.querySelectorAll('.chip').forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); renderGrid(); el('parfums').scrollIntoView({ behavior: 'smooth' }); return; }
+    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+    if (inc) changeQty(inc.dataset.inc, 1, true); if (dec) changeQty(dec.dataset.dec, -1);
+  });
+  el('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; if (b.id === 'nw-chip') { filt.nw = false; renderGrid(); return; } filt.g = b.dataset.g; filt.nw = false; document.querySelectorAll('#chips .chip[data-g]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderGrid(); };
   el('grid').addEventListener('click', e => {
-    if (e.target.id === 'reset') { Object.assign(filt, { q: '', g: '', fam: '' }); el('q').value = ''; el('f-fam').value = ''; document.querySelectorAll('.chip').forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); renderGrid(); return; }
+    if (e.target.id === 'reset') { Object.assign(filt, { q: '', g: '', fam: '', season: '', nw: false }); el('q').value = ''; el('f-fam').value = ''; el('f-season').value = ''; document.querySelectorAll('.chip').forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); renderGrid(); return; }
     const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
     if (inc) changeQty(inc.dataset.inc, 1, true);
     if (dec) changeQty(dec.dataset.dec, -1);
@@ -521,11 +599,12 @@
     const lines = cartLines().filter(l => l.p.stock);
     const sub = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
     const fee = mode === 'livraison' && settings.deliveryFee && !(settings.freeFrom && sub >= settings.freeFrom) ? Number(settings.deliveryFee) : 0;
-    return { lines, sub, fee, total: sub + fee, qty: lines.reduce((s, l) => s + l.qty, 0) };
+    const pr = dmPromo(settings, promoCode, sub), disc = pr ? pr.amount : 0, min = Number(settings.minOrder) || 0;
+    return { lines, sub, fee, pr, disc, total: Math.max(0, sub - disc) + fee, qty: lines.reduce((s, l) => s + l.qty, 0), short: min && sub < min ? min - sub : 0 };
   }
   function renderCartCount(){ el('cart-n').textContent = cartLines().reduce((s, l) => s + l.qty, 0); }
-  function openDrawer(v){ view = v || 'cart'; renderDrawer(); el('drawer').classList.add('on'); el('overlay').classList.add('on'); el('drawer').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => el('d-close').focus(), 100); }
-  function closeDrawer(){ el('drawer').classList.remove('on'); el('overlay').classList.remove('on'); el('drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (view === 'done') view = 'cart'; }
+  function openDrawer(v){ view = v || 'cart'; renderDrawer(); el('drawer').classList.add('on'); el('overlay').classList.add('on'); el('drawer').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; document.body.classList.add('drawer-on'); setTimeout(() => el('d-close').focus(), 100); }
+  function closeDrawer(){ el('drawer').classList.remove('on'); el('overlay').classList.remove('on'); el('drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; document.body.classList.remove('drawer-on'); if (view === 'done') view = 'cart'; }
   el('cart-btn').onclick = () => openDrawer('cart');
   el('d-close').onclick = closeDrawer; el('overlay').onclick = closeDrawer;
   addEventListener('keydown', e => { if (e.key === 'Escape' && el('drawer').classList.contains('on')) closeDrawer(); });
@@ -540,10 +619,12 @@
       body.innerHTML = all.map(l => `<div class="line"><div class="th" style="--tint:${(FAMILLES[l.p.famille] || FAMILLES.muse).tint}">${dmVisual(l.p, 'c' + l.id)}</div>
         <div><span class="brand">${dmEsc(l.p.brand)}</span><b>${dmEsc(l.p.name)}</b><small style="color:var(--muted)">${dmT('ml')} · ${dmMoneyL(l.p.price)}</small>${l.p.stock ? '' : `<div class="warn">${dmT('gone')}</div>`}</div>
         <div class="right"><div class="stepper"><button data-dec="${l.id}" aria-label="${dmT('minus1')}">−</button><span>${l.qty}</span><button data-inc="${l.id}" aria-label="${dmT('plus1')}">+</button></div><b style="font-size:.95rem">${dmMoneyL(l.p.price * l.qty)}</b></div></div>`).join('');
-      foot.innerHTML = `<div class="tot"><span>${dmT(t.qty === 1 ? 'subN1' : 'subNN', { n: t.qty })}</span><b class="big">${dmMoneyL(t.sub)}</b></div>
-        <button class="btn" style="width:100%" id="d-next" ${t.qty ? '' : 'disabled'}>${dmT('checkout')}</button>
+      foot.innerHTML = `${promoHTML(t)}<div class="tot"><span>${dmT(t.qty === 1 ? 'subN1' : 'subNN', { n: t.qty })}</span><b class="big">${dmMoneyL(t.sub - t.disc)}</b></div>
+        ${t.short ? `<div class="min-msg">${dmT('minMsg', { x: dmMoneyL(settings.minOrder), y: dmMoneyL(t.short) })}</div>` : ''}
+        <button class="btn" style="width:100%" id="d-next" ${t.qty && !t.short ? '' : 'disabled'}>${dmT('checkout')}</button>
         <p class="hint">${dmT('payLater')}</p>`;
       el('d-next').onclick = () => { view = 'checkout'; renderDrawer(); el('d-body').scrollTop = 0; };
+      bindPromo();
       return;
     }
     // Étape commande
@@ -561,7 +642,7 @@
       <div class="field"><label for="o-insta">${dmT('insta')} ${opt}</label><input id="o-insta" placeholder="${dmT('instaPh')}" maxlength="40" value="${dmEsc(prev.insta)}"></div>
       <div class="field"><span class="legend" id="lg-contact">${dmT('contactBy')}</span>
         <div class="seg" role="radiogroup" aria-labelledby="lg-contact">
-          ${['texto', 'appel', 'instagram'].map(v => [v, dmT(v)]).map(([v, l]) => `<input type="radio" name="contact" id="c-${v}" value="${v}" ${prev.contact === v ? 'checked' : ''}><label for="c-${v}">${l}</label>`).join('')}
+          ${['texto', 'appel', 'instagram', ...(settings.whatsapp ? ['whatsapp'] : [])].map(v => [v, dmT(v)]).map(([v, l]) => `<input type="radio" name="contact" id="c-${v}" value="${v}" ${prev.contact === v ? 'checked' : ''}><label for="c-${v}">${l}</label>`).join('')}
         </div></div>
       <div class="field"><span class="legend" id="lg-mode">${dmT('mode')}</span>
         <div class="seg" role="radiogroup" aria-labelledby="lg-mode">
@@ -571,7 +652,7 @@
       <div class="field" id="addr-wrap" ${prev.mode === 'livraison' ? '' : 'hidden'}><label for="o-addr">${dmT('addr')} <small>(${dmEsc(dmSet('zone', settings.zone))})</small></label><input id="o-addr" autocomplete="street-address" placeholder="${dmT('addrPh')}" value="${dmEsc(prev.addr)}"></div>
       <div class="field"><label for="o-note">${dmT('note')} ${opt}</label><textarea id="o-note" maxlength="300" placeholder="${dmT('notePh')}">${dmEsc(prev.note)}</textarea></div>
       <div class="form-err" id="o-err" role="alert"></div>`;
-    foot.innerHTML = `<div class="tot"><span>${dmT('sub')}</span><b>${dmMoneyL(t.sub)}</b><span>${prev.mode === 'livraison' ? dmT('delivery') : dmT('pickup')}</span><b>${t.fee ? dmMoneyL(t.fee) : dmT('free')}</b><span style="color:var(--ink);font-weight:600">${dmT('total')}</span><b class="big">${dmMoneyL(t.total)}</b></div>
+    foot.innerHTML = `<div class="tot"><span>${dmT('sub')}</span><b>${dmMoneyL(t.sub)}</b><span>${prev.mode === 'livraison' ? dmT('delivery') : dmT('pickup')}</span><b>${t.fee ? dmMoneyL(t.fee) : dmT('free')}</b>${t.disc ? `<span class="disc">${dmT('promoLine', { c: t.pr.code })}</span><b class="disc">−${dmMoneyL(t.disc)}</b>` : ''}<span style="color:var(--ink);font-weight:600">${dmT('total')}</span><b class="big">${dmMoneyL(t.total)}</b></div>
       <button class="btn" style="width:100%" id="d-send">${dmT('send')}</button>
       <p class="hint">${dmEsc(dmT('nothingNow', { d: dmSet('delay', settings.delay) }))}</p>`;
     el('o-phone').addEventListener('input', dmFmtPhone);
@@ -584,6 +665,17 @@
     if (inc) changeQty(inc.dataset.inc, 1); if (dec) changeQty(dec.dataset.dec, -1);
   });
 
+  function promoHTML(t){
+    if (!(settings.promos || []).some(x => x.on !== false)) return '';
+    if (t.pr) return `<div class="promo-ok"><span>✓ ${dmEsc(dmT('promoOk', { c: t.pr.code, x: t.pr.type === 'pct' ? t.pr.value + ' %' : dmMoneyL(t.pr.value) }))}</span><button id="pr-x">${dmT('promoRemove')}</button></div>`;
+    return `<form class="promo-box" id="pr-form"><input id="pr-in" placeholder="${dmT('promoPh')}" aria-label="${dmT('promoPh')}" maxlength="20" value="${dmEsc(promoErr)}" autocomplete="off"><button>${dmT('promoApply')}</button></form>${promoErr ? `<div class="promo-msg">${dmT('promoBad')}</div>` : ''}`;
+  }
+  function setPromo(c){ promoCode = c; try { c ? sessionStorage.setItem('dm-promo', c) : sessionStorage.removeItem('dm-promo'); } catch (e) {} }
+  function bindPromo(){
+    const f = el('pr-form'), x = el('pr-x');
+    if (f) f.onsubmit = e => { e.preventDefault(); const c = el('pr-in').value.trim().toUpperCase(); if (!c) return; if (dmPromo(settings, c, totals().sub)) { setPromo(c); promoErr = ''; } else { setPromo(''); promoErr = c; } renderDrawer(); };
+    if (x) x.onclick = () => { setPromo(''); promoErr = ''; renderDrawer(); };
+  }
   async function sendOrder(){
     const v = id => el(id).value.trim(), err = el('o-err');
     const mode = document.querySelector('input[name=mode]:checked').value, contact = document.querySelector('input[name=contact]:checked').value;
@@ -595,27 +687,52 @@
     if (contact === 'instagram' && !v('o-insta')) { el('o-insta').classList.add('err'); bad.push(dmT('mInsta')); }
     const t = totals(mode);
     if (!t.qty) bad.push(dmT('mItem'));
+    if (t.short) { err.textContent = dmT('minMsg', { x: dmMoneyL(settings.minOrder), y: dmMoneyL(t.short) }); err.style.display = 'block'; return; }
     if (bad.length) { err.textContent = dmT('missing', { x: bad.join(dmT('sep')) }); err.style.display = 'block'; return; }
     const btn = el('d-send'); btn.disabled = true; btn.textContent = dmT('sending');
     const ref = 'DM-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const order = { ref, name: name.slice(0, 60), phone, email: v('o-email').slice(0, 80), insta: v('o-insta').slice(0, 40), contact, mode, address: addr.slice(0, 160), note: v('o-note').slice(0, 300), lang: dmLang,
-      items: t.lines.map(l => ({ id: l.id, brand: l.p.brand, name: l.p.name, price: l.p.price, qty: l.qty })), subtotal: t.sub, deliveryFee: t.fee, total: t.total };
+      items: t.lines.map(l => ({ id: l.id, brand: l.p.brand, name: l.p.name, price: l.p.price, qty: l.qty })), subtotal: t.sub, deliveryFee: t.fee, total: t.total, ...(t.disc ? { discount: t.disc, promo: t.pr.code } : {}) };
     try {
       await DB.placeOrder(order);
-      lastOrder = order; cart.set({}); renderCartCount(); refreshActions(); view = 'done'; renderDrawer(); el('d-body').scrollTop = 0;
+      lastOrder = order; cart.set({}); setPromo(''); promoErr = ''; renderCartCount(); refreshActions(); view = 'done'; renderDrawer(); el('d-body').scrollTop = 0;
     } catch (ex) {
       console.error(ex); err.textContent = dmT('fail'); err.style.display = 'block'; btn.disabled = false; btn.textContent = dmT('send');
     }
   }
   function doneHTML(){
     const o = lastOrder;
-    const how = dmT({ texto: 'byTexto', appel: 'byAppel', instagram: 'byInstagram' }[o.contact]);
+    const how = dmT({ texto: 'byTexto', appel: 'byAppel', instagram: 'byInstagram', whatsapp: 'byWhatsapp' }[o.contact]);
     return `<div class="done"><div class="ok">✓</div><h3>${dmT('sent')}</h3><div class="ref">#${o.ref}</div>
       <p>${dmEsc(dmT('doneP', { how, d: dmSet('delay', settings.delay), what: dmT(o.mode === 'livraison' ? 'whatShip' : 'whatPick') }))}</p>
       <div class="recap">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.name)}</span><span>${dmMoneyL(i.price * i.qty)}</span></div>`).join('')}
+        ${o.discount ? `<div style="color:var(--ok)"><span>${dmT('promoLine', { c: o.promo })}</span><span>−${dmMoneyL(o.discount)}</span></div>` : ''}
         ${o.deliveryFee ? `<div><span>${dmT('delivery')}</span><span>${dmMoneyL(o.deliveryFee)}</span></div>` : ''}
         <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600"><span>${dmT('total')}</span><span>${dmMoneyL(o.total)}</span></div></div>
-      <p>${dmT('ask')} <a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" style="text-decoration:underline">@decantmtl_</a>.</p></div>`;
+      <p>${askHTML()}</p></div>`;
+  }
+
+  // Contacts de la boutique (réglés dans la gestion)
+  const igH = () => String(settings.instagram || '').replace(/^@/, '');
+  const igURL = () => `https://www.instagram.com/${encodeURIComponent(igH())}/`;
+  const waURL = () => { let d = dmDigits(settings.whatsapp); if (d.length === 10) d = '1' + d; return `https://wa.me/${d}?text=${encodeURIComponent(dmT('waHello'))}`; };
+  const telFmt = n => { const d = dmDigits(n).replace(/^1(?=\d{10}$)/, ''); return d.length === 10 ? `${d.slice(0, 3)} ${d.slice(3, 6)}-${d.slice(6)}` : n; };
+  function askHTML(){
+    if (settings.whatsapp) return `${dmT('askWa')} <a href="${waURL()}" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a>.`;
+    if (igH()) return `${dmT('ask')} <a href="${igURL()}" target="_blank" rel="noopener" style="text-decoration:underline">@${dmEsc(igH())}</a>.`;
+    return '';
+  }
+  function renderContacts(){
+    const ig = igH(), wa = settings.whatsapp, ph = settings.phone;
+    const fb = el('faq-ig');
+    if (wa) { fb.href = waURL(); fb.textContent = dmT('faqWa'); fb.hidden = false; el('faq-side-p').textContent = dmT('faqPWa'); }
+    else if (ig) { fb.href = igURL(); fb.textContent = dmT('faqBtn'); fb.hidden = false; el('faq-side-p').textContent = dmT('faqP'); }
+    else if (ph) { fb.href = 'tel:+1' + dmDigits(ph).replace(/^1(?=\d{10}$)/, ''); fb.textContent = telFmt(ph); fb.hidden = false; el('faq-side-p').textContent = dmT('faqPPhone'); }
+    else fb.hidden = true;
+    el('foot-contact').innerHTML = [ig ? `<a href="${igURL()}" target="_blank" rel="noopener">Instagram @${dmEsc(ig)}</a>` : '',
+      wa ? `<a href="${waURL()}" target="_blank" rel="noopener">WhatsApp</a>` : '',
+      ph ? `<a href="tel:+1${dmDigits(ph).replace(/^1(?=\d{10}$)/, '')}" dir="ltr">${dmEsc(telFmt(ph))}</a>` : ''].filter(Boolean).join('<br>');
+    const f = el('wa-float'); f.hidden = !wa; if (wa) f.href = waURL();
   }
 
   function toast(t){ const x = el('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 2200); }

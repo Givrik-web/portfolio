@@ -95,9 +95,36 @@ const DM_SETTINGS_DEFAULT = {
   pickup: 'Montréal, adresse exacte envoyée par message',
   delay: '24 h',            // délai pour contacter le client
   langs: ['fr', 'en', 'ar'], // langues offertes sur le site
+  instagram: 'decantmtl_',   // compte Instagram de la boutique (sans @)
+  phone: '',                // numéro pour appeler ou texter (affiché sur le site si rempli)
+  whatsapp: '',             // numéro WhatsApp (bouton sur le site si rempli)
+  announce: '',             // message de la bande du haut (vide = message automatique)
+  minOrder: 0,              // commande minimum en $ (0 = aucun)
+  promos: [                 // codes promo : pct = %, amt = $
+    { code: 'BIENVENUE10', type: 'pct', value: 10, on: true }
+  ],
   mlPerDecant: 10.5,        // ml utilisés par décant (10 ml + perte au transvasement)
   lowStock: 30              // alerte « à racheter » sous ce nombre de ml
 };
+
+/* ---------- Saisons ---------- */
+const SAISONS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne' };
+// Saisons d'un parfum : choisies dans la gestion, sinon devinées selon la famille
+function dmSaisons(p){
+  if (Array.isArray(p.saisons)) return p.saisons;
+  return { frais: ['printemps', 'ete'], aromatique: ['printemps', 'ete'], floral: ['printemps', 'ete'], boise: ['automne', 'hiver'], ambre: ['automne', 'hiver'],
+    gourmand: ['automne', 'hiver'], cuir: ['automne', 'hiver'], muse: ['printemps', 'automne'] }[p.famille] || [];
+}
+// Saison en cours à Montréal
+function dmSaisonNow(d = new Date()){ const m = d.getMonth(); return m === 11 || m < 2 ? 'hiver' : m < 5 ? 'printemps' : m < 8 ? 'ete' : 'automne'; }
+// Code promo : renvoie { code, amount } ou null
+function dmPromo(settings, code, sub){
+  const c = String(code || '').trim().toUpperCase(); if (!c) return null;
+  const p = (settings.promos || []).find(x => x.on !== false && String(x.code).toUpperCase() === c); if (!p) return null;
+  const v = Number(p.value) || 0, amount = p.type === 'pct' ? Math.round(sub * v) / 100 : Math.min(sub, v);
+  return amount > 0 ? { code: p.code.toUpperCase(), amount: Math.round(amount * 100) / 100, type: p.type, value: v } : null;
+}
+const dmDigits = s => String(s || '').replace(/\D/g, '');
 
 /* ---------- Petits outils ---------- */
 const dmEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
