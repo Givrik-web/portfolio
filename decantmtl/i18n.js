@@ -236,8 +236,7 @@ function dmLangPick(settings){
   if (saved && on.includes(saved)) return saved;
   const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
   for (const p of prefs) { const c = String(p).slice(0, 2).toLowerCase(); if (on.includes(c)) return c; }
-  const def = settings && settings.langDefault;
-  return on.includes(def) ? def : on[0];
+  return on.includes('fr') ? 'fr' : on[0];
 }
 function dmLangSave(l){ try { localStorage.setItem('dm-lang', l); } catch (e) {} }
 

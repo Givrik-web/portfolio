@@ -95,7 +95,6 @@ const DM_SETTINGS_DEFAULT = {
   pickup: 'Montréal, adresse exacte envoyée par message',
   delay: '24 h',            // délai pour contacter le client
   langs: ['fr', 'en', 'ar'], // langues offertes sur le site
-  langDefault: 'fr',        // langue si le téléphone est dans une autre langue
   mlPerDecant: 10.5,        // ml utilisés par décant (10 ml + perte au transvasement)
   lowStock: 30              // alerte « à racheter » sous ce nombre de ml
 };
