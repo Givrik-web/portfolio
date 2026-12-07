@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+<script>
+  /* Langue : choix mémorisé (même clé que le site), sinon langue du téléphone */
+  window.LANG = (() => { let l = null; try { l = localStorage.getItem('givrik-demo-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') { const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; l = /^fr/i.test(p) ? 'fr' : 'en'; }
+    return l; })();
+  document.documentElement.lang = window.LANG;
+</script>
+
 <title>Agenda — Sty'Locs</title>
 <meta name="theme-color" content="#0d0b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,52 +133,137 @@
     .stats{grid-template-columns:repeat(3,1fr);gap:8px}
     .stat{padding:12px}.stat b{font-size:1.8rem}
   }
+
+  /* Ajouts (comme l'agenda HD Cutz) : mot de passe, langue, ajouter / bloquer */
+  .linkbtn{background:none;border:none;color:var(--muted);font-size:.88rem;text-decoration:underline;padding:4px;justify-self:center}
+  .linkbtn:hover{color:var(--gold)}
+  .back{display:block;text-align:center;font-size:.85rem;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--gold)}
+  .ok{color:var(--green)}
+  .langbtn{position:fixed;top:16px;right:16px;padding:8px 12px;border-radius:50px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:.8rem;letter-spacing:.06em;z-index:6}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px;z-index:30}
+  .modal.open{display:grid}
+  .modal form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(420px,100%);display:grid;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+  .modal h2{font-size:1.7rem}
+  .modal p{color:var(--muted);font-size:.88rem}
+  .modal .row2{display:flex;gap:10px;justify-content:flex-end}
+  .modal select{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem;width:100%}
+  .modal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal .two > div{display:grid;gap:6px;min-width:0}
+  .modal label.lb{font-size:.78rem;color:var(--muted)}
+  .modal .chk{display:flex;gap:10px;align-items:center;font-size:.92rem;cursor:pointer}
+  .modal .chk input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto}
+  .modal input{width:100%;min-width:0}
+  .modal input[type=date]{color-scheme:dark}
+  .modal .btn{padding:11px 22px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin:-2px 0 16px}
+  .tbtn{padding:10px 16px;border-radius:50px;border:1px solid var(--gold);background:transparent;color:var(--text);font-size:.88rem;font-weight:600}
+  .tbtn:hover{background:var(--gold);color:#16120b}
+  .tbtn.alt{border-color:var(--line)}
+  .tbtn.alt:hover{border-color:var(--gold);background:transparent;color:var(--text)}
+  .rdv.bloc{border-left-color:var(--muted);background:repeating-linear-gradient(135deg,var(--card) 0 12px,rgba(127,127,127,.08) 12px 24px)}
+  .rdv.bloc .who b{color:var(--muted)}
+  .day .n.blk{background:var(--card);border:1px solid var(--line);font-size:.6rem}
+  .time .ap{font-size:.5em;margin-left:3px}
+  .who .pay b{display:inline}
+  .rdv{grid-template-columns:112px 1fr auto}
+  .time{white-space:nowrap}
+  @media (max-width:640px){ header{gap:6px} header h1{font-size:1.5rem} .hbtn{padding:7px 10px;font-size:.76rem} main{padding:16px} .tools{gap:8px} .tbtn{flex:1 1 0;padding:10px 8px;font-size:.82rem;text-align:center}
+    .rdv{grid-template-columns:96px 1fr} .time{font-size:1.6rem} .day-title{gap:10px} .day-title span{text-align:right;flex:0 0 auto;max-width:45%} }
 </style>
 </head>
 <body>
 
 <div class="login" id="login">
+  <button type="button" class="langbtn" id="lang-login">EN</button>
   <form id="login-form">
     <div class="lg"><img src="img/logo.png" alt="Sty'Locs"></div>
     <h1>Sty'Locs <span>Agenda</span></h1>
-    <p>Accès réservé à Sty'Locs</p>
-    <div class="demo" id="demo-note" hidden>Version de démo : entre n'importe quel courriel et mot de passe.</div>
-    <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
-    <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
+    <p data-t="Accès réservé à Sty'Locs|Sty'Locs only">Accès réservé à Sty'Locs</p>
+    <div class="demo" id="demo-note" hidden data-t="Version de démo : entre n'importe quel courriel et mot de passe.|Demo version: enter any email and password.">Version de démo : entre n'importe quel courriel et mot de passe.</div>
+    <input type="email" id="email" placeholder="Courriel" data-ph="Courriel|Email" required autocomplete="username">
+    <input type="password" id="pass" placeholder="Mot de passe" data-ph="Mot de passe|Password" required autocomplete="current-password">
     <div class="err" id="err"></div>
-    <button class="btn" type="submit">Se connecter</button>
-      <a href="index.html" style="display:block;text-align:center;margin-top:14px;font-size:.85rem;color:inherit;opacity:.7">← Retour au site</a>
+    <button class="btn" type="submit" data-t="Se connecter|Log in">Se connecter</button>
+    <button class="linkbtn" type="button" id="forgot" data-t="Mot de passe oublié ?|Forgot password?">Mot de passe oublié ?</button>
+    <a class="back" href="index.html" data-t="← Retour au site|← Back to the site">← Retour au site</a>
   </form>
 </div>
 
 <div class="app" id="app">
   <header>
     <span class="hlogo"><img src="img/logo.png" alt="Sty'Locs"></span>
-    <h1>Mon <span style="color:var(--gold2)">agenda</span></h1>
-    <span class="live" id="live"><i></i><span>En direct</span></span>
+    <h1 data-th="Mon <span style='color:var(--gold2)'>agenda</span>|My <span style='color:var(--gold2)'>calendar</span>">Mon <span style="color:var(--gold2)">agenda</span></h1>
+    <span class="live" id="live"><i></i><span data-t="En direct|Live">En direct</span></span>
     <span class="spacer"></span>
     <button class="hbtn pause" id="pause">⏸ Mettre les réservations en pause</button>
-    <button class="hbtn" id="sound">🔔 Son activé</button>
-    <a class="hbtn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Voir le site</a>
-    <button class="hbtn" id="logout">Déconnexion</button>
+    <button class="hbtn" id="sound" data-t="🔔 Son activé|🔔 Sound on">🔔 Son activé</button>
+    <a class="hbtn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center" data-t="← Voir le site|← View site">← Voir le site</a>
+    <button class="hbtn" id="lang-app">EN</button>
+    <button class="hbtn" id="pw-open" data-t="🔑 Mot de passe|🔑 Password">🔑 Mot de passe</button>
+    <button class="hbtn" id="logout" data-t="Déconnexion|Log out">Déconnexion</button>
   </header>
   <main>
     <div class="stats">
-      <div class="stat"><b id="s-today">0</b><small>RDV aujourd'hui</small></div>
-      <div class="stat"><b id="s-money">0 $</b><small>Comptant à recevoir aujourd'hui</small></div>
-      <div class="stat"><b id="s-week">0 $</b><small>Dépôts reçus (à venir)</small></div>
+      <div class="stat"><b id="s-today">0</b><small data-t="RDV aujourd'hui|Appts today">RDV aujourd'hui</small></div>
+      <div class="stat"><b id="s-money">0 $</b><small data-t="Comptant à recevoir aujourd'hui|Cash to collect today">Comptant à recevoir aujourd'hui</small></div>
+      <div class="stat"><b id="s-week">0 $</b><small data-t="Dépôts reçus (à venir)|Deposits received (upcoming)">Dépôts reçus (à venir)</small></div>
     </div>
     <div class="pause-bar" id="pause-bar" hidden></div>
     <div class="days" id="days"></div>
     <div class="day-title"><h2 id="day-name"></h2><span id="day-count"></span></div>
+    <div class="tools"><button class="tbtn" id="add-open" type="button">+ Ajouter un rendez-vous</button><button class="tbtn alt" id="block-open" type="button">⛔ Bloquer du temps</button></div>
     <div class="list" id="list"></div>
   </main>
 </div>
 
+<div class="modal" id="pw-modal">
+  <form id="pw-form">
+    <h2 data-t="Changer mon mot de passe|Change my password">Changer mon mot de passe</h2>
+    <p data-t="Choisis un mot de passe d'au moins 8 caractères que toi seule connais.|Choose a password of at least 8 characters that only you know.">Choisis un mot de passe d'au moins 8 caractères que toi seule connais.</p>
+    <input type="password" id="pw-old" placeholder="Mot de passe actuel" data-ph="Mot de passe actuel|Current password" required autocomplete="current-password">
+    <input type="password" id="pw-new" placeholder="Nouveau mot de passe" data-ph="Nouveau mot de passe|New password" required minlength="8" autocomplete="new-password">
+    <input type="password" id="pw-new2" placeholder="Nouveau mot de passe (encore)" data-ph="Nouveau mot de passe (encore)|New password (again)" required minlength="8" autocomplete="new-password">
+    <div class="err" id="pw-err"></div>
+    <div class="row2"><button class="hbtn" type="button" id="pw-cancel" data-t="Annuler|Cancel">Annuler</button><button class="btn" type="submit" data-t="Enregistrer|Save">Enregistrer</button></div>
+  </form>
+</div>
+<div class="modal" id="add-modal"></div>
+<div class="modal" id="block-modal"></div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
-function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+const EN = window.LANG === 'en', T = (fr, en) => EN ? en : fr;
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5);
+  if (EN) { const h12 = h % 12 || 12; return `${h12}${m === '00' ? '' : ':' + m} ${h < 12 ? 'am' : 'pm'}`; }
+  return m === '00' ? h + ' h' : h + ' h ' + m; }
+const money = n => EN ? `$${n}` : `${n} $`;
+const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r}` : `${h} h`) : `${r} min`; };
+
+// Même liste que sur le site (index.html). Les noms restent enregistrés en français, l'anglais est seulement affiché.
+const SERVICES = [
+  { name:'Retwist',            en:'Retwist',              price:90,  dur:150 },
+  { name:'Retwist + coiffure', en:'Retwist + style',      price:120, dur:210 },
+  { name:'Interlocks',         en:'Interlocks',           price:110, dur:180 },
+  { name:'Starter locs',       en:'Starter locs',         price:180, dur:240 },
+  { name:'Réparation de locs', en:'Loc repair',           price:40,  dur:60 },
+  { name:'Détox & soin',       en:'Detox & treatment',    price:45,  dur:60 }
+];
+const svcLabel = n => EN ? ((SERVICES.find(s => s.name === n) || {}).en || n) : n;
+const ME = { id:'stylocs', name:"Sty'Locs" };
+const DEPOSIT = 25;
+
+/* ---------- Langue (bouton FR/EN, même choix que sur le site) ---------- */
+['lang-login','lang-app'].forEach(id => { const b = document.getElementById(id);
+  b.textContent = EN ? 'FR' : 'EN'; b.setAttribute('aria-label', EN ? 'Voir en français' : 'View in English');
+  b.onclick = () => { try { localStorage.setItem('givrik-demo-lang', EN ? 'fr' : 'en'); } catch (e) {} location.reload(); }; });
+if (EN) {
+  document.title = "Calendar — Sty'Locs";
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = e.dataset.t.split('|')[1]; });
+  document.querySelectorAll('[data-th]').forEach(e => { e.innerHTML = e.dataset.th.split('|')[1]; });
+  document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = e.dataset.ph.split('|')[1]; });
+}
 
   /* Même configuration que sur index.html */
   const firebaseConfig = {
@@ -182,22 +275,50 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     appId: ""
   };
   const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
-  let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch,
-      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut;
+  let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch, serverTimestamp,
+      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+      sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider;
   if (!DEMO) {
     ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"));
-    ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
-    ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
+    ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
+    ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+       sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
   } else {
     // Mode démo : les rendez-vous viennent de ce navigateur (localStorage), aucune vraie connexion
     const KEY = 'sl-resas', read = () => JSON.parse(localStorage.getItem(KEY) || '[]');
     const save = all => { localStorage.setItem(KEY, JSON.stringify(all)); window.dispatchEvent(new StorageEvent('storage', { key: KEY })); };
+    // ---- Données de démonstration : quelques rendez-vous fictifs la première fois ----
+    (() => {
+      if (localStorage.getItem('sl-seeded')) return;
+      localStorage.setItem('sl-seeded', '1');
+      const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+      const open = [], d = new Date();
+      for (let i = 0; open.length < 4 && i < 21; i++) { const x = new Date(d); x.setDate(d.getDate() + i); if (x.getDay() >= 2) open.push(x); }
+      const plan = [[0,'10:00',0,'Naomie L.','514 555-0142'],[0,'14:00',4,'Kayla M.','438 555-0187'],[1,'10:30',1,'Aïcha D.','514 555-0119'],
+                    [2,'11:00',2,'Jordan P.','438 555-0163'],[3,'09:30',3,'Fatou S.','514 555-0175'],[3,'14:00',5,'Mélissa B.','514 555-0128']];
+      const all = read();
+      plan.forEach(([di, time, si, name, phone]) => {
+        const day = open[di]; if (!day) return; const s = SERVICES[si], date = ymd(day);
+        const start = Number(time.slice(0,2)) * 60 + Number(time.slice(3));
+        const slots = Array.from({ length: Math.ceil(s.dur / 30) }, (_, i) => hhmm(start + i * 30));
+        if (all.some(r => r.date === date && r.status !== 'annulee' && (r.slots || []).some(x => slots.includes(x)))) return;
+        all.push({ id: `${date}_${ME.id}_${time}`, barber: ME.id, barberName: ME.name, ref: Math.random().toString(36).slice(2, 6).toUpperCase(),
+          name, phone, service: s.name, price: s.price, duration: s.dur, date, time, slots, status: 'confirmee', createdAt: Date.now(),
+          deposit: DEPOSIT, depositPaid: true, balance: s.price - DEPOSIT, payRef: 'pi_demo' });
+      });
+      localStorage.setItem(KEY, JSON.stringify(all));
+    })();
     let authCb = null;
-    initializeApp = getFirestore = getAuth = () => ({});
+    initializeApp = getFirestore = () => ({});
+    getAuth = () => ({ currentUser: {} });
     collection = query = where = orderBy = () => null;
+    serverTimestamp = () => Date.now();
     doc = (db, col, id) => ({ col, id });
     signInWithEmailAndPassword = async () => { sessionStorage.setItem('sl-in', '1'); authCb && authCb({}); };
     signOut = async () => { sessionStorage.removeItem('sl-in'); authCb && authCb(null); };
+    sendPasswordResetEmail = async () => {};
+    updatePassword = async () => {};
     onAuthStateChanged = (a, cb) => { authCb = cb; setTimeout(() => cb(sessionStorage.getItem('sl-in') ? {} : null)); };
     onSnapshot = (q, cb) => {
       let prev = null;
@@ -215,7 +336,10 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
       return () => window.removeEventListener('storage', h);
     };
     updateDoc = async (ref, data) => save(read().map(r => r.id === ref.id ? { ...r, ...data } : r));
-    writeBatch = () => { const del = []; return { delete: ref => { if (ref.col === 'reservations') del.push(ref.id); }, commit: async () => save(read().filter(r => !del.includes(r.id))) }; };
+    writeBatch = () => { const del = [], add = [];
+      return { delete: ref => { if (ref.col === 'reservations') del.push(ref.id); },
+               set: (ref, data) => { if (ref.col === 'reservations') add.push({ ...data, id: ref.id }); },
+               commit: async () => save(read().filter(r => !del.includes(r.id)).concat(add)) }; };
   }
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -224,19 +348,49 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-  // Même liste que sur le site client (index.html)
+  const JOURS = EN ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   // Mêmes horaires que sur le site (index.html)
   const SCHEDULE = {0:null,1:null,2:[10,18],3:[10,18],4:[10,18],5:[10,18],6:[9,17]};
-  if (DEMO) document.getElementById('demo-note').hidden = false;
+  const BLOCK = 'Plage bloquée', isBlock = r => r.service === BLOCK;   // une plage bloquée est une « réservation » spéciale
+  const gone = r => r.status === 'annulee' || r.status === 'deplacee';
+  if (DEMO) { $('#demo-note').hidden = false; $('#email').value = 'demo@givrik.com'; $('#pass').value = 'demo1234'; }
 
   /* ---------- Connexion ---------- */
   $('#login-form').onsubmit = async e => {
     e.preventDefault(); $('#err').textContent = '';
     try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#pass').value); }
-    catch { $('#err').textContent = 'Courriel ou mot de passe incorrect.'; }
+    catch { $('#err').textContent = T('Courriel ou mot de passe incorrect.', 'Wrong email or password.'); }
   };
   $('#logout').onclick = () => signOut(auth);
+
+  /* ---------- Mot de passe ---------- */
+  $('#forgot').onclick = async () => {
+    const email = $('#email').value.trim();
+    if (!email) { $('#err').textContent = T('Écris ton courriel ci-dessus, puis clique sur « Mot de passe oublié ? ».', 'Enter your email above, then click "Forgot password?".'); return; }
+    try { await sendPasswordResetEmail(auth, email); } catch (e) { console.error(e); }
+    $('#err').innerHTML = `<span class="ok">${T("Si ce courriel a un compte, un lien pour choisir un nouveau mot de passe vient d'y être envoyé. Regarde aussi dans les courriels indésirables.", 'If this email has an account, a link to choose a new password was just sent to it. Check your spam folder too.')}</span>`;
+  };
+  const pwModal = $('#pw-modal');
+  $('#pw-open').onclick = () => { $('#pw-form').reset(); $('#pw-err').textContent = ''; pwModal.classList.add('open'); $('#pw-old').focus(); };
+  $('#pw-cancel').onclick = () => pwModal.classList.remove('open');
+  $('#pw-form').onsubmit = async e => {
+    e.preventDefault(); $('#pw-err').textContent = '';
+    const oldP = $('#pw-old').value, newP = $('#pw-new').value;
+    if (newP !== $('#pw-new2').value) { $('#pw-err').textContent = T('Les deux nouveaux mots de passe ne sont pas pareils.', "The two new passwords don't match."); return; }
+    if (newP.length < 8) { $('#pw-err').textContent = T('Au moins 8 caractères.', 'At least 8 characters.'); return; }
+    if (newP === oldP) { $('#pw-err').textContent = T('Le nouveau mot de passe doit être différent.', 'The new password must be different.'); return; }
+    try {
+      const u = auth.currentUser;
+      if (!DEMO) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, oldP));
+      await updatePassword(u, newP);
+      pwModal.classList.remove('open');
+      toast(T('Mot de passe changé. Utilise le nouveau à ta prochaine connexion.', 'Password changed. Use the new one next time you log in.'));
+    } catch (err) {
+      console.error(err);
+      $('#pw-err').textContent = /wrong-password|invalid-credential/.test(err.code || '') ? T('Mot de passe actuel incorrect.', 'Current password is wrong.')
+        : T('Impossible de changer le mot de passe. Réessaie.', "Couldn't change the password. Try again.");
+    }
+  };
   let unsub = null;
   onAuthStateChanged(auth, user => {
     $('#login').style.display = user ? 'none' : 'grid';
@@ -247,7 +401,7 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
 
   /* ---------- Son ---------- */
   let soundOn = true, audio;
-  $('#sound').onclick = () => { soundOn = !soundOn; $('#sound').textContent = soundOn ? '🔔 Son activé' : '🔕 Son coupé'; if (soundOn) beep(); };
+  $('#sound').onclick = () => { soundOn = !soundOn; $('#sound').textContent = soundOn ? T('🔔 Son activé', '🔔 Sound on') : T('🔕 Son coupé', '🔕 Sound off'); if (soundOn) beep(); };
   function beep(){
     if (!soundOn) return;
     try {
@@ -263,77 +417,84 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
   }
 
   /* ---------- Réservations en direct ---------- */
-  let resas = [], first = true, selected = ymd(new Date()), added = [];
+  let resas = [], first = true, selected = ymd(new Date()), added = [], silent = false;
   function listen(){
     const q = query(collection(db, 'reservations'), where('date', '>=', ymd(new Date())), orderBy('date'));
     unsub = onSnapshot(q, snap => {
-      $('#live').classList.remove('off'); $('#live span').textContent = 'En direct';
+      $('#live').classList.remove('off'); $('#live span').textContent = T('En direct', 'Live');
       added = first ? [] : snap.docChanges().filter(c => c.type === 'added').map(c => c.doc.id);
-      resas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (first && !resas.some(r => r.date === selected && r.status === 'confirmee')) { const nx = resas.filter(r => r.status === 'confirmee').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0]; if (nx) selected = nx.date; }
+      resas = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !gone(r));
+      if (first && !resas.some(r => r.date === selected && r.status === 'confirmee' && !isBlock(r))) { const nx = resas.filter(r => r.status === 'confirmee' && !isBlock(r)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0]; if (nx) selected = nx.date; }
       render();
-      if (added.length) {
+      const r = added.length && resas.find(x => x.id === added[added.length - 1]);
+      if (r && !silent && !isBlock(r)) {
         beep();
-        const r = resas.find(x => x.id === added[added.length - 1]);
         const d = new Date(r.date + 'T00:00');
-        toast(`🌱 Nouveau RDV : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${qcT(r.time)} · dépôt ${r.deposit || 25} $ reçu`);
+        toast(`🌱 ${T('Nouveau RDV', 'New appointment')} : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} ${T('à', 'at')} ${qcT(r.time)} · ${T('dépôt', 'deposit')} ${money(r.deposit || DEPOSIT)} ${T('reçu', 'received')}`);
       }
-      first = false;
+      first = false; silent = false;
     }, err => {
       console.error(err);
-      $('#live').classList.add('off'); $('#live span').textContent = 'Connexion perdue';
+      $('#live').classList.add('off'); $('#live span').textContent = T('Connexion perdue', 'Connection lost');
     });
   }
 
-  function render(){
-    const today = ymd(new Date());
-    draw(today);
-  }
+  function render(){ draw(ymd(new Date())); }
   function draw(today){
-    const active = r => r.status !== 'absent';
+    const active = r => r.status !== 'absent' && !isBlock(r);
     // Statistiques
     const todays = resas.filter(r => r.date === today && active(r));
     $('#s-today').textContent = todays.length;
-    $('#s-money').textContent = todays.filter(r => r.status === 'confirmee').reduce((s, r) => s + Number(r.balance ?? r.price ?? 0), 0) + ' $';
-    $('#s-week').textContent = resas.filter(r => r.status === 'confirmee' && r.depositPaid).reduce((s, r) => s + Number(r.deposit || 0), 0) + ' $';
+    $('#s-money').textContent = money(todays.filter(r => r.status === 'confirmee').reduce((s, r) => s + Number(r.balance ?? r.price ?? 0), 0));
+    $('#s-week').textContent = money(resas.filter(r => r.status === 'confirmee' && r.depositPaid && !isBlock(r)).reduce((s, r) => s + Number(r.deposit || 0), 0));
 
-    // Barre des 14 jours
+    // Barre des 4 semaines
     const days = Array.from({length: 28}, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
     $('#days').innerHTML = days.map((d, i) => {
-      const key = ymd(d), n = resas.filter(r => r.date === key && r.status === 'confirmee').length;
+      const key = ymd(d), n = resas.filter(r => r.date === key && r.status === 'confirmee' && !isBlock(r)).length;
+      const blocked = resas.some(r => r.date === key && isBlock(r));
       return `<button class="day${key === selected ? ' on' : ''}" data-date="${key}" ${SCHEDULE[d.getDay()] ? '' : 'style="opacity:.35"'}>
-        <small>${i === 0 ? 'Auj.' : i === 1 ? 'Dem.' : JOURS[d.getDay()]}</small><b>${d.getDate()}</b>${n ? `<span class="n">${n}</span>` : ''}</button>`;
+        <small>${i === 0 ? T('Auj.', 'Today') : i === 1 ? T('Dem.', 'Tmrw') : JOURS[d.getDay()]}</small><b>${d.getDate()}</b>${n ? `<span class="n">${n}</span>` : blocked ? '<span class="n blk">⛔</span>' : ''}</button>`;
     }).join('');
 
     // Liste du jour choisi
     const sd = new Date(selected + 'T00:00');
-    $('#day-name').textContent = selected === today ? "Aujourd'hui" : sd.toLocaleDateString('fr-CA', {weekday:'long', day:'numeric', month:'long'});
+    $('#day-name').textContent = selected === today ? T("Aujourd'hui", 'Today') : sd.toLocaleDateString(T('fr-CA', 'en-CA'), {weekday:'long', day:'numeric', month:'long'});
     const list = resas.filter(r => r.date === selected).sort((a, b) => a.time.localeCompare(b.time));
-    $('#day-count').textContent = SCHEDULE[sd.getDay()]
-      ? `${list.filter(active).length} rendez-vous · ${SCHEDULE[sd.getDay()][0]} h – ${SCHEDULE[sd.getDay()][1]} h`
-      : 'Fermé';
+    const nb = list.filter(active).length, sch = SCHEDULE[sd.getDay()];
+    $('#day-count').textContent = sch
+      ? `${nb} ${T('rendez-vous', nb === 1 ? 'appointment' : 'appointments')} · ${qcT(String(sch[0]).padStart(2,'0') + ':00')} – ${qcT(sch[1] + ':00')}`
+      : T('Fermé', 'Closed');
     const nowT = `${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}`;
-    const next = selected === today ? list.find(r => r.status === 'confirmee' && r.time >= nowT) : null;
+    const next = selected === today ? list.find(r => r.status === 'confirmee' && !isBlock(r) && r.time >= nowT) : null;
+    const timeHtml = t => EN ? esc(qcT(t)).replace(/ (am|pm)$/, '<span class="ap">$1</span>') : esc(qcT(t));
 
     $('#list').innerHTML = list.length ? list.map(r => {
       const end = (() => { const m = Number(r.time.slice(0,2)) * 60 + Number(r.time.slice(3)) + Number(r.duration || 30); return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; })();
-      const badge = r.status === 'terminee' ? '<span class="badge terminee">Terminé</span>'
-                  : r.status === 'absent' ? '<span class="badge absent">Absent</span>'
-                  : next && next.id === r.id ? '<span class="badge next">Prochain</span>' : '';
+      if (isBlock(r)) return `<article class="rdv bloc">
+        <div class="time">${timeHtml(r.time)}<small>→ ${qcT(end)}</small></div>
+        <div class="who"><b>⛔ ${T('Bloqué', 'Blocked')}</b><span class="svc">${esc(r.name) || T('Personne ne peut réserver pendant ce temps.', 'Nobody can book during this time.')}</span></div>
+        <div class="actions"><button class="act del" data-del="${r.id}" data-label="${T('Débloquer', 'Unblock')}">${T('Débloquer', 'Unblock')}</button></div>
+      </article>`;
+      const badge = r.status === 'terminee' ? `<span class="badge terminee">${T('Terminé', 'Done')}</span>`
+                  : r.status === 'absent' ? `<span class="badge absent">${T('Absent', 'No-show')}</span>`
+                  : next && next.id === r.id ? `<span class="badge next">${T('Prochain', 'Next')}</span>` : '';
       const actions = r.status === 'confirmee'
-        ? `<button class="act done" data-id="${r.id}" data-s="terminee">✓ Terminé</button>
-           <button class="act abs" data-id="${r.id}" data-s="absent">Absent</button>
-           <button class="act del" data-del="${r.id}">Annuler</button>`
-        : `<button class="act" data-id="${r.id}" data-s="confirmee">↺ Rétablir</button>`;
+        ? `<button class="act done" data-id="${r.id}" data-s="terminee">✓ ${T('Terminé', 'Done')}</button>
+           <button class="act abs" data-id="${r.id}" data-s="absent">${T('Absent', 'No-show')}</button>
+           <button class="act del" data-del="${r.id}">${T('Annuler', 'Cancel')}</button>`
+        : `<button class="act" data-id="${r.id}" data-s="confirmee">↺ ${T('Rétablir', 'Restore')}</button>`;
+      const pay = r.depositPaid ? `<i class="ok">${T('Dépôt', 'Deposit')} ${money(Number(r.deposit))} ${T('payé', 'paid')} ✓</i>` : `<i class="no">${T('Dépôt non payé', 'Deposit not paid')}</i>`;
+      const rest = r.status === 'absent' ? T('Absent : dépôt conservé', 'No-show: deposit kept') : T(`Reste ${money(Number(r.balance ?? r.price))} comptant`, `${money(Number(r.balance ?? r.price))} left in cash`);
       return `<article class="rdv ${r.status}${next && next.id === r.id ? ' next' : ''}${added.includes(r.id) ? ' new' : ''}">
-        <div class="time">${esc(qcT(r.time))}<small>→ ${qcT(end)}</small></div>
+        <div class="time">${timeHtml(r.time)}<small>→ ${qcT(end)}</small></div>
         <div class="who"><b>${esc(r.name)}${badge}</b>
-          <span class="svc">${esc(r.service)} · ${Number(r.price)} $ · #${esc(r.ref)}</span><br>
-          <span class="pay">${r.depositPaid ? `<i class="ok">Dépôt ${Number(r.deposit)} $ payé ✓</i>` : '<i class="no">Dépôt non payé</i>'} · <b>${r.status === 'absent' ? 'Absent : dépôt conservé' : `Reste ${Number(r.balance ?? r.price)} $ comptant`}</b></span><br>
-          <a href="tel:${esc(r.phone)}">📞 ${esc(r.phone)}</a></div>
+          <span class="svc">${esc(svcLabel(r.service))} · ${money(Number(r.price))} · #${esc(r.ref)}${r.source ? ` · ${esc(r.source === 'agenda' ? T('ajouté par toi', 'added by you') : r.source)}` : ''}</span><br>
+          <span class="pay">${pay} · <b>${rest}</b></span><br>
+          ${r.phone ? `<a href="tel:${esc(r.phone)}">📞 ${esc(r.phone)}</a>` : ''}</div>
         <div class="actions">${actions}</div>
       </article>`;
-    }).join('') : `<div class="empty">${SCHEDULE[sd.getDay()] ? 'Aucun rendez-vous pour ce jour.' : 'Fermé ce jour-là.'}</div>`;
+    }).join('') : `<div class="empty">${sch ? T('Aucun rendez-vous pour ce jour.', 'No appointments this day.') : T('Fermé ce jour-là.', 'Closed that day.')}</div>`;
   }
 
   $('#days').onclick = e => {
@@ -348,15 +509,15 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     if (s) {
       s.disabled = true;
       try { await updateDoc(doc(db, 'reservations', s.dataset.id), { status: s.dataset.s }); }
-      catch (err) { console.error(err); toast('Erreur : action impossible.'); s.disabled = false; }
+      catch (err) { console.error(err); toast(T('Erreur : action impossible.', 'Error: action failed.')); s.disabled = false; }
       return;
     }
-    // Annuler (2 clics pour confirmer) : supprime le RDV et libère ses créneaux
+    // Annuler / débloquer (2 clics pour confirmer) : supprime et libère les créneaux
     const d = e.target.closest('[data-del]');
     if (d) {
       if (!d.classList.contains('sure')) {
-        d.classList.add('sure'); d.textContent = 'Confirmer ?';
-        setTimeout(() => { d.classList.remove('sure'); d.textContent = 'Annuler'; }, 3000);
+        d.classList.add('sure'); d.textContent = T('Confirmer ?', 'Confirm?');
+        setTimeout(() => { d.classList.remove('sure'); d.textContent = d.dataset.label || T('Annuler', 'Cancel'); }, 3000);
         return;
       }
       const r = resas.find(x => x.id === d.dataset.del);
@@ -365,27 +526,132 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
         batch.delete(doc(db, 'reservations', r.id));
         (r.slots || [r.time]).forEach(t => batch.delete(doc(db, 'busy', r.barber ? `${r.date}_${r.barber}_${t}` : `${r.date}_${t}`)));
         await batch.commit();
-        toast('Rendez-vous annulé, le créneau est de nouveau libre.');
-      } catch (err) { console.error(err); toast('Erreur : annulation impossible.'); }
+        toast(isBlock(r) ? T('Plage débloquée : on peut de nouveau réserver.', 'Time unblocked: clients can book again.') : T('Rendez-vous annulé, le créneau est de nouveau libre.', 'Appointment cancelled, the time slot is free again.'));
+      } catch (err) { console.error(err); toast(T('Erreur : annulation impossible.', 'Error: could not cancel.')); }
     }
   });
 
   setInterval(() => { added = []; if (resas.length) render(); }, 60000);
 
+  /* ---------- Ajouter un rendez-vous / bloquer du temps ----------
+     Les deux créent une réservation + ses heures prises (busy) : le site ne les offre plus. */
+  const STEP = 30;
+  const toMin = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3));
+  const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+  const timeOpts = (from, to, sel) => { let o = ''; for (let m = from; m <= to; m += STEP) o += `<option value="${hhmm(m)}"${hhmm(m) === sel ? ' selected' : ''}>${qcT(hhmm(m))}</option>`; return o; };
+  const hoursOf = date => SCHEDULE[new Date(date + 'T00:00').getDay()] || [10, 18];
+  // Heures déjà prises ce jour-là (rendez-vous et plages bloquées)
+  const takenOn = date => { const m = new Map(); resas.filter(r => r.date === date && r.status !== 'absent').forEach(r => (r.slots || [r.time]).forEach(x => m.set(x, r))); return m; };
+  function entry({ name, phone, service, price, dur, date, time, slots, depositPaid }){
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join('');
+    const id = `${date}_${ME.id}_${time}_${key}`, blk = service === BLOCK;
+    return { id, data: { barber: ME.id, barberName: ME.name, ref: blk ? 'BLOC' : Math.random().toString(36).slice(2, 6).toUpperCase(),
+      name, phone, service, price, duration: dur, date, time, slots, status: 'confirmee', createdAt: serverTimestamp(),
+      ...(blk ? {} : { deposit: depositPaid ? DEPOSIT : 0, depositPaid: !!depositPaid, balance: Math.max(price - (depositPaid ? DEPOSIT : 0), 0), source: 'agenda' }) } };
+  }
+  async function saveEntries(list){
+    const batch = writeBatch(db);
+    list.forEach(({ id, data }) => {
+      batch.set(doc(db, 'reservations', id), data);
+      data.slots.forEach(x => batch.set(doc(db, 'busy', `${data.date}_${data.barber}_${x}`), { date: data.date, barber: data.barber, res: id }));
+    });
+    silent = true;
+    await batch.commit();
+  }
+  $('#add-open').textContent = T('+ Ajouter un rendez-vous', '+ Add an appointment');
+  $('#block-open').textContent = T('⛔ Bloquer du temps', '⛔ Block time');
+  const closeModals = () => document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+  document.addEventListener('click', e => { if (e.target.matches('[data-close]') || e.target.matches('.modal')) closeModals(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+  const dateMin = ymd(new Date());
+
+  // + Ajouter un rendez-vous (pris par DM, texto, téléphone ou en personne)
+  $('#add-open').onclick = () => {
+    const [o] = hoursOf(selected);
+    $('#add-modal').innerHTML = `<form id="add-form" novalidate>
+      <h2>${T('Ajouter un rendez-vous', 'Add an appointment')}</h2>
+      <p>${T("Pour une cliente qui a réservé par DM, texto, téléphone ou en personne. Cette heure ne sera plus offerte sur le site.", 'For a client who booked by DM, text, phone or in person. This time will no longer be offered on the website.')}</p>
+      <input id="add-name" placeholder="${T('Nom de la cliente', 'Client name')}" maxlength="60" autocomplete="off">
+      <input id="add-phone" type="tel" inputmode="tel" placeholder="${T('Cellulaire (facultatif)', 'Cell phone (optional)')}" maxlength="20" autocomplete="off">
+      <select id="add-svc" aria-label="Service">${SERVICES.map((s, i) => `<option value="${i}">${esc(svcLabel(s.name))} · ${money(s.price)} · ${fmtDur(s.dur)}</option>`).join('')}</select>
+      <div class="two"><div><label class="lb" for="add-date">${T('Jour', 'Day')}</label><input type="date" id="add-date" min="${dateMin}" value="${selected}"></div>
+      <div><label class="lb" for="add-time">${T('Heure', 'Time')}</label><select id="add-time">${timeOpts(7 * 60, 21 * 60 + 30, hhmm(o * 60))}</select></div></div>
+      <label class="chk"><input type="checkbox" id="add-dep"> ${T(`Dépôt de ${money(DEPOSIT)} déjà reçu (Interac ou comptant)`, `${money(DEPOSIT)} deposit already received (Interac or cash)`)}</label>
+      <div class="err" id="add-err"></div>
+      <div class="row2"><button class="hbtn" type="button" data-close>${T('Annuler', 'Cancel')}</button><button class="btn" type="submit">${T('Ajouter', 'Add')}</button></div>
+    </form>`;
+    $('#add-modal').classList.add('open'); $('#add-name').focus();
+    $('#add-form').onsubmit = async e => {
+      e.preventDefault(); const err = $('#add-err'); err.textContent = '';
+      const name = $('#add-name').value.trim(), phone = $('#add-phone').value.trim(), date = $('#add-date').value, time = $('#add-time').value;
+      const s = SERVICES[Number($('#add-svc').value)];
+      if (!name) { err.textContent = T('Écris le nom de la cliente.', "Enter the client's name."); return; }
+      if (!date || date < dateMin) { err.textContent = T("Choisis un jour à partir d'aujourd'hui.", 'Pick a day from today on.'); return; }
+      const slots = Array.from({ length: Math.ceil(s.dur / STEP) }, (_, i) => hhmm(toMin(time) + i * STEP));
+      const clash = slots.map(x => takenOn(date).get(x)).find(Boolean);
+      if (clash) { err.textContent = isBlock(clash) ? T("Cette heure est bloquée. Débloque-la d'abord.", 'This time is blocked. Unblock it first.')
+        : T(`Cette heure chevauche le rendez-vous de ${clash.name} à ${qcT(clash.time)}.`, `This time overlaps ${clash.name}'s appointment at ${qcT(clash.time)}.`); return; }
+      const btn = $('#add-form .btn'); btn.disabled = true;
+      try {
+        await saveEntries([entry({ name: name.slice(0, 60), phone: phone.slice(0, 20), service: s.name, price: s.price, dur: s.dur, date, time, slots, depositPaid: $('#add-dep').checked })]);
+        closeModals(); selected = date; render();
+        toast(T(`Rendez-vous ajouté : ${name}, ${qcT(time)}.`, `Appointment added: ${name}, ${qcT(time)}.`));
+      } catch (ex) { console.error(ex); err.textContent = T("Impossible d'ajouter : cette heure vient peut-être d'être prise sur le site. Choisis-en une autre.", "Couldn't add it: this time may have just been booked on the website. Pick another one."); btn.disabled = false; }
+    };
+  };
+
+  // ⛔ Bloquer du temps (une plage ou toute la journée)
+  $('#block-open').onclick = () => {
+    $('#block-modal').innerHTML = `<form id="block-form" novalidate>
+      <h2>${T('Bloquer du temps', 'Block time')}</h2>
+      <p>${T('Personne ne pourra réserver pendant ce temps sur le site. Les rendez-vous déjà pris restent.', 'Nobody will be able to book this time on the website. Appointments already booked stay.')}</p>
+      <div style="display:grid;gap:6px"><label class="lb" for="blk-date">${T('Jour', 'Day')}</label><input type="date" id="blk-date" min="${dateMin}" value="${selected}"></div>
+      <label class="chk"><input type="checkbox" id="blk-day"> ${T('Toute la journée (congé)', 'The whole day (day off)')}</label>
+      <div class="two" id="blk-hours"><div><label class="lb" for="blk-from">${T('De', 'From')}</label><select id="blk-from">${timeOpts(7 * 60, 21 * 60 + 30, '12:00')}</select></div>
+      <div><label class="lb" for="blk-to">${T('À', 'To')}</label><select id="blk-to">${timeOpts(7 * 60 + 30, 22 * 60, '13:00')}</select></div></div>
+      <input id="blk-note" placeholder="${T('Raison (facultatif) : pause, rendez-vous perso…', 'Reason (optional): break, personal appointment…')}" maxlength="40" autocomplete="off">
+      <div class="err" id="blk-err"></div>
+      <div class="row2"><button class="hbtn" type="button" data-close>${T('Annuler', 'Cancel')}</button><button class="btn" type="submit">${T('Bloquer', 'Block')}</button></div>
+    </form>`;
+    $('#block-modal').classList.add('open');
+    $('#blk-day').onchange = () => { $('#blk-hours').style.display = $('#blk-day').checked ? 'none' : ''; };
+    $('#block-form').onsubmit = async e => {
+      e.preventDefault(); const err = $('#blk-err'); err.textContent = '';
+      const date = $('#blk-date').value;
+      if (!date || date < dateMin) { err.textContent = T("Choisis un jour à partir d'aujourd'hui.", 'Pick a day from today on.'); return; }
+      const whole = $('#blk-day').checked, [ho, hc] = hoursOf(date);
+      const from = whole ? ho * 60 : toMin($('#blk-from').value), to = whole ? hc * 60 : toMin($('#blk-to').value);
+      if (to <= from) { err.textContent = T("L'heure de fin doit être après l'heure de début.", 'The end time must be after the start time.'); return; }
+      const note = $('#blk-note').value.trim().slice(0, 40) || (whole ? T('Congé', 'Day off') : '');
+      const taken = takenOn(date), slots = [];
+      for (let m = from; m < to; m += STEP) if (!taken.has(hhmm(m))) slots.push(hhmm(m));
+      if (!slots.length) { err.textContent = T('Tout ce temps est déjà pris ou bloqué.', 'All of this time is already booked or blocked.'); return; }
+      const btn = $('#block-form .btn'); btn.disabled = true;
+      try {
+        await saveEntries([entry({ name: note, phone: '', service: BLOCK, price: 0, dur: to - toMin(slots[0]), date, time: slots[0], slots })]);
+        closeModals(); selected = date; render();
+        toast(whole ? T('Journée bloquée : personne ne peut réserver ce jour-là.', 'Day blocked: nobody can book that day.') : T(`Bloqué de ${qcT(hhmm(from))} à ${qcT(hhmm(to))}.`, `Blocked from ${qcT(hhmm(from))} to ${qcT(hhmm(to))}.`));
+      } catch (ex) { console.error(ex); err.textContent = T("Impossible de bloquer : une de ces heures vient peut-être d'être prise sur le site. Réessaie.", "Couldn't block: one of these times may have just been booked on the website. Try again."); btn.disabled = false; }
+    };
+  };
+
   /* ---------- Pause des réservations (le site affiche alors la liste de réouverture) ---------- */
   const getPause = () => { try { return JSON.parse(localStorage.getItem('sl-pause')) === true; } catch { return false; } };
   function drawPause(){
     const p = getPause(), wait = (() => { try { return JSON.parse(localStorage.getItem('sl-reopen') || '[]'); } catch { return []; } })();
-    $('#pause').textContent = p ? '▶ Rouvrir les réservations' : '⏸ Mettre les réservations en pause';
+    const n = wait.length, names = n ? ' : ' + wait.map(w => esc(w.name)).join(', ') : '';
+    $('#pause').textContent = p ? T('▶ Rouvrir les réservations', '▶ Reopen bookings') : T('⏸ Mettre les réservations en pause', '⏸ Pause bookings');
     $('#pause').classList.toggle('on', p);
     $('#pause-bar').hidden = !p;
-    $('#pause-bar').innerHTML = p ? `⏸ Réservations en pause : le site affiche « Je ne prends pas de nouveaux clients pour le moment ».<br><small>${wait.length} personne${wait.length > 1 ? 's' : ''} attend${wait.length > 1 ? 'ent' : ''} la réouverture${wait.length ? ' : ' + wait.map(w => esc(w.name)).join(', ') : ''}. Quand tu rouvres, ${wait.length > 1 ? 'elles reçoivent' : 'elle reçoit'} un texto (démo).</small>` : '';
+    $('#pause-bar').innerHTML = !p ? '' : EN
+      ? `⏸ Bookings paused: the site shows "I'm not taking new clients right now".<br><small>${n} ${n === 1 ? 'person is' : 'people are'} waiting for the reopening${names}. When you reopen, ${n === 1 ? 'she gets' : 'they get'} a text (demo).</small>`
+      : `⏸ Réservations en pause : le site affiche « Je ne prends pas de nouveaux clients pour le moment ».<br><small>${n} personne${n > 1 ? 's' : ''} attend${n > 1 ? 'ent' : ''} la réouverture${names}. Quand tu rouvres, ${n > 1 ? 'elles reçoivent' : 'elle reçoit'} un texto (démo).</small>`;
   }
   $('#pause').onclick = () => {
     const p = !getPause();
     localStorage.setItem('sl-pause', JSON.stringify(p));
     window.dispatchEvent(new StorageEvent('storage', { key: 'sl-pause' }));
-    drawPause(); toast(p ? 'Réservations en pause sur le site.' : 'Réservations rouvertes 🌱');
+    drawPause(); toast(p ? T('Réservations en pause sur le site.', 'Bookings paused on the website.') : T('Réservations rouvertes 🌱', 'Bookings reopened 🌱'));
   };
   addEventListener('storage', e => { if (e.key === 'sl-pause' || e.key === 'sl-reopen') drawPause(); });
   drawPause();

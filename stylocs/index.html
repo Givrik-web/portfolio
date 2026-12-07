@@ -6,6 +6,13 @@
 <title>Sty'Locs — Loctician à Montréal · Réservation en ligne</title>
 <meta name="description" content="Sty'Locs, loctician à Montréal : retwist, interlocks, starter locs et coiffures. Réserve en ligne, dépôt de 25 $.">
 <meta name="robots" content="noindex">
+<script>
+  /* Langue : choix mémorisé (même clé que l'agenda), sinon langue du téléphone (français si elle commence par fr, sinon anglais) */
+  window.LANG = (() => { let l = null; try { l = localStorage.getItem('givrik-demo-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') { const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; l = /^fr/i.test(p) ? 'fr' : 'en'; }
+    return l; })();
+  document.documentElement.lang = window.LANG;
+</script>
 <meta name="theme-color" content="#0d0b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +62,8 @@
   .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,165,90,.4);background:var(--red2)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .btn.ghost:hover{border-color:var(--blue2);box-shadow:none;background:transparent}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--text);font:600 .78rem 'Jost',sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:50px;cursor:pointer;min-height:36px;transition:border-color .25s}
+  .lang:hover{border-color:var(--gold,#c9a55a)}
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
 
   /* HERO */
@@ -310,6 +319,7 @@
     .links a{padding:16px 4%;border-top:1px solid var(--line)}
     nav .btn{display:none}
     .burger{display:block}
+    .lang{margin-left:auto}
     .hero .container{grid-template-columns:1fr}
     .logo-card{width:min(240px,70%);order:-1;justify-self:start}
     .stripes{right:-260px;opacity:.5}
@@ -433,6 +443,7 @@
       <a href="#reserver">Réserver</a>
     </div>
     <a href="#reserver" class="btn">Réserver</a>
+    <button type="button" class="lang" id="lang-toggle" aria-label="View the site in English">EN</button>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </nav>
@@ -492,10 +503,10 @@
     <div class="policy reveal">
       <h3>Politique de réservation</h3>
       <ul>
-        <li>Un dépôt de <b>25 $</b> est obligatoire pour réserver. Il est <b>non remboursable</b>.</li>
-        <li>Le dépôt est <b>déduit</b> du prix de ton service. Le reste se paie <b>comptant</b> le jour du rendez-vous.</li>
-        <li>Tu peux <b>déplacer</b> ton rendez-vous jusqu'à 48 h avant : ton dépôt suit.</li>
-        <li>Service à domicile : <b>aucun invité supplémentaire</b>, s'il te plaît.</li>
+        <li data-en="A <b>$25</b> deposit is required to book. It is <b>non-refundable</b>.">Un dépôt de <b>25 $</b> est obligatoire pour réserver. Il est <b>non remboursable</b>.</li>
+        <li data-en="The deposit is <b>taken off</b> the price of your service. The rest is paid in <b>cash</b> on the day of your appointment.">Le dépôt est <b>déduit</b> du prix de ton service. Le reste se paie <b>comptant</b> le jour du rendez-vous.</li>
+        <li data-en="You can <b>reschedule</b> up to 48 h before: your deposit carries over.">Tu peux <b>déplacer</b> ton rendez-vous jusqu'à 48 h avant : ton dépôt suit.</li>
+        <li data-en="Home-based service: <b>no extra guests</b>, please.">Service à domicile : <b>aucun invité supplémentaire</b>, s'il te plaît.</li>
       </ul>
     </div>
   </div>
@@ -564,7 +575,7 @@
           <label class="opt"><input type="checkbox" id="r-sms" checked><span>Envoyez-moi un rappel par texto la veille de mon rendez-vous. <small>Seulement pour ce rendez-vous. Réponds STOP pour arrêter.</small></span></label>
         </div>
         <div class="summary" id="summary" hidden></div>
-        <label class="opt policy-ok" id="policy-row"><input type="checkbox" id="r-policy"><span>J'accepte la politique : le dépôt de 25 $ est <b>non remboursable</b>, il est déduit du total et le reste se paie comptant. Aucun invité supplémentaire.</span></label>
+        <label class="opt policy-ok" id="policy-row"><input type="checkbox" id="r-policy"><span data-en="I accept the policy: the $25 deposit is <b>non-refundable</b>, it is taken off the total and the rest is paid in cash. No extra guests.">J'accepte la politique : le dépôt de 25 $ est <b>non remboursable</b>, il est déduit du total et le reste se paie comptant. Aucun invité supplémentaire.</span></label>
         <button class="btn" type="submit" id="book-btn" style="width:100%">Payer le dépôt de 25 $ et réserver</button>
         <p class="privacy-note" style="color:var(--muted);font-size:.78rem;text-align:center;margin-top:-4px">Tes coordonnées servent seulement à gérer ton rendez-vous.</p>
         <div class="form-err" id="form-err"></div>
@@ -628,10 +639,10 @@
   </div>
   <div class="msgs" id="msgs"></div>
   <div class="quick" id="quick">
-    <button data-q="prix">💰 Prix</button>
-    <button data-q="dépôt">💵 Dépôt</button>
-    <button data-q="horaires">🕒 Horaires</button>
-    <button data-q="réserver">📅 Réserver</button>
+    <button data-q="prix" data-qen="price">💰 Prix</button>
+    <button data-q="dépôt" data-qen="deposit">💵 Dépôt</button>
+    <button data-q="horaires" data-qen="hours">🕒 Horaires</button>
+    <button data-q="réserver" data-qen="book">📅 Réserver</button>
   </div>
   <div class="chat-input">
     <input id="chat-text" placeholder="Pose ta question…">
@@ -640,18 +651,39 @@
 </div>
 
 <script>
+  /* Français / anglais : les textes fixes sont traduits ici; les textes calculés passent par T(fr, en) */
+  const EN = window.LANG === 'en', T = (fr, en) => EN ? en : fr;
+  (() => {
+    const STATIC = {"Démo préparée par Givrik pour Sty'Locs · prix, durées et horaires d'exemple, à confirmer": "Demo made by Givrik for Sty'Locs · sample prices, durations and hours, to be confirmed", "Loctician · Montréal": "Loctician · Montreal", "Dépôt": "Deposit", "Galerie": "Gallery", "Réserver": "Book", "Sur rendez-vous": "By appointment", "Tes locs,": "Your locs,", "entre de": "in", "bonnes mains.": "good hands.", "Retwist, interlocks, starter locs et coiffures. Loctician à Montréal, à domicile, sur rendez-vous. Réserve ta place en ligne, de jour comme de nuit.": "Retwists, interlocks, starter locs and styles. Loctician in Montreal, home-based, by appointment. Book your spot online, day or night.", "Réserver ma place": "Book my spot", "Voir les services": "See services", "📅 Réservation 24 h/24": "📅 Book 24/7", "🔒 Dépôt de 25 $ en ligne": "🔒 $25 deposit online", "Soin du cuir chevelu": "Scalp care", "Avec soin, à chaque fois.": "With care, every time.", "Comment ça marche": "How it works", "Réserver en 3 étapes": "Book in 3 steps", "Choisis ton service et ton heure": "Pick your service and time", "Tu vois seulement les vraies places libres, jusqu'à 8 semaines à l'avance.": "You only see real open spots, up to 8 weeks ahead.", "Paie le dépôt de 25 $": "Pay the $25 deposit", "Par carte, Apple Pay ou Google Pay. Ta place est confirmée tout de suite.": "By card, Apple Pay or Google Pay. Your spot is confirmed right away.", "Le reste, comptant le jour même": "The rest in cash on the day", "Le dépôt est déduit du total. Tu paies le reste comptant à ton rendez-vous.": "The deposit comes off the total. You pay the rest in cash at your appointment.", "Politique de réservation": "Booking policy", "Le travail": "The work", "parle pour moi.": "speaks for itself.", "Style perles": "Beaded style", "Ta photo ici": "Your photo here", "Plus de photos sur Instagram @_stylocs": "More photos on Instagram @_stylocs", "Réservation": "Booking", "Ta place": "Your spot", "t'attend.": "is waiting.", "Lieu": "Location", "Montréal · à domicile. L'adresse exacte t'est envoyée avec la confirmation.": "Montreal · home-based. The exact address is sent with your confirmation.", "Paiement": "Payment", "Dépôt de 25 $ en ligne (non remboursable, déduit du total). Le reste comptant le jour même.": "$25 deposit online (non-refundable, taken off the total). The rest in cash on the day.", "Aucun invité": "No guests", "Service à domicile : viens seul·e, s'il te plaît.": "Home-based service: please come alone.", "Une question ?": "A question?", "Écris-moi sur Instagram @_stylocs": "DM me on Instagram @_stylocs", "Horaires": "Hours", "Réservations en pause": "Bookings paused", "Je ne prends pas de nouveaux clients pour le moment. Laisse ton nom et ton cellulaire : tu seras parmi les premiers prévenus quand les réservations rouvrent.": "I'm not taking new clients right now. Leave your name and cell number: you'll be among the first to know when bookings reopen.", "Nom": "Name", "Cellulaire": "Cell phone", "Préviens-moi à la réouverture": "Let me know when you reopen", "Ton service": "Your service", "Le jour et l'heure": "Day and time", "jusqu'à 8 semaines à l'avance": "up to 8 weeks ahead", "Choisis d'abord ton service.": "Pick your service first.", "Tes coordonnées": "Your details", "Envoyez-moi un rappel par texto la veille de mon rendez-vous.": "Text me a reminder the day before my appointment.", "Seulement pour ce rendez-vous. Réponds STOP pour arrêter.": "Only for this appointment. Reply STOP to opt out.", "Payer le dépôt de 25 $ et réserver": "Pay the $25 deposit and book", "Tes coordonnées servent seulement à gérer ton rendez-vous.": "Your details are only used to manage your appointment.", "C'est réservé !": "You're booked!", "✓ Enregistré dans l'agenda de Sty'Locs": "✓ Saved in Sty'Locs's calendar", "Ajouter à mon calendrier": "Add to my calendar", "Calendrier iPhone / Outlook": "iPhone / Outlook calendar", "Déplacer ou annuler": "Reschedule or cancel", "Tu peux déplacer ton rendez-vous jusqu'à 48 h avant : ton dépôt suit. Si tu annules, le dépôt de 25 $ n'est pas remboursé.": "You can reschedule up to 48 h before: your deposit carries over. If you cancel, the $25 deposit is not refunded.", "Déplacer": "Reschedule", "Annuler le rendez-vous": "Cancel appointment", "Voir les textos que tu vas recevoir (démo)": "See the texts you'll receive (demo)", "Terminé": "Done", "Prendre un autre rendez-vous": "Book another appointment", "Sty'Locs · Loctician à Montréal": "Sty'Locs · Loctician in Montreal", "Espace loctician": "Loctician area", "· Site par": "· Site by", "Dépôt de réservation": "Booking deposit", "Retour": "Back", "Assistante Sty'Locs": "Sty'Locs assistant", "● En ligne": "● Online", "💰 Prix": "💰 Prices", "💵 Dépôt": "💵 Deposit", "🕒 Horaires": "🕒 Hours", "📅 Réserver": "📅 Book"};
+    const ATTR = {"Logo Sty'Locs": "Sty'Locs logo", "Coiffure avec perles": "Style with beads", "Ton nom": "Your name", "Ouvrir le chat": "Open the chat", "Fermer": "Close", "Envoyer": "Send", "Pose ta question…": "Ask your question…"};
+    const META = {"title": "Sty'Locs — Loctician in Montreal · Online booking", "desc": "Sty'Locs, loctician in Montreal: retwists, interlocks, starter locs and styles. Book online, $25 deposit."};
+    const btn = document.getElementById('lang-toggle');
+    btn.textContent = EN ? 'FR' : 'EN';
+    btn.setAttribute('aria-label', EN ? 'Voir le site en français' : 'View the site in English');
+    btn.onclick = () => { try { localStorage.setItem('givrik-demo-lang', EN ? 'fr' : 'en'); } catch (e) {} location.reload(); };
+    if (!EN) return;
+    document.querySelectorAll('[data-en]').forEach(e => { e.innerHTML = e.dataset.en; });
+    document.querySelectorAll('[data-qen]').forEach(e => { e.dataset.q = e.dataset.qen; });
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), todo = [];
+    while (w.nextNode()) { const n = w.currentNode, k = n.nodeValue.trim(); if (k && STATIC[k] !== undefined && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) todo.push(n); }
+    todo.forEach(n => { const k = n.nodeValue.trim(); n.nodeValue = n.nodeValue.replace(k, STATIC[k]); });
+    document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach(e => ['alt','aria-label','placeholder'].forEach(a => { const v = e.getAttribute(a); if (v && ATTR[v]) e.setAttribute(a, ATTR[v]); }));
+    document.title = META.title;
+    document.querySelectorAll('meta[name="description"]').forEach(m => m.setAttribute('content', META.desc));
+  })();
+
   /* =========================================================
      INFOS DU SALON : tout se change ici
      (prix, durées et horaires = PROVISOIRES, à confirmer)
      ========================================================= */
   const BARBER = { id:'stylocs', name:"Sty'Locs" };
   const SERVICES = [
-    { id:'retwist',   icon:'🌱', name:'Retwist',             desc:'Entretien des racines au palm roll ou à la twist, finition propre.',          price:90,  dur:150 },
-    { id:'style',     icon:'🌸', name:'Retwist + coiffure',  desc:'Retwist et coiffure au choix : petal bun, barrel twist, updo…', combo:true, price:120, dur:210 },
-    { id:'interlocks',icon:'🪡', name:'Interlocks',          desc:'Retwist à l’outil, tient plus longtemps entre deux rendez-vous.',             price:110, dur:180 },
-    { id:'starter',   icon:'✨', name:'Starter locs',        desc:'Le départ de tes locs : comb coils, two strands ou interlocks.',              price:180, dur:240 },
-    { id:'repair',    icon:'🧵', name:'Réparation de locs',  desc:'Locs abîmées, amincies ou cassées : on les répare.', from:true,               price:40,  dur:60 },
-    { id:'detox',     icon:'💧', name:'Détox & soin',        desc:'Lavage clarifiant, soin du cuir chevelu et hydratation des locs.',            price:45,  dur:60 }
+    { id:'retwist',   icon:'🌱', name:'Retwist',             desc:'Entretien des racines au palm roll ou à la twist, finition propre.', en:"Retwist", descEn:"Root maintenance with palm rolling or twisting, clean finish.",          price:90,  dur:150 },
+    { id:'style',     icon:'🌸', name:'Retwist + coiffure',  desc:'Retwist et coiffure au choix : petal bun, barrel twist, updo…', en:"Retwist + style", descEn:"Retwist plus the style of your choice: petal bun, barrel twist, updo…", combo:true, price:120, dur:210 },
+    { id:'interlocks',icon:'🪡', name:'Interlocks',          desc:'Retwist à l’outil, tient plus longtemps entre deux rendez-vous.', en:"Interlocks", descEn:"Retwist with a tool, lasts longer between appointments.",             price:110, dur:180 },
+    { id:'starter',   icon:'✨', name:'Starter locs',        desc:'Le départ de tes locs : comb coils, two strands ou interlocks.', en:"Starter locs", descEn:"The start of your locs: comb coils, two strands or interlocks.",              price:180, dur:240 },
+    { id:'repair',    icon:'🧵', name:'Réparation de locs',  desc:'Locs abîmées, amincies ou cassées : on les répare.', en:"Loc repair", descEn:"Damaged, thinning or broken locs: we fix them.", from:true,               price:40,  dur:60 },
+    { id:'detox',     icon:'💧', name:'Détox & soin',        desc:'Lavage clarifiant, soin du cuir chevelu et hydratation des locs.', en:"Detox & treatment", descEn:"Clarifying wash, scalp care and loc hydration.",            price:45,  dur:60 }
   ];
   // 0 = dimanche … 6 = samedi ; null = fermé ; [ouverture, fermeture] en heures
   const schedule = {0:null, 1:null, 2:[10,18], 3:[10,18], 4:[10,18], 5:[10,18], 6:[9,17]};
@@ -662,13 +694,17 @@
   const MOVE_HOURS = 48;
   // Lien de paiement Stripe (mode test). Vide = paiement simulé dans la page.
   const STRIPE_LINK = '';     // on peut déplacer jusqu'à 48 h avant (le dépôt suit)
-  const money = n => `${Number(n)} $`;
-  const money2 = n => `${Number(n).toFixed(2).replace('.', ',')} $`;
-  const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r}` : `${h} h`) : `${r} min`; };
+  const money = n => EN ? `$${Number(n)}` : `${Number(n)} $`;
+  const money2 = n => EN ? `$${Number(n).toFixed(2)}` : `${Number(n).toFixed(2).replace('.', ',')} $`;
+  const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return EN ? (h ? (r ? `${h}h${r}` : `${h}h`) : `${r} min`) : h ? (r ? `${h} h ${r}` : `${h} h`) : `${r} min`; };
+  const svcName = s => EN ? s.en : s.name;
+  const svcLabel = n => { const x = SERVICES.find(v => v.name === n); return x ? svcName(x) : n; };   // nom enregistré (français) -> nom affiché
+  const DES = EN ? 'from ' : 'dès ';
 
   const el = id => document.getElementById(id);
-  const JOURS_LONG = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-  const fmtH = h => (h % 1 ? `${Math.floor(h)} h 30` : `${h} h`);
+  const JOURS_LONG = EN ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] : ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const enH = min => { const h = Math.floor(min / 60), m = min % 60, h12 = h % 12 || 12; return `${h12}${m ? ':' + String(m).padStart(2,'0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const fmtH = h => EN ? enH(Math.round(h * 60)) : (h % 1 ? `${Math.floor(h)} h 30` : `${h} h`);
 
   // Navigation
   const nav = el('nav');
@@ -680,12 +716,12 @@
   // Cartes de services
   el('services-list').innerHTML = SERVICES.map((s, i) => `
     <div class="service reveal${s.combo ? ' combo' : ''}">
-      ${s.combo ? '<span class="ribbon">POPULAIRE</span>' : ''}
+      ${s.combo ? `<span class="ribbon">${T('POPULAIRE', 'POPULAR')}</span>` : ''}
       <span class="num">0${i + 1}</span>
       <div class="icon">${s.icon}</div>
-      <h3>${s.name}</h3>
-      <p>${s.desc}</p>
-      <div class="price"><b>${s.from ? '<span class="from">dès</span>' : ''}${s.price} $</b><small>${fmtDur(s.dur)}</small></div>
+      <h3>${svcName(s)}</h3>
+      <p>${EN ? s.descEn : s.desc}</p>
+      <div class="price"><b>${s.from ? `<span class="from">${T('dès', 'from')}</span>` : ''}${money(s.price)}</b><small>${fmtDur(s.dur)}</small></div>
     </div>`).join('');
   document.querySelectorAll('.service').forEach(card => card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
@@ -703,18 +739,18 @@
   el('hours').innerHTML = groups.map(g => {
     const s = schedule[g.days[0]], cls = g.days.includes(today) ? ' class="today"' : '';
     const label = g.days.length > 1 ? `${JOURS_LONG[g.days[0]]} – ${JOURS_LONG[g.days[g.days.length - 1]]}` : JOURS_LONG[g.days[0]];
-    return `<span${cls}>${label}</span><span${cls}>${s ? `${fmtH(s[0])} – ${fmtH(s[1])}` : 'Fermé'}</span>`;
+    return `<span${cls}>${label}</span><span${cls}>${s ? `${fmtH(s[0])} – ${fmtH(s[1])}` : T('Fermé', 'Closed')}</span>`;
   }).join('');
   const hoursText = groups.map(g => {
     const s = schedule[g.days[0]];
-    const label = g.days.length > 1 ? `du ${JOURS_LONG[g.days[0]].toLowerCase()} au ${JOURS_LONG[g.days[g.days.length - 1]].toLowerCase()}` : `le ${JOURS_LONG[g.days[0]].toLowerCase()}`;
-    return s ? `${label} ${fmtH(s[0])} – ${fmtH(s[1])}` : `fermé ${label}`;
+    const label = EN ? (g.days.length > 1 ? `${JOURS_LONG[g.days[0]]} to ${JOURS_LONG[g.days[g.days.length - 1]]}` : JOURS_LONG[g.days[0]]) : g.days.length > 1 ? `du ${JOURS_LONG[g.days[0]].toLowerCase()} au ${JOURS_LONG[g.days[g.days.length - 1]].toLowerCase()}` : `le ${JOURS_LONG[g.days[0]].toLowerCase()}`;
+    return s ? `${label} ${fmtH(s[0])} – ${fmtH(s[1])}` : EN ? `closed ${label}` : `fermé ${label}`;
   }).join(', ');
 
   // Statut ouvert / fermé
   const now = new Date(), hNow = now.getHours() + now.getMinutes() / 60, sNow = schedule[today];
   el('open-status').textContent = sNow && hNow >= sNow[0] && hNow < sNow[1]
-    ? `Disponible aujourd'hui jusqu'à ${fmtH(sNow[1])} · sur rendez-vous` : 'Sur rendez-vous · réserve en ligne 24 h/24';
+    ? T(`Disponible aujourd'hui jusqu'à ${fmtH(sNow[1])} · sur rendez-vous`, `Available today until ${fmtH(sNow[1])} · by appointment`) : T('Sur rendez-vous · réserve en ligne 24 h/24', 'By appointment · book online 24/7');
   el('year').textContent = now.getFullYear();
 
   // Apparition au défilement
@@ -730,17 +766,17 @@
   const STEP = 30;          // les heures avancent de 30 en 30 minutes
   const DAYS_AHEAD = 56;   // 8 semaines à l'avance
   const RETURN_WEEKS = 5;   // rappel de retour après le retwist
-  const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const JOURS = EN ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
   const toMin = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3));
   // Heures à la québécoise : 10 h, 14 h 30
-  const qcTime = t => { const h = Number(t.slice(0,2)), m = t.slice(3); return m === '00' ? `${h} h` : `${h} h ${m}`; };
-  const longDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'long', day:'numeric', month:'long' });
-  const shortDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '');
+  const qcTime = t => { if (EN) return enH(toMin(t)); const h = Number(t.slice(0,2)), m = t.slice(3); return m === '00' ? `${h} h` : `${h} h ${m}`; };
+  const longDay = date => new Date(date + 'T00:00').toLocaleDateString(T('fr-CA', 'en-CA'), { weekday:'long', day:'numeric', month:'long' });
+  const shortDay = date => new Date(date + 'T00:00').toLocaleDateString(T('fr-CA', 'en-CA'), { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '');
   const dayWord = date => {
     const diff = Math.round((new Date(date + 'T00:00') - new Date(ymd(new Date()) + 'T00:00')) / 864e5);
-    return diff === 0 ? "aujourd'hui" : diff === 1 ? 'demain' : shortDay(date);
+    return diff === 0 ? T("aujourd'hui", 'today') : diff === 1 ? T('demain', 'tomorrow') : EN ? 'on ' + shortDay(date) : shortDay(date);
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
@@ -773,7 +809,7 @@
 
   // 1. Services (prix + durée)
   el('svc-grid').innerHTML = SERVICES.map(s =>
-    `<button type="button" class="svc" data-svc="${s.id}"><b>${s.name}</b><small>${s.from ? 'dès ' : ''}${s.price} $ · ${fmtDur(s.dur)}</small></button>`).join('');
+    `<button type="button" class="svc" data-svc="${s.id}"><b>${svcName(s)}</b><small>${s.from ? DES : ''}${money(s.price)} · ${fmtDur(s.dur)}</small></button>`).join('');
   el('svc-grid').onclick = e => {
     const b = e.target.closest('.svc'); if (!b) return;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === b));
@@ -785,12 +821,12 @@
   function renderBarbers(){
     const dur = sel.service ? sel.service.dur : STEP;
     const nextTxt = id => {
-      if (!loaded) return '<small class="next none">Disponibilités…</small>';
+      if (!loaded) return `<small class="next none">${T('Disponibilités…', 'Availability…')}</small>`;
       const n = nextFree(id, dur);
-      return n ? `<small class="next">Libre ${dayWord(n.date)} à ${qcTime(n.time)}</small>` : `<small class="next none">Complet ces ${DAYS_AHEAD / 7} semaines</small>`;
+      return n ? `<small class="next">${T('Libre', 'Free')} ${dayWord(n.date)} ${T('à', 'at')} ${qcTime(n.time)}</small>` : `<small class="next none">${T(`Complet ces ${DAYS_AHEAD / 7} semaines`, `Full for the next ${DAYS_AHEAD / 7} weeks`)}</small>`;
     };
     el('barber-grid').innerHTML =
-      `<button type="button" class="barber${sel.barber === 'any' ? ' on' : ''}" data-b="any"><span class="av">★</span><span><b>Peu importe</b><small>Le premier disponible</small>${nextTxt('any')}</span></button>` +
+      `<button type="button" class="barber${sel.barber === 'any' ? ' on' : ''}" data-b="any"><span class="av">★</span><span><b>${T('Peu importe', 'Any')}</b><small>${T('Le premier disponible', 'First available')}</small>${nextTxt('any')}</span></button>` +
       BARBERS.map(b => `<button type="button" class="barber${sel.barber === b.id ? ' on' : ''}" data-b="${b.id}"><span class="av">${b.name[0]}</span><span><b>${b.name}</b><small>${b.role}</small>${nextTxt(b.id)}</span></button>`).join('');
   }
   el('barber-grid').onclick = e => {
@@ -801,7 +837,7 @@
 
   // 3. Jour et heure
   el('days').innerHTML = dates.map((d, i) =>
-    `<button type="button" class="day" data-date="${d}"><small>${i === 0 ? 'Auj.' : i === 1 ? 'Dem.' : JOURS[new Date(d + 'T00:00').getDay()]}</small><b>${new Date(d + 'T00:00').getDate()}</b></button>`).join('');
+    `<button type="button" class="day" data-date="${d}"><small>${i === 0 ? T('Auj.', 'Today') : i === 1 ? T('Dem.', 'Tmrw') : JOURS[new Date(d + 'T00:00').getDay()]}</small><b>${new Date(d + 'T00:00').getDate()}</b></button>`).join('');
   el('days').onclick = e => {
     const b = e.target.closest('.day'); if (!b || b.disabled) return;
     document.querySelectorAll('.day').forEach(x => x.classList.toggle('on', x === b));
@@ -823,13 +859,13 @@
   function renderSlots(){
     const box = el('slots'), wl = el('waitlist');
     renderSummary();
-    if (!sel.service) { box.innerHTML = '<span class="hint">Choisis d\'abord ton service.</span>'; wl.innerHTML = ''; return; }
-    if (!sel.date) { box.innerHTML = '<span class="hint">Choisis un jour.</span>'; wl.innerHTML = ''; return; }
-    if (!loaded) { box.innerHTML = '<span class="hint">Chargement des disponibilités…</span>'; return; }
+    if (!sel.service) { box.innerHTML = `<span class="hint">${T("Choisis d'abord ton service.", 'Pick your service first.')}</span>`; wl.innerHTML = ''; return; }
+    if (!sel.date) { box.innerHTML = `<span class="hint">${T('Choisis un jour.', 'Pick a day.')}</span>`; wl.innerHTML = ''; return; }
+    if (!loaded) { box.innerHTML = `<span class="hint">${T('Chargement des disponibilités…', 'Loading availability…')}</span>`; return; }
     const d = new Date(sel.date + 'T00:00'), [open, close] = schedule[d.getDay()];
     const team = workingOn(d.getDay()), dur = sel.service.dur;
     const nowMin = sel.date === ymd(new Date()) ? new Date().getHours() * 60 + new Date().getMinutes() + 30 : -1;
-    const groups = { 'Matin':[], 'Après-midi':[], 'Soir':[] };
+    const groups = EN ? { 'Morning':[], 'Afternoon':[], 'Evening':[] } : { 'Matin':[], 'Après-midi':[], 'Soir':[] };
     let anyFree = false;
     for (let m = open * 60; m + dur <= close * 60; m += STEP) {
       if (m < nowMin) continue;
@@ -840,14 +876,14 @@
       if (sel.time === t && !free && !submitting) sel.time = null;
       if (free) anyFree = true;
       if (m % 30 && !(free && team.some(b => busyOf(b.id).has(hhmm(m - STEP))))) continue;
-      const g = m < 720 ? 'Matin' : m < 1020 ? 'Après-midi' : 'Soir';
+      const g = Object.keys(groups)[m < 720 ? 0 : m < 1020 ? 1 : 2];
       groups[g].push(taken
-        ? `<button type="button" class="slot taken" disabled aria-label="${label}, déjà pris"><span>${label}</span><small>Pris</small></button>`
-        : `<button type="button" class="slot${sel.time === t ? ' on' : ''}" data-t="${t}" ${free ? '' : 'disabled title="Pas assez de temps avant le prochain rendez-vous"'}>${label}</button>`);
+        ? `<button type="button" class="slot taken" disabled aria-label="${label}, ${T('déjà pris', 'taken')}"><span>${label}</span><small>${T('Pris', 'Taken')}</small></button>`
+        : `<button type="button" class="slot${sel.time === t ? ' on' : ''}" data-t="${t}" ${free ? '' : `disabled title="${T('Pas assez de temps avant le prochain rendez-vous', 'Not enough time before the next appointment')}"`}>${label}</button>`);
     }
     box.innerHTML = anyFree
       ? Object.entries(groups).filter(([, a]) => a.length).map(([g, a]) => `<div class="slot-group"><h4>${g}</h4><div class="slots">${a.join('')}</div></div>`).join('')
-      : `<span class="hint">Plus de place ${dayWord(sel.date)} pour ce service.</span>`;
+      : `<span class="hint">${T(`Plus de place ${dayWord(sel.date)} pour ce service.`, `No more spots ${dayWord(sel.date)} for this service.`)}</span>`;
     renderWaitlist(!anyFree);
     renderSummary();
   }
@@ -861,23 +897,23 @@
     const bName = sel.barber === 'any' ? 'le premier barbier disponible' : BARBERS.find(b => b.id === sel.barber).name;
     s.hidden = false;
     const p = sel.service.price, rest = Math.max(p - DEPOSIT, 0);
-    s.innerHTML = `<b>${sel.service.name}</b> · ${fmtDur(sel.service.dur)}<br>${longDay(sel.date)} à <b>${qcTime(sel.time)}</b>` +
-      (moving ? `<div class="dep"><span>Total du service</span><b>${sel.service.from ? 'dès ' : ''}${money(p)}</b><span>Dépôt déjà payé (transféré)</span><b>✓ ${money(DEPOSIT)}</b><span>Reste comptant le jour même</span><b>${money(rest)}</b></div><small>Ton ancien rendez-vous sera libéré quand tu confirmes.</small>`
-              : `<div class="dep"><span>Total du service</span><b>${sel.service.from ? 'dès ' : ''}${money(p)}</b><span class="now">Dépôt à payer maintenant</span><b class="now">${money(DEPOSIT)}</b><span>Reste comptant le jour même</span><b>${money(rest)}</b></div>`);
+    s.innerHTML = `<b>${svcName(sel.service)}</b> · ${fmtDur(sel.service.dur)}<br>${longDay(sel.date)} ${T('à', 'at')} <b>${qcTime(sel.time)}</b>` +
+      (moving ? `<div class="dep"><span>${T('Total du service', 'Service total')}</span><b>${sel.service.from ? DES : ''}${money(p)}</b><span>${T('Dépôt déjà payé (transféré)', 'Deposit already paid (carried over)')}</span><b>✓ ${money(DEPOSIT)}</b><span>${T('Reste comptant le jour même', 'Rest in cash on the day')}</span><b>${money(rest)}</b></div><small>${T('Ton ancien rendez-vous sera libéré quand tu confirmes.', 'Your old appointment will be freed when you confirm.')}</small>`
+              : `<div class="dep"><span>${T('Total du service', 'Service total')}</span><b>${sel.service.from ? DES : ''}${money(p)}</b><span class="now">${T('Dépôt à payer maintenant', 'Deposit to pay now')}</span><b class="now">${money(DEPOSIT)}</b><span>${T('Reste comptant le jour même', 'Rest in cash on the day')}</span><b>${money(rest)}</b></div>`);
   }
 
   // Liste d'attente : « Préviens-moi si une place se libère »
   function renderWaitlist(full){
     const wl = el('waitlist');
     if (!sel.service || !sel.date) { wl.innerHTML = ''; return; }
-    wl.innerHTML = `${full ? '' : 'Aucune heure ne te convient ? '}<button type="button" class="link" id="wl-open">Préviens-moi si une place se libère ${dayWord(sel.date)}</button>`;
+    wl.innerHTML = `${full ? '' : T('Aucune heure ne te convient ? ', 'No time works for you? ')}<button type="button" class="link" id="wl-open">${T(`Préviens-moi si une place se libère ${dayWord(sel.date)}`, `Let me know if a spot opens up ${dayWord(sel.date)}`)}</button>`;
   }
   el('waitlist').onclick = e => {
     if (e.target.id === 'wl-open') {
-      el('waitlist').innerHTML = `<div class="wl-box"><p>On t'envoie un texto dès qu'une place se libère ${dayWord(sel.date)} pour un ${esc(sel.service.name.toLowerCase())}. La première personne qui réserve l'obtient.</p>
-        <div class="row"><div><label for="wl-name">Nom</label><input id="wl-name" maxlength="60" value="${esc(el('r-name').value)}"></div>
-        <div><label for="wl-phone">Cellulaire</label><input id="wl-phone" type="tel" inputmode="tel" placeholder="000 000-0000" value="${esc(el('r-phone').value)}"></div></div>
-        <button type="button" class="btn sm" id="wl-save">M'inscrire sur la liste d'attente</button></div>`;
+      el('waitlist').innerHTML = `<div class="wl-box"><p>${T(`On t'envoie un texto dès qu'une place se libère ${dayWord(sel.date)} pour un ${esc(sel.service.name.toLowerCase())}. La première personne qui réserve l'obtient.`, `We'll text you as soon as a spot opens up ${dayWord(sel.date)} for a ${esc(sel.service.en.toLowerCase())}. The first person to book gets it.`)}</p>
+        <div class="row"><div><label for="wl-name">${T('Nom', 'Name')}</label><input id="wl-name" maxlength="60" value="${esc(el('r-name').value)}"></div>
+        <div><label for="wl-phone">${T('Cellulaire', 'Cell phone')}</label><input id="wl-phone" type="tel" inputmode="tel" placeholder="000 000-0000" value="${esc(el('r-phone').value)}"></div></div>
+        <button type="button" class="btn sm" id="wl-save">${T("M'inscrire sur la liste d'attente", 'Join the waitlist')}</button></div>`;
       el('wl-phone').addEventListener('input', fmtPhone);
     }
     if (e.target.id === 'wl-save') {
@@ -887,7 +923,9 @@
       list.push({ date: sel.date, barber: sel.barber, service: sel.service.name, name, phone, at: Date.now() });
       store.set('sl-waitlist', list);
       const rank = list.filter(w => w.date === sel.date).length;
-      el('waitlist').innerHTML = `<div class="wl-box"><p>✅ C'est noté, ${esc(name)} : tu es <b>n° ${rank}</b> sur la liste d'attente ${dayWord(sel.date)}.</p>
+      el('waitlist').innerHTML = EN ? `<div class="wl-box"><p>✅ Got it, ${esc(name)}: you're <b>#${rank}</b> on the waitlist ${dayWord(sel.date)}.</p>
+        <div class="sms-when">Text you'll get if a spot opens up (demo)</div>
+        <div class="sms">${SALON.name}: good news, a spot opened up ${dayWord(sel.date)} at 1 pm. It's yours if you book ($${DEPOSIT} deposit) in the next 30 minutes: ${SALON.site}/#reserver</div></div>` : `<div class="wl-box"><p>✅ C'est noté, ${esc(name)} : tu es <b>n° ${rank}</b> sur la liste d'attente ${dayWord(sel.date)}.</p>
         <div class="sms-when">Texto que tu recevras si une place se libère (démo)</div>
         <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(sel.date)} à 13 h. Elle est à toi si tu réserves (dépôt de ${DEPOSIT} $) dans les 30 prochaines minutes : ${SALON.site}/#reserver</div></div>`;
     }
@@ -928,26 +966,26 @@
     return new Promise(resolve => {
       const rest = Math.max(service.price - DEPOSIT, 0);
       el('pay-body').innerHTML = `
-        <div class="pay-line"><span>${esc(service.name)}</span><span>${longDay(date)} à ${qcTime(time)}</span></div>
-        <div class="pay-line"><span>Total du service</span><span>${service.from ? 'dès ' : ''}${money2(service.price)}</span></div>
-        <div class="pay-line"><span>Reste comptant le jour même</span><span>${money2(rest)}</span></div>
-        <div class="pay-line total"><span>Dépôt à payer maintenant<small>Non remboursable · déduit du total</small></span><span>${money2(DEPOSIT)}</span></div>`;
+        <div class="pay-line"><span>${esc(svcName(service))}</span><span>${longDay(date)} ${T('à', 'at')} ${qcTime(time)}</span></div>
+        <div class="pay-line"><span>${T('Total du service', 'Service total')}</span><span>${service.from ? DES : ''}${money2(service.price)}</span></div>
+        <div class="pay-line"><span>${T('Reste comptant le jour même', 'Rest in cash on the day')}</span><span>${money2(rest)}</span></div>
+        <div class="pay-line total"><span>${T('Dépôt à payer maintenant', 'Deposit to pay now')}<small>${T('Non remboursable · déduit du total', 'Non-refundable · taken off the total')}</small></span><span>${money2(DEPOSIT)}</span></div>`;
       const pay = el('pay'), go = el('pay-go');
-      go.disabled = false; go.innerHTML = STRIPE_LINK ? `Payer ${money2(DEPOSIT)} avec Stripe` : `Payer ${money2(DEPOSIT)} (démo)`;
+      go.disabled = false; go.innerHTML = STRIPE_LINK ? T(`Payer ${money2(DEPOSIT)} avec Stripe`, `Pay ${money2(DEPOSIT)} with Stripe`) : T(`Payer ${money2(DEPOSIT)} (démo)`, `Pay ${money2(DEPOSIT)} (demo)`);
       el('pay-note').innerHTML = STRIPE_LINK
-        ? '🔒 Paiement sécurisé par <b>Stripe</b>, en <b>mode test</b> : aucun vrai argent. Pour essayer : carte <b>4242 4242 4242 4242</b>, n\'importe quelle date future et n\'importe quel code CVC.'
-        : '🔒 <b>Démo :</b> aucun paiement réel, aucune carte demandée. Sur le vrai site, ce bouton ouvre la page de paiement sécurisée Stripe (carte, Apple Pay, Google Pay) et l\'argent va directement dans ton compte.';
+        ? T('🔒 Paiement sécurisé par <b>Stripe</b>, en <b>mode test</b> : aucun vrai argent. Pour essayer : carte <b>4242 4242 4242 4242</b>, n\'importe quelle date future et n\'importe quel code CVC.', '🔒 Secure payment by <b>Stripe</b>, in <b>test mode</b>: no real money. To try it: card <b>4242 4242 4242 4242</b>, any future date and any CVC.')
+        : T('🔒 <b>Démo :</b> aucun paiement réel, aucune carte demandée. Sur le vrai site, ce bouton ouvre la page de paiement sécurisée Stripe (carte, Apple Pay, Google Pay) et l\'argent va directement dans ton compte.', '🔒 <b>Demo:</b> no real payment, no card asked. On the real site, this button opens the secure Stripe payment page (card, Apple Pay, Google Pay) and the money goes straight to your account.');
       pay.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => go.focus(), 50);
       const close = ok => { pay.hidden = true; document.body.style.overflow = ''; go.onclick = el('pay-cancel').onclick = el('pay-x').onclick = null; resolve(ok); };
       el('pay-cancel').onclick = el('pay-x').onclick = () => close(false);
       go.onclick = () => {
         if (STRIPE_LINK) {
-          go.disabled = true; go.innerHTML = '<span class="spin"></span>Ouverture de Stripe…';
+          go.disabled = true; go.innerHTML = `<span class="spin"></span>${T('Ouverture de Stripe…', 'Opening Stripe…')}`;
           store.set('sl-pending', { service, date, time, ...ctx, at: Date.now() });
           location.href = STRIPE_LINK + (STRIPE_LINK.includes('?') ? '&' : '?') + 'client_reference_id=stylocs_' + Date.now();
           return;
         }
-        go.disabled = true; go.innerHTML = '<span class="spin"></span>Paiement en cours…';
+        go.disabled = true; go.innerHTML = `<span class="spin"></span>${T('Paiement en cours…', 'Processing payment…')}`;
         setTimeout(() => close('pi_demo_' + Math.random().toString(36).slice(2, 8)), 1300);
       };
     });
@@ -962,16 +1000,16 @@
     el('r-name').classList.toggle('err', !name);
     el('r-phone').classList.toggle('err', phone.replace(/\D/g, '').length < 10);
     let msg = '';
-    if (!sel.service) msg = 'Choisis un service.';
-    else if (!sel.date) msg = 'Choisis un jour.';
-    else if (!sel.time) msg = 'Choisis une heure.';
-    else if (!name || phone.replace(/\D/g, '').length < 10) msg = 'Entre ton nom et un numéro de cellulaire valide.';
-    else if (!moving && !el('r-policy').checked) { msg = 'Coche la case pour accepter la politique du dépôt.'; el('policy-row').classList.add('err'); }
+    if (!sel.service) msg = T('Choisis un service.', 'Pick a service.');
+    else if (!sel.date) msg = T('Choisis un jour.', 'Pick a day.');
+    else if (!sel.time) msg = T('Choisis une heure.', 'Pick a time.');
+    else if (!name || phone.replace(/\D/g, '').length < 10) msg = T('Entre ton nom et un numéro de cellulaire valide.', 'Enter your name and a valid cell number.');
+    else if (!moving && !el('r-policy').checked) { msg = T('Coche la case pour accepter la politique du dépôt.', 'Check the box to accept the deposit policy.'); el('policy-row').classList.add('err'); }
     if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
     const btn = el('book-btn');
     let depositRef = moving ? moving.payRef : null;
     if (!moving) { depositRef = await askDeposit(sel.service, sel.date, sel.time, { barber: sel.barber, name, phone, sms: el('r-sms').checked }); if (!depositRef) return; }
-    btn.disabled = true; btn.textContent = 'Réservation en cours…';
+    btn.disabled = true; btn.textContent = T('Réservation en cours…', 'Booking…');
     submitting = true;
     try {
       const resa = await makeBooking({ service: sel.service, date: sel.date, time: sel.time, barber: sel.barber, name, phone, sms: el('r-sms').checked, depositRef });
@@ -981,15 +1019,15 @@
     } catch (ex) {
       console.error(ex);
       err.textContent = ex.code === 'permission-denied'
-        ? 'Oups, ce créneau vient d\'être pris par quelqu\'un d\'autre. Choisis une autre heure.'
-        : 'La réservation n\'a pas pu être envoyée. Vérifie ta connexion et réessaie.';
+        ? T('Oups, ce créneau vient d\'être pris par quelqu\'un d\'autre. Choisis une autre heure.', 'Oops, someone just took this time slot. Pick another time.')
+        : T('La réservation n\'a pas pu être envoyée. Vérifie ta connexion et réessaie.', "The booking couldn't be sent. Check your connection and try again.");
       err.style.display = 'block'; sel.time = null;
     } finally {
       submitting = false; btn.disabled = false; setBookLabel(); renderSlots();
     }
   };
 
-  function setBookLabel(){ el('book-btn').textContent = moving ? 'Confirmer le nouveau moment' : `Payer le dépôt de ${DEPOSIT} $ et réserver`; el('policy-row').hidden = !!moving; }
+  function setBookLabel(){ el('book-btn').textContent = moving ? T('Confirmer le nouveau moment', 'Confirm the new time') : T(`Payer le dépôt de ${DEPOSIT} $ et réserver`, `Pay the $${DEPOSIT} deposit and book`); el('policy-row').hidden = !!moving; }
   el('r-policy').onchange = () => { el('policy-row').classList.remove('err'); el('form-err').style.display = 'none'; };
 
   // 5. Confirmation : calendrier, annuler / déplacer, textos automatiques
@@ -997,20 +1035,20 @@
   const calStamp = (date, min) => date.replace(/-/g, '') + 'T' + hhmm(min).replace(':', '') + '00';
   function showConfirm(r, existing){
     current = r;
-    document.querySelector('#confirm h3').textContent = existing ? 'Ton rendez-vous' : "C'est réservé !";
+    document.querySelector('#confirm h3').textContent = existing ? T('Ton rendez-vous', 'Your appointment') : T("C'est réservé !", "You're booked!");
     el('c-ok').hidden = false; el('followups-wrap').open = false;
-    el('followups-sum').textContent = 'Voir les textos que tu vas recevoir (démo)';
+    el('followups-sum').textContent = T('Voir les textos que tu vas recevoir (démo)', "See the texts you'll receive (demo)");
     el('c-ref').textContent = '#' + r.ref;
-    el('c-text').textContent = `${r.service}, ${longDay(r.date)} à ${qcTime(r.time)}. L'adresse exacte t'est envoyée par texto. À bientôt, ${r.name} !`;
-    el('c-dep').innerHTML = `<span>Dépôt payé</span><b class="paid">✓ ${money(r.deposit || DEPOSIT)}</b><span>Reste à payer comptant</span><b>${money(r.balance ?? Math.max(r.price - DEPOSIT, 0))}</b>`;
-    const start = toMin(r.time), title = `${r.service} · ${SALON.name}`;
+    el('c-text').textContent = T(`${r.service}, ${longDay(r.date)} à ${qcTime(r.time)}. L'adresse exacte t'est envoyée par texto. À bientôt, ${r.name} !`, `${svcLabel(r.service)}, ${longDay(r.date)} at ${qcTime(r.time)}. The exact address will be texted to you. See you soon, ${r.name}!`);
+    el('c-dep').innerHTML = `<span>${T('Dépôt payé', 'Deposit paid')}</span><b class="paid">✓ ${money(r.deposit || DEPOSIT)}</b><span>${T('Reste à payer comptant', 'Left to pay in cash')}</span><b>${money(r.balance ?? Math.max(r.price - DEPOSIT, 0))}</b>`;
+    const start = toMin(r.time), title = `${svcLabel(r.service)} · ${SALON.name}`;
     el('c-gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
       '&dates=' + calStamp(r.date, start) + '/' + calStamp(r.date, start + r.duration) + '&ctz=America/Toronto&location=' + encodeURIComponent(SALON.address) +
-      '&details=' + encodeURIComponent(`Sty'Locs · Réservation #${r.ref} · Dépôt payé ${money(r.deposit || DEPOSIT)} · Reste ${money(r.balance)} comptant`);
+      '&details=' + encodeURIComponent(T(`Sty'Locs · Réservation #${r.ref} · Dépôt payé ${money(r.deposit || DEPOSIT)} · Reste ${money(r.balance)} comptant`, `Sty'Locs · Booking #${r.ref} · Deposit paid ${money(r.deposit || DEPOSIT)} · ${money(r.balance)} left in cash`));
     const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Givrik//StyLocs//FR','BEGIN:VEVENT','UID:' + r.ref + '@stylocs.givrik.com',
       'DTSTART;TZID=America/Toronto:' + calStamp(r.date, start), 'DTEND;TZID=America/Toronto:' + calStamp(r.date, start + r.duration),
-      'SUMMARY:' + title, 'LOCATION:' + SALON.address.replace(/,/g, '\\,'), 'DESCRIPTION:Réservation #' + r.ref + ' · Reste ' + money(r.balance) + ' comptant',
-      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Rappel','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      'SUMMARY:' + title, 'LOCATION:' + SALON.address.replace(/,/g, '\\,'), 'DESCRIPTION:' + T('Réservation #', 'Booking #') + r.ref + T(' · Reste ', ' · ') + money(r.balance) + T(' comptant', ' left in cash'),
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:' + T('Rappel', 'Reminder'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     el('c-ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     el('manage').hidden = true; resetCancel();
     renderFollowups(r);
@@ -1019,7 +1057,14 @@
   }
   function renderFollowups(r){
     const back = new Date(r.date + 'T00:00'); back.setDate(back.getDate() + RETURN_WEEKS * 7);
-    const sms = r.smsReminder ? `
+    const sms = EN ? (r.smsReminder ? `
+      <div class="sms-when">Now</div>
+      <div class="sms">${SALON.name}: you're booked! ${esc(svcLabel(r.service))}, ${longDay(r.date)} at ${qcTime(r.time)}. ${money(r.deposit)} deposit received ✓ ${money(r.balance)} left in cash on the day. Address: [exact address]. Reschedule: ${SALON.site}/r/${r.ref}</div>
+      <div class="sms-when">The day before, 6 pm</div>
+      <div class="sms">Reminder: your Sty'Locs appointment is tomorrow at ${qcTime(r.time)}. Bring ${money(r.balance)} in cash. Please come alone (no guests). Reply 1 to confirm. STOP to opt out.</div>` :
+      `<div class="sms-when">Now</div>
+      <div class="sms">${SALON.name}: you're booked! ${money(r.deposit)} deposit received ✓ Address: [exact address].</div>
+      <p class="sms-note">You unchecked the reminder: no text the day before.</p>`) : r.smsReminder ? `
       <div class="sms-when">Maintenant</div>
       <div class="sms">${SALON.name} : c'est réservé ! ${esc(r.service)}, ${longDay(r.date)} à ${qcTime(r.time)}. Dépôt de ${money(r.deposit)} reçu ✓ Reste ${money(r.balance)} comptant le jour même. Adresse : [adresse exacte]. Déplacer : ${SALON.site}/r/${r.ref}</div>
       <div class="sms-when">La veille, 18 h</div>
@@ -1027,7 +1072,10 @@
       `<div class="sms-when">Maintenant</div>
       <div class="sms">${SALON.name} : c'est réservé ! Dépôt de ${money(r.deposit)} reçu ✓ Adresse : [adresse exacte].</div>
       <p class="sms-note">Tu as décoché le rappel : aucun texto la veille.</p>`;
-    el('followups').innerHTML = `${sms}
+    el('followups').innerHTML = EN ? `${sms}
+      <div class="sms-when">${RETURN_WEEKS} weeks later · ${shortDay(ymd(back))}</div>
+      <div class="sms">Hi ${esc(r.name)} 🌱 It's been ${RETURN_WEEKS} weeks since your last appointment: perfect time for your retwist. Spots go fast, book here: ${SALON.site}</div>
+      <p class="sms-note">Demo: no text is actually sent. On the real site, they go out automatically.</p>` : `${sms}
       <div class="sms-when">${RETURN_WEEKS} semaines plus tard · ${shortDay(ymd(back))}</div>
       <div class="sms">Coucou ${esc(r.name)} 🌱 Ça fait ${RETURN_WEEKS} semaines depuis ton dernier rendez-vous : c'est le bon moment pour ton retwist. Les places partent vite, réserve ici : ${SALON.site}</div>
       <p class="sms-note">Démo : aucun texto n'est réellement envoyé. Sur le vrai site, ils partent automatiquement.</p>`;
@@ -1039,28 +1087,31 @@
     if (quiet) return;
     const waiting = store.get('sl-waitlist', []).filter(w => w.date === r.date);
     el('manage').hidden = true;
-    el('c-text').textContent = `Ton rendez-vous du ${longDay(r.date)} à ${qcTime(r.time)} est annulé. Comme prévu dans la politique, le dépôt de ${money(r.deposit || DEPOSIT)} n'est pas remboursé. Merci d'avoir prévenu !`;
+    el('c-text').textContent = T(`Ton rendez-vous du ${longDay(r.date)} à ${qcTime(r.time)} est annulé. Comme prévu dans la politique, le dépôt de ${money(r.deposit || DEPOSIT)} n'est pas remboursé. Merci d'avoir prévenu !`, `Your appointment on ${longDay(r.date)} at ${qcTime(r.time)} is cancelled. As stated in the policy, the ${money(r.deposit || DEPOSIT)} deposit is not refunded. Thanks for letting us know!`);
     el('c-dep').innerHTML = '';
     el('c-ref').textContent = '#' + r.ref;
-    document.querySelector('#confirm h3').textContent = 'Rendez-vous annulé';
+    document.querySelector('#confirm h3').textContent = T('Rendez-vous annulé', 'Appointment cancelled');
     el('c-ok').hidden = true; renderMine();
-    el('followups-sum').textContent = 'Ce qui se passe ensuite (démo)'; el('followups-wrap').open = true;
-    el('followups').innerHTML = `
+    el('followups-sum').textContent = T('Ce qui se passe ensuite (démo)', 'What happens next (demo)'); el('followups-wrap').open = true;
+    el('followups').innerHTML = EN ? `
+      <div class="sms-when">Right away, to the 1st person on the waitlist${waiting.length ? ` (${esc(waiting[0].name)})` : ''}</div>
+      <div class="sms">${SALON.name}: good news, a spot opened up ${dayWord(r.date)} at ${qcTime(r.time)}. It's yours if you book ($${DEPOSIT} deposit) in the next 30 minutes: ${SALON.site}/#reserver</div>
+      <p class="sms-note">${waiting.length ? 'The spot is offered to the waitlist automatically.' : 'Nobody on the waitlist that day: the spot is open again on the site.'}</p>` : `
       <div class="sms-when">Tout de suite, à la 1re personne sur la liste d'attente${waiting.length ? ` (${esc(waiting[0].name)})` : ''}</div>
       <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(r.date)} à ${qcTime(r.time)}. Elle est à toi si tu réserves (dépôt de ${DEPOSIT} $) dans les 30 prochaines minutes : ${SALON.site}/#reserver</div>
       <p class="sms-note">${waiting.length ? 'La place est proposée automatiquement à la liste d\'attente.' : 'Personne sur la liste d\'attente ce jour-là : la place redevient libre sur le site.'}</p>`;
   }
-  function resetCancel(){ const b = el('c-cancel'); b.classList.remove('sure'); b.textContent = 'Annuler le rendez-vous'; }
+  function resetCancel(){ const b = el('c-cancel'); b.classList.remove('sure'); b.textContent = T('Annuler le rendez-vous', 'Cancel appointment'); }
   const hoursBefore = r => (new Date(r.date + 'T' + r.time) - new Date()) / 36e5;
   el('c-cancel').onclick = () => {
     if (!current) return;
     const b = el('c-cancel');
-    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = `Oui, annuler (dépôt de ${DEPOSIT} $ perdu)`; return; }
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = T(`Oui, annuler (dépôt de ${DEPOSIT} $ perdu)`, `Yes, cancel ($${DEPOSIT} deposit lost)`); return; }
     resetCancel(); cancelResa(current, false);
   };
   el('c-move').onclick = () => {
     if (!current) return;
-    if (hoursBefore(current) < MOVE_HOURS) { el('manage-text').textContent = `Ton rendez-vous est dans moins de ${MOVE_HOURS} h : il ne peut plus être déplacé en ligne. Écris à Sty'Locs sur Instagram @${INSTA} pour voir ce qui est possible.`; return; }
+    if (hoursBefore(current) < MOVE_HOURS) { el('manage-text').textContent = T(`Ton rendez-vous est dans moins de ${MOVE_HOURS} h : il ne peut plus être déplacé en ligne. Écris à Sty'Locs sur Instagram @${INSTA} pour voir ce qui est possible.`, `Your appointment is less than ${MOVE_HOURS} h away: it can't be rescheduled online anymore. DM Sty'Locs on Instagram @${INSTA} to see what's possible.`); return; }
     moving = current; setBookLabel();
     el('confirm').style.display = 'none'; el('form').style.display = 'grid';
     const s = SERVICES.find(x => x.name === current.service);
@@ -1081,9 +1132,9 @@
     const mine = store.get('sl-mine', []).filter(r => r.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!mine.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
-    box.innerHTML = `<h4>✓ ${mine.length > 1 ? 'Tes rendez-vous confirmés' : 'Ton rendez-vous est confirmé'}</h4>` +
-      mine.map(r => `<div class="rdv"><div><b>${esc(r.service)}</b><small>${longDay(r.date)} à ${qcTime(r.time)} · #${esc(r.ref)}</small><small>Dépôt payé ✓ · reste ${money(r.balance ?? 0)} comptant</small><small>Au nom de ${esc(r.name)}</small><div class="verify" hidden><input inputmode="numeric" maxlength="4" placeholder="4 derniers chiffres"><button type="button" class="btn sm" data-ok="${esc(r.ref)}">OK</button></div></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">Gérer</button></div>`).join('') +
-      `<p class="sms-note">Une question ? Écris à Sty'Locs sur Instagram @${INSTA}.</p>`;
+    box.innerHTML = `<h4>✓ ${mine.length > 1 ? T('Tes rendez-vous confirmés', 'Your confirmed appointments') : T('Ton rendez-vous est confirmé', 'Your appointment is confirmed')}</h4>` +
+      mine.map(r => `<div class="rdv"><div><b>${esc(svcLabel(r.service))}</b><small>${longDay(r.date)} ${T('à', 'at')} ${qcTime(r.time)} · #${esc(r.ref)}</small><small>${T(`Dépôt payé ✓ · reste ${money(r.balance ?? 0)} comptant`, `Deposit paid ✓ · ${money(r.balance ?? 0)} left in cash`)}</small><small>${T('Au nom de', 'Name:')} ${esc(r.name)}</small><div class="verify" hidden><input inputmode="numeric" maxlength="4" placeholder="${T('4 derniers chiffres', 'Last 4 digits')}"><button type="button" class="btn sm" data-ok="${esc(r.ref)}">OK</button></div></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">${T('Gérer', 'Manage')}</button></div>`).join('') +
+      `<p class="sms-note">${T(`Une question ? Écris à Sty'Locs sur Instagram @${INSTA}.`, `A question? DM Sty'Locs on Instagram @${INSTA}.`)}</p>`;
   }
   // Gérer : on demande les 4 derniers chiffres du cellulaire (appareil partagé, famille, etc.)
   el('my-rdv').onclick = e => {
@@ -1092,7 +1143,7 @@
     const ok = e.target.closest('[data-ok]'); if (!ok) return;
     const r = store.get('sl-mine', []).find(x => x.ref === ok.dataset.ok), inp = ok.previousElementSibling;
     if (r && inp.value.replace(/\D/g, '') === r.phone.replace(/\D/g, '').slice(-4)) { showConfirm(r, true); el('manage').hidden = false; }
-    else { inp.classList.add('err'); inp.value = ''; inp.placeholder = 'Numéro incorrect'; }
+    else { inp.classList.add('err'); inp.value = ''; inp.placeholder = T('Numéro incorrect', 'Wrong number'); }
   };
   el('my-rdv').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.verify input')) { e.preventDefault(); e.target.nextElementSibling.click(); } });
   renderMine();
@@ -1107,14 +1158,14 @@
     const p = store.get('sl-pending', null); store.set('sl-pending', null);
     const err = el('form-err');
     if (!p || Date.now() - p.at > 36e5) {
-      err.textContent = "Ton dépôt est payé, mais la réservation n'a pas été retrouvée sur cet appareil. Écris à Sty'Locs sur Instagram avec ton reçu Stripe.";
+      err.textContent = T("Ton dépôt est payé, mais la réservation n'a pas été retrouvée sur cet appareil. Écris à Sty'Locs sur Instagram avec ton reçu Stripe.", "Your deposit is paid, but the booking wasn't found on this device. DM Sty'Locs on Instagram with your Stripe receipt.");
       err.style.display = 'block'; el('reserver').scrollIntoView(); return;
     }
     try {
       const resa = await makeBooking({ ...p, depositRef: q.get('session') || 'stripe_test' });
       showConfirm(resa);
     } catch (ex) {
-      err.textContent = "Ton dépôt est payé, mais cette place vient d'être prise. Choisis une autre heure : ton dépôt sera reporté.";
+      err.textContent = T("Ton dépôt est payé, mais cette place vient d'être prise. Choisis une autre heure : ton dépôt sera reporté.", 'Your deposit is paid, but this spot was just taken. Pick another time: your deposit carries over.');
       err.style.display = 'block'; el('reserver').scrollIntoView();
     }
   }
@@ -1136,7 +1187,7 @@
   const isPaused = () => store.get('sl-pause', false) === true;
   function applyPause(){
     document.body.classList.toggle('is-paused', isPaused());
-    if (isPaused()) el('open-status').textContent = 'Réservations en pause · liste de réouverture ouverte';
+    if (isPaused()) el('open-status').textContent = T('Réservations en pause · liste de réouverture ouverte', 'Bookings paused · reopening list open');
   }
   addEventListener('storage', e => { if (e.key === 'sl-pause') applyPause(); });
   applyPause();
@@ -1146,7 +1197,9 @@
     el('ro-name').classList.toggle('err', !name); el('ro-phone').classList.toggle('err', phone.replace(/\D/g, '').length < 10);
     if (!name || phone.replace(/\D/g, '').length < 10) return;
     const list = store.get('sl-reopen', []); list.push({ name, phone, at: Date.now() }); store.set('sl-reopen', list);
-    el('reopen-box').innerHTML = `<p>✅ C'est noté, ${esc(name)} ! Tu es <b>n° ${list.length}</b> sur la liste. Tu recevras un texto dès que les réservations rouvrent.</p>
+    el('reopen-box').innerHTML = EN ? `<p>✅ Got it, ${esc(name)}! You're <b>#${list.length}</b> on the list. You'll get a text as soon as bookings reopen.</p>
+      <div class="sms-when">Text you'll get when bookings reopen (demo)</div>
+      <div class="sms">${SALON.name}: bookings are open 🌱 You're among the first to know: ${SALON.site}/#reserver</div>` : `<p>✅ C'est noté, ${esc(name)} ! Tu es <b>n° ${list.length}</b> sur la liste. Tu recevras un texto dès que les réservations rouvrent.</p>
       <div class="sms-when">Texto que tu recevras à la réouverture (démo)</div>
       <div class="sms">${SALON.name} : les réservations sont ouvertes 🌱 Tu es parmi les premiers prévenus : ${SALON.site}/#reserver</div>`;
   };
@@ -1158,7 +1211,20 @@
   const chatState = { step: null, want: {}, service: null, pick: null, name: '', phone: '', waitingData: false };
 
   const svcPrice = id => SERVICES.find(s => s.id === id).price;
-  const answers = [
+  const answers = EN ? [
+    { keys: ['deposit','depot','dépôt','refund'], text: `To book, a $${DEPOSIT} deposit is required, paid online (card, Apple Pay or Google Pay). It's non-refundable, but it comes off the total: the rest is paid in cash on the day of your appointment.` },
+    { keys: ['cash','interac','pay','payment','card'], text: `The $${DEPOSIT} deposit is paid online when you book. The rest is paid in cash on the day of your appointment.` },
+    { keys: ['hour','open','close','when','schedule'], text: `Hours: ${hoursText}. You can book up to 8 weeks ahead. Type something like "saturday morning" and I'll find you a spot.` },
+    { keys: ['price','how much','cost','rate','$'], text: SERVICES.map(s => `${s.en} ${s.from ? 'from ' : ''}$${s.price} (${fmtDur(s.dur)})`).join(', ') + `. $${DEPOSIT} deposit when you book, taken off the total.` },
+    { keys: ['address','where','located','metro','parking','home'], text: "It's in Montreal, home-based. The exact address is texted to you with your booking confirmation." },
+    { keys: ['guest','friend','kid','child','bring'], text: "It's a home-based service: no extra guests, please. Thanks for coming alone 🙏" },
+    { keys: ['starter','start','begin','new locs'], text: "To start your locs, pick \"Starter locs\" (about 4 h). Come with clean, detangled hair. We'll choose the method together: comb coils, two strands or interlocks." },
+    { keys: ['how often','frequency','every','weeks'], text: "Usually a retwist every 4 to 6 weeks. I'll text you a little reminder 5 weeks after your appointment so you don't lose your spot." },
+    { keys: ['insta','photo','work'], text: "All the work is on Instagram @_stylocs 🌱" },
+    { keys: ['cancel','reschedul','move','late','change my'], text: `You can reschedule up to ${MOVE_HOURS} h before with the "Manage" button in the Booking section: your deposit carries over. If you cancel, the deposit isn't refunded.` },
+    { keys: ['thank'], text: "My pleasure! See you soon 🌱" },
+    { keys: ['hello','hi ','hey','yo','good morning','good evening'], text: "Hi! I can find you a spot: type something like \"retwist saturday morning\" 😊" }
+  ] : [
     { keys: ['depot','dépôt','acompte','rembours','deposit'], text: `Pour réserver, il faut un dépôt de ${DEPOSIT} $, payé en ligne (carte, Apple Pay ou Google Pay). Il est non remboursable, mais il est déduit du total : le reste se paie comptant le jour du rendez-vous.` },
     { keys: ['comptant','cash','interac','paie','payer','paiement','carte'], text: `Le dépôt de ${DEPOSIT} $ se paie en ligne en réservant. Le reste se paie comptant le jour du rendez-vous.` },
     { keys: ['horaire','heure d','heures','ouvert','ferm','quand'], text: `Horaires : ${hoursText}. On peut réserver jusqu'à 8 semaines à l'avance. Écris par exemple « samedi matin » et je te trouve une place.` },
@@ -1198,42 +1264,47 @@
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   function parseWant(q){
     const t = ' ' + norm(q) + ' ', w = {};
-    const offs = { "aujourd": 0, "apres-demain": 2, "apres demain": 2 };
+    const offs = { "aujourd": 0, "today": 0, "apres-demain": 2, "apres demain": 2, "day after tomorrow": 2 };
     for (const k in offs) if (t.includes(k)) w.dayOffset = offs[k];
-    if (w.dayOffset === undefined && /\bdemain\b/.test(t)) w.dayOffset = 1;
-    const wd = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(d => t.includes(d));
+    if (w.dayOffset === undefined && /\b(demain|tomorrow)\b/.test(t)) w.dayOffset = 1;
+    let wd = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(d => t.includes(d));
+    if (wd < 0) wd = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].findIndex(d => t.includes(d));
     if (wd >= 0 && w.dayOffset === undefined) w.weekday = wd;
     let m;
+    const h24 = (h, ap) => { h = Number(h); if (ap === 'pm' && h < 12) h += 12; else if (!ap && h >= 1 && h <= 7) h += 12; return h; };
     if ((m = t.match(/apres (\d{1,2}) ?h?/))) w.from = Number(m[1]) * 60;
     if ((m = t.match(/avant (\d{1,2}) ?h?/))) w.to = Number(m[1]) * 60;
+    if ((m = t.match(/after (\d{1,2}) ?(am|pm)?/))) w.from = h24(m[1], m[2]) * 60;
+    if ((m = t.match(/before (\d{1,2}) ?(am|pm)?/))) w.to = h24(m[1], m[2]) * 60;
+    if ((m = t.match(/(?:around|at) (\d{1,2})(?::(\d{2}))? ?(am|pm)?/))) { const c = h24(m[1], m[3]) * 60 + Number(m[2] || 0); w.from = c - 60; w.to = c + 60; }
     if ((m = t.match(/(?:vers|a) (\d{1,2}) ?h ?(\d{2})?/))) { const c = Number(m[1]) * 60 + Number(m[2] || 0); w.from = c - 60; w.to = c + 60; }
-    if (t.includes('apres-midi') || t.includes('aprem')) { w.from = 720; w.to = 1020; }
-    else if (t.includes('matin')) { w.to = 720; }
-    else if (t.includes('midi')) { w.from = 690; w.to = 810; }
-    if (t.includes('soir')) w.from = Math.max(w.from || 0, 1020);
+    if (t.includes('apres-midi') || t.includes('aprem') || t.includes('afternoon')) { w.from = 720; w.to = 1020; }
+    else if (t.includes('matin') || t.includes('morning')) { w.to = 720; }
+    else if (t.includes('midi') || t.includes('noon') || t.includes('lunch')) { w.from = 690; w.to = 810; }
+    if (t.includes('soir') || t.includes('evening') || t.includes('tonight')) w.from = Math.max(w.from || 0, 1020);
     const b = BARBERS.find(b => new RegExp('\\b' + b.id + '\\b').test(t)); if (b) w.barber = b.id;
     if (/coiffure|petal|bun|barrel|updo|style/.test(t)) w.service = 'style';
     else if (/interlock|crochet/.test(t)) w.service = 'interlocks';
-    else if (/starter|depart|debut|commencer/.test(t)) w.service = 'starter';
-    else if (/repar|cass|abim/.test(t)) w.service = 'repair';
-    else if (/detox|soin|lavage|shampo/.test(t)) w.service = 'detox';
-    else if (/retwist|entretien|racine/.test(t)) w.service = 'retwist';
+    else if (/starter|depart|debut|commencer|start/.test(t)) w.service = 'starter';
+    else if (/repar|cass|abim|broken|damag/.test(t)) w.service = 'repair';
+    else if (/detox|soin|lavage|shampo|wash|treatment/.test(t)) w.service = 'detox';
+    else if (/retwist|entretien|racine|maintenance|roots/.test(t)) w.service = 'retwist';
     return w;
   }
-  const wantsBooking = q => /reserv|rendez|rdv|place|dispo|libre|booker|book|prendre/.test(norm(q)) && !/depot|acompte|rembours/.test(norm(q)) ||
+  const wantsBooking = q => /reserv|rendez|rdv|place|dispo|libre|booker|book|prendre|appointment|spot|availab|slot/.test(norm(q)) && !/depot|acompte|rembours|deposit|refund/.test(norm(q)) ||
     Object.keys(parseWant(q)).some(k => ['dayOffset','weekday','from','to'].includes(k));
 
   function startBooking(q){
-    if (isPaused()) { botSay("Sty'Locs ne prend pas de nouveaux rendez-vous pour le moment. Laisse ton nom dans la section Réservation : tu seras prévenu·e dès la réouverture 🌱"); return; }
+    if (isPaused()) { botSay(T("Sty'Locs ne prend pas de nouveaux rendez-vous pour le moment. Laisse ton nom dans la section Réservation : tu seras prévenu·e dès la réouverture 🌱", "Sty'Locs isn't taking new appointments right now. Leave your name in the Booking section: you'll be told as soon as bookings reopen 🌱")); return; }
     chatState.want = parseWant(q);
     chatState.service = chatState.want.service ? SERVICES.find(s => s.id === chatState.want.service) : null;
     if (!chatState.service) {
       chatState.step = 'service';
-      botSay("Avec plaisir ! C'est pour quel service ?", SERVICES.map(s => ({ label: `${s.name} · ${s.from ? 'dès ' : ''}${s.price} $`, fn: () => { chatState.service = s; proposeSlots(); } })));
+      botSay(T("Avec plaisir ! C'est pour quel service ?", 'Sure! Which service is it for?'), SERVICES.map(s => ({ label: `${svcName(s)} · ${s.from ? DES : ''}${money(s.price)}`, fn: () => { chatState.service = s; proposeSlots(); } })));
     } else proposeSlots();
   }
   function proposeSlots(){
-    if (!loaded) { chatState.waitingData = true; botSay('Je regarde les disponibilités…'); return; }
+    if (!loaded) { chatState.waitingData = true; botSay(T('Je regarde les disponibilités…', 'Checking availability…')); return; }
     const w = chatState.want, svc = chatState.service;
     const fits = s => { const m = toMin(s.time); return (w.from === undefined || m >= w.from) && (w.to === undefined || m <= w.to); };
     const collect = list => {
@@ -1250,65 +1321,66 @@
     let asked = null;
     if (w.dayOffset !== undefined) { const d = new Date(); d.setDate(d.getDate() + w.dayOffset); asked = ymd(d); }
     else if (w.weekday !== undefined) asked = dates.find(d => new Date(d + 'T00:00').getDay() === w.weekday);
-    let found = asked ? collect([asked]) : collect(dates), intro = `Voici ce que j'ai pour : ${svc.name} (${svc.price} $, ${fmtDur(svc.dur)}) :`;
+    let found = asked ? collect([asked]) : collect(dates), intro = T(`Voici ce que j'ai pour : ${svc.name} (${svc.price} $, ${fmtDur(svc.dur)}) :`, `Here's what I have for: ${svc.en} ($${svc.price}, ${fmtDur(svc.dur)}):`);
     if (asked && !found.length) {
       const wd = new Date(asked + 'T00:00').getDay();
-      const why = !opensOn(wd) ? `${dayWord(asked)}, on est fermés` :
-        (w.barber && !teamFor(wd, w.barber).length) ? `${BARBERS.find(b => b.id === w.barber).name} ne travaille pas ${dayWord(asked)}` :
-        `c'est complet ${dayWord(asked)} à ce moment-là`;
+      const why = !opensOn(wd) ? T(`${dayWord(asked)}, on est fermés`, `we're closed ${dayWord(asked)}`) :
+        (w.barber && !teamFor(wd, w.barber).length) ? T(`${BARBERS.find(b => b.id === w.barber).name} ne travaille pas ${dayWord(asked)}`, `${BARBERS.find(b => b.id === w.barber).name} isn't working ${dayWord(asked)}`) :
+        T(`c'est complet ${dayWord(asked)} à ce moment-là`, `it's full ${dayWord(asked)} at that time`);
       found = collect(dates.filter(d => d > asked));
-      intro = `Désolé, ${why}. ${found.length ? 'Les prochaines places qui te conviendraient :' : ''}`;
+      intro = `${T('Désolé', 'Sorry')}, ${why}. ${found.length ? T('Les prochaines places qui te conviendraient :', 'The next spots that would work for you:') : ''}`;
     }
-    if (chatState.retry && found.length) intro = 'Voici d\'autres heures :';
+    if (chatState.retry && found.length) intro = T('Voici d\'autres heures :', 'Here are other times:');
     chatState.retry = false;
     chatState.step = 'pick';
     if (!found.length) {
       const alt = nextFree(w.barber || 'any', svc.dur);
-      botSay(alt ? `${asked ? intro + ' ' : ''}Je n'ai rien à cette heure-là d'ici ${DAYS_AHEAD / 7} semaines. La prochaine place, c'est ${dayWord(alt.date)} à ${qcTime(alt.time)}. Je te la réserve ?`
-                 : `Désolé, c'est complet ces ${DAYS_AHEAD / 7} prochaines semaines. Tu peux t'inscrire sur la liste d'attente dans le formulaire de réservation.`,
-        alt ? [{ label: 'Oui, celle-là', fn: () => pickSlot(alt) }, { label: 'Autre moment', fn: askAgain }] : []);
+      botSay(alt ? `${asked ? intro + ' ' : ''}${T(`Je n'ai rien à cette heure-là d'ici ${DAYS_AHEAD / 7} semaines. La prochaine place, c'est ${dayWord(alt.date)} à ${qcTime(alt.time)}. Je te la réserve ?`, `I have nothing at that time in the next ${DAYS_AHEAD / 7} weeks. The next spot is ${dayWord(alt.date)} at ${qcTime(alt.time)}. Want me to book it?`)}`
+                 : T(`Désolé, c'est complet ces ${DAYS_AHEAD / 7} prochaines semaines. Tu peux t'inscrire sur la liste d'attente dans le formulaire de réservation.`, `Sorry, it's full for the next ${DAYS_AHEAD / 7} weeks. You can join the waitlist in the booking form.`),
+        alt ? [{ label: T('Oui, celle-là', 'Yes, that one'), fn: () => pickSlot(alt) }, { label: T('Autre moment', 'Another time'), fn: askAgain }] : []);
       return;
     }
-    botSay(intro, found.map(s => ({ label: `${dayWord(s.date)} · ${qcTime(s.time)}`, fn: () => pickSlot(s) }))
-      .concat([{ label: 'Autre moment', fn: askAgain }]));
+    botSay(intro, found.map(s => ({ label: `${dayWord(s.date).replace(/^on /, '')} · ${qcTime(s.time)}`, fn: () => pickSlot(s) }))
+      .concat([{ label: T('Autre moment', 'Another time'), fn: askAgain }]));
   }
-  function askAgain(){ chatState.step = 'when'; botSay('Pas de problème ! Dis-moi quand ça t\'arrange, par exemple « samedi matin » ou « jeudi après 18 h ».'); }
-  function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)}. C'est à quel nom ?`); }
+  function askAgain(){ chatState.step = 'when'; botSay(T('Pas de problème ! Dis-moi quand ça t\'arrange, par exemple « samedi matin » ou « jeudi après 18 h ».', 'No problem! Tell me when works for you, like "saturday morning" or "thursday after 6 pm".')); }
+  function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(T(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)}. C'est à quel nom ?`, `Perfect: ${longDay(s.date)} at ${qcTime(s.time)}. What name is it under?`)); }
   async function finishBooking(sms){
     chatState.step = null;
     const depositRef = await askDeposit(chatState.service, chatState.pick.date, chatState.pick.time, { barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms });
-    if (!depositRef) { botSay(`Pas de souci. Ta place n'est pas réservée tant que le dépôt n'est pas payé.`, [{ label: `Payer le dépôt de ${DEPOSIT} $`, fn: () => finishBooking(sms) }]); return; }
+    if (!depositRef) { botSay(T(`Pas de souci. Ta place n'est pas réservée tant que le dépôt n'est pas payé.`, `No worries. Your spot isn't booked until the deposit is paid.`), [{ label: T(`Payer le dépôt de ${DEPOSIT} $`, `Pay the $${DEPOSIT} deposit`), fn: () => finishBooking(sms) }]); return; }
     try {
       const r = await makeBooking({ service: chatState.service, date: chatState.pick.date, time: chatState.pick.time, barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms, depositRef });
-      botSay(`C'est réservé 🌱 ${r.service}, ${longDay(r.date)} à ${qcTime(r.time)}. Dépôt de ${money(r.deposit)} reçu ✓ Reste ${money(r.balance)} comptant le jour même. Numéro : #${r.ref}. L'adresse exacte t'est envoyée par texto. À bientôt, ${r.name} !`);
+      botSay(T(`C'est réservé 🌱 ${r.service}, ${longDay(r.date)} à ${qcTime(r.time)}. Dépôt de ${money(r.deposit)} reçu ✓ Reste ${money(r.balance)} comptant le jour même. Numéro : #${r.ref}. L'adresse exacte t'est envoyée par texto. À bientôt, ${r.name} !`, `You're booked 🌱 ${svcLabel(r.service)}, ${longDay(r.date)} at ${qcTime(r.time)}. ${money(r.deposit)} deposit received ✓ ${money(r.balance)} left in cash on the day. Number: #${r.ref}. The exact address will be texted to you. See you soon, ${r.name}!`));
     } catch (ex) {
-      botSay(ex.code === 'permission-denied' ? "Oups, quelqu'un vient de prendre cette place. Je te propose d'autres heures :" : "La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.");
+      botSay(ex.code === 'permission-denied' ? T("Oups, quelqu'un vient de prendre cette place. Je te propose d'autres heures :", 'Oops, someone just took this spot. Here are other times:') : T("La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.", "The booking couldn't be sent. Check your connection and try again."));
       if (ex.code === 'permission-denied') { chatState.retry = true; setTimeout(proposeSlots, 1200); }
     }
   }
 
   function reply(q){
     const st = chatState.step;
-    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (pour la confirmation)`); return; }
+    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(T(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (pour la confirmation)`, `Thanks ${chatState.name}! Your cell number? (for the confirmation)`)); return; }
     if (st === 'phone') {
       const d = q.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-      if (d.length !== 10) { botSay('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.'); return; }
+      if (d.length !== 10) { botSay(T('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.', 'Hmm, I need a 10-digit number, like 000 000-0000.')); return; }
       chatState.phone = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`; chatState.step = 'sms';
       const rest = Math.max(chatState.service.price - DEPOSIT, 0);
-      botSay(`Dernière étape : le dépôt de ${DEPOSIT} $ (non remboursable, déduit du total). Il te restera ${money(rest)} à payer comptant le jour même.`, [{ label: `Payer le dépôt de ${DEPOSIT} $`, fn: () => finishBooking(true) }, { label: 'Lire la politique', fn: () => { botSay(answers[0].text + ` Tu peux déplacer jusqu'à ${MOVE_HOURS} h avant. Aucun invité supplémentaire.`, [{ label: `Payer le dépôt de ${DEPOSIT} $`, fn: () => finishBooking(true) }]); } }]);
+      const payLabel = T(`Payer le dépôt de ${DEPOSIT} $`, `Pay the $${DEPOSIT} deposit`);
+      botSay(T(`Dernière étape : le dépôt de ${DEPOSIT} $ (non remboursable, déduit du total). Il te restera ${money(rest)} à payer comptant le jour même.`, `Last step: the $${DEPOSIT} deposit (non-refundable, taken off the total). You'll have ${money(rest)} left to pay in cash on the day.`), [{ label: payLabel, fn: () => finishBooking(true) }, { label: T('Lire la politique', 'Read the policy'), fn: () => { botSay(answers[0].text + T(` Tu peux déplacer jusqu'à ${MOVE_HOURS} h avant. Aucun invité supplémentaire.`, ` You can reschedule up to ${MOVE_HOURS} h before. No extra guests.`), [{ label: payLabel, fn: () => finishBooking(true) }]); } }]);
       return;
     }
     if (st === 'when') { const w = parseWant(q); chatState.want = { ...w, barber: w.barber || chatState.want.barber }; proposeSlots(); return; }
     if (wantsBooking(q)) { startBooking(q); return; }
     const lower = q.toLowerCase();
     const found = answers.find(a => a.keys.some(k => lower.includes(k)));
-    botSay(found ? found.text : `Bonne question ! Pour ça, écris à Sty'Locs sur Instagram @${INSTA}. Sinon, je peux te trouver une place : écris par exemple « retwist samedi matin ».`);
+    botSay(found ? found.text : T(`Bonne question ! Pour ça, écris à Sty'Locs sur Instagram @${INSTA}. Sinon, je peux te trouver une place : écris par exemple « retwist samedi matin ».`, `Good question! For that, DM Sty'Locs on Instagram @${INSTA}. Otherwise, I can find you a spot: type something like "retwist saturday morning".`));
   }
   function send(text){ if (!text.trim()) return; add(text, 'user'); input.value = ''; reply(text); }
 
   el('chat-toggle').onclick = () => {
     chat.classList.toggle('open');
-    if (!started) { started = true; setTimeout(() => add("Coucou 👋 Je suis l'assistante de Sty'Locs. Je réponds à tes questions (prix, dépôt, horaires) et je peux te réserver une place : écris par exemple « retwist samedi matin ».", 'bot'), 300); }
+    if (!started) { started = true; setTimeout(() => add(T("Coucou 👋 Je suis l'assistante de Sty'Locs. Je réponds à tes questions (prix, dépôt, horaires) et je peux te réserver une place : écris par exemple « retwist samedi matin ».", "Hi 👋 I'm Sty'Locs's assistant. I answer your questions (prices, deposit, hours) and I can book you a spot: type something like \"retwist saturday morning\"."), 'bot'), 300); }
     if (chat.classList.contains('open')) setTimeout(() => input.focus(), 350);
   };
   el('chat-close').onclick = () => chat.classList.remove('open');
