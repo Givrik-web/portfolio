@@ -77,10 +77,10 @@ function dmSeedOrders(perfumes){
     const items = list.map(([n, qty]) => { const p = P(n); return { id: p.id, brand: p.brand, name: p.name, price: p.price, qty }; });
     const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0), deliveryFee = mode === 'livraison' && subtotal < 60 ? 5 : 0;
     return { id: 'o' + ref, ref, name, phone, email: '', insta: extra.insta || '', contact, mode, address: mode === 'livraison' ? (extra.addr || '') : '', note: extra.note || '',
-      items, subtotal, deliveryFee, total: subtotal + deliveryFee, status, createdAt: h(hrs) };
+      items, subtotal, deliveryFee, total: subtotal + deliveryFee, status, createdAt: h(hrs), ...(extra.lang ? { lang: extra.lang } : {}) };
   };
   return [
-    mk('K7QF', 'Karim Benali', '514 555-0142', 'texto', 'livraison', [['Aventus', 1], ['Sauvage Eau de Parfum', 1]], 'nouvelle', 1.5, { addr: '4521 rue Saint-Denis, app. 3, H2J 2L4', note: 'Dispo après 18 h' }),
+    mk('K7QF', 'Karim Benali', '514 555-0142', 'texto', 'livraison', [['Aventus', 1], ['Sauvage Eau de Parfum', 1]], 'nouvelle', 1.5, { addr: '4521 rue Saint-Denis, app. 3, H2J 2L4', note: 'Dispo après 18 h', lang: 'ar' }),
     mk('P2MX', 'Sarah Lemieux', '438 555-0198', 'instagram', 'ramassage', [['Libre', 1], ['La Vie est Belle', 1], ['Baccarat Rouge 540', 1]], 'nouvelle', 5, { insta: '@sarah.lmx' }),
     mk('D9TA', 'Mamadou Diallo', '514 555-0107', 'appel', 'ramassage', [['Layton', 1]], 'contactee', 26),
     mk('R4LB', 'Jessica Tremblay', '450 555-0163', 'texto', 'livraison', [['Miss Dior Eau de Parfum', 2]], 'confirmee', 48, { addr: '1200 boul. de Maisonneuve O, H3A 0A1' }),
@@ -94,6 +94,8 @@ const DM_SETTINGS_DEFAULT = {
   zone: 'Île de Montréal',
   pickup: 'Montréal, adresse exacte envoyée par message',
   delay: '24 h',            // délai pour contacter le client
+  langs: ['fr', 'en', 'ar'], // langues offertes sur le site
+  langDefault: 'fr',        // langue si le téléphone est dans une autre langue
   mlPerDecant: 10.5,        // ml utilisés par décant (10 ml + perte au transvasement)
   lowStock: 30              // alerte « à racheter » sous ce nombre de ml
 };

@@ -234,6 +234,40 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:50px;font-size:.88rem;z-index:70;transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center;visibility:hidden}
   .toast.on{transform:translate(-50%,0);visibility:visible}
 
+  /* Langues */
+  .nav-r{display:flex;align-items:center;gap:10px}
+  .langs{display:flex;border:1px solid var(--line);border-radius:50px;padding:3px;background:var(--paper)}
+  .langs[hidden]{display:none}
+  .langs button{border:0;background:none;min-width:34px;height:30px;padding:0 9px;border-radius:50px;font-size:.76rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .langs button[lang="ar"]{font-family:'Tajawal',var(--sans);font-size:.95rem;letter-spacing:0}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  /* Arabe : police arabe, sans espacement entre les lettres, page de droite à gauche */
+  html[lang="ar"]{--serif:'Amiri','Bodoni Moda',Georgia,serif;--sans:'Tajawal','Manrope',system-ui,sans-serif}
+  html[lang="ar"] body{line-height:1.75}
+  html[lang="ar"] em{font-style:normal}
+  html[lang="ar"] *{letter-spacing:0!important}
+  html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.35}
+  html[lang="ar"] .hero h1{font-size:clamp(2.6rem,5.6vw,4.8rem);font-weight:700}
+  html[lang="ar"] .head h2,html[lang="ar"] .faq-side h2{font-weight:700}
+  html[lang="ar"] .eyebrow{font-size:.85rem}
+  html[lang="ar"] .card .brand,html[lang="ar"] .logo,html[lang="ar"] .price,html[lang="ar"] .ref{direction:ltr}
+  html[lang="ar"] .logo{flex-direction:row}
+  html[lang="ar"] .done a{direction:ltr;unicode-bidi:isolate}
+  html[lang="ar"] .seal b{direction:ltr;unicode-bidi:isolate}
+  [dir="rtl"] .search svg{left:auto;right:16px}
+  [dir="rtl"] .search input{padding:13px 44px 13px 16px}
+  [dir="rtl"] select{padding:12px 16px 12px 38px;background-position:left 15px center}
+  [dir="rtl"] .badge{left:auto;right:12px}
+  [dir="rtl"] .count{margin-left:0;margin-right:auto}
+  [dir="rtl"] .stage .tag{right:auto;left:6%}
+  [dir="rtl"] .stage .seal{left:auto;right:6%}
+  [dir="rtl"] .how::before{right:auto;left:-120px}
+  [dir="rtl"] .drawer{right:auto;left:0;transform:translateX(-100%)}
+  [dir="rtl"] .drawer.on{transform:none;box-shadow:20px 0 50px rgba(0,0,0,.15)}
+  [dir="rtl"] .line .right{align-items:flex-start}
+  [dir="rtl"] .tot b{text-align:left}
+  [dir="rtl"] .brands-track{animation-name:marq-r}
+  @keyframes marq-r{to{transform:translateX(50%)}}
   @media (max-width:960px){
     .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .steps{grid-template-columns:1fr 1fr}
@@ -242,6 +276,12 @@
   }
   @media (max-width:760px){
     .links{display:none}
+    nav .container{gap:8px}
+    .cart-btn{padding:9px 12px}
+    .cart-btn .w{display:none}
+    .langs button{min-width:30px;height:28px;padding:0 6px}
+    nav .logo b{font-size:1.25rem;letter-spacing:.1em}
+    nav .logo span{font-size:.6rem;letter-spacing:.2em}
     .hero{padding:24px 0 44px}
     .hero .container{grid-template-columns:1fr;gap:26px}
     .stage{max-width:360px;order:-1;border-radius:22px}
@@ -268,31 +308,32 @@
 </head>
 <body>
 
-<div class="preview">Démo préparée par Givrik pour DecantMTL · parfums et prix d'exemple</div>
+<div class="preview" data-t="preview">Démo préparée par Givrik pour DecantMTL · parfums et prix d'exemple</div>
 <div class="topbar" id="topbar">Décants authentiques en 10 ml · Ramassage et livraison à Montréal</div>
 
 <nav>
   <div class="container">
     <a href="#" class="logo" aria-label="DecantMTL, accueil"><b>DECANT</b><span>MTL</span></a>
-    <div class="links"><a href="#parfums">Parfums</a><a href="#comment">Comment ça marche</a><a href="#faq">Questions</a></div>
-    <button class="cart-btn" id="cart-btn" aria-label="Ouvrir le panier">Panier <span class="n" id="cart-n">0</span></button>
+    <div class="links"><a href="#parfums" data-t="navParfums">Parfums</a><a href="#comment" data-t="navHow">Comment ça marche</a><a href="#faq" data-t="navFaq">Questions</a></div>
+    <div class="nav-r"><div class="langs" id="langs" role="group" data-ta="langLabel" aria-label="Langue"></div>
+    <button class="cart-btn" id="cart-btn" data-ta="cartOpen" aria-label="Ouvrir le panier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="w" data-t="cart">Panier</span> <span class="n" id="cart-n">0</span></button></div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="container">
     <div>
-      <span class="eyebrow">Décants de parfums · Montréal</span>
-      <h1>Le parfum<br>de luxe, <em>en&nbsp;10&nbsp;ml.</em></h1>
-      <p>Porte les grandes maisons au quotidien, sans payer le flacon complet. Choisis tes parfums, envoie ta commande, et on te contacte pour la remise à Montréal.</p>
+      <span class="eyebrow" data-t="eyebrow">Décants de parfums · Montréal</span>
+      <h1 data-th="h1">Le parfum<br>de luxe, <em>en&nbsp;10&nbsp;ml.</em></h1>
+      <p data-t="heroP">Porte les grandes maisons au quotidien, sans payer le flacon complet. Choisis tes parfums, envoie ta commande, et on te contacte pour la remise à Montréal.</p>
       <div class="cta">
-        <a href="#parfums" class="btn">Voir les parfums</a>
-        <a href="#comment" class="btn ghost">Comment ça marche</a>
+        <a href="#parfums" class="btn" data-t="seeAll">Voir les parfums</a>
+        <a href="#comment" class="btn ghost" data-t="navHow">Comment ça marche</a>
       </div>
       <div class="facts">
-        <div><b id="f-count">—</b><small>parfums disponibles</small></div>
-        <div><b id="f-from">—</b><small>le décant de 10 ml</small></div>
-        <div><b>Montréal</b><small>ramassage ou livraison</small></div>
+        <div><b id="f-count">—</b><small data-t="factCount">parfums disponibles</small></div>
+        <div><b id="f-from">—</b><small data-t="factFrom">le décant de 10 ml</small></div>
+        <div><b data-t="factCity">Montréal</b><small data-t="factMode">ramassage ou livraison</small></div>
       </div>
     </div>
     <div class="stage" id="stage" aria-hidden="true"></div>
@@ -303,28 +344,28 @@
 
 <div class="perks">
   <div class="container">
-    <div class="perk"><i>✦</i><div><b>Le vrai parfum, en 10 ml</b><span>Un vaporisateur facile à glisser dans ton sac, pour plusieurs semaines.</span></div></div>
-    <div class="perk"><i>$</i><div><b>Une fraction du prix</b><span>Les grandes maisons, à partir du prix d'un lunch.</span></div></div>
-    <div class="perk"><i>✓</i><div><b>100 % authentique</b><span>Transvasé à la main depuis des bouteilles originales.</span></div></div>
+    <div class="perk"><i>✦</i><div><b data-t="p1t">Le vrai parfum, en 10 ml</b><span data-t="p1">Un vaporisateur facile à glisser dans ton sac, pour plusieurs semaines.</span></div></div>
+    <div class="perk"><i>$</i><div><b data-t="p2t">Une fraction du prix</b><span data-t="p2">Les grandes maisons, à partir du prix d'un lunch.</span></div></div>
+    <div class="perk"><i>✓</i><div><b data-t="p3t">100 % authentique</b><span data-t="p3">Transvasé à la main depuis des bouteilles originales.</span></div></div>
   </div>
 </div>
 
 <section id="parfums">
   <div class="container">
     <div class="head">
-      <div><span class="eyebrow">Le catalogue</span><h2>Nos parfums</h2></div>
-      <p>Des parfums authentiques, transvasés à la main dans des vaporisateurs de 10 ml.</p>
+      <div><span class="eyebrow" data-t="catEyebrow">Le catalogue</span><h2 data-t="catH">Nos parfums</h2></div>
+      <p data-t="catP">Des parfums authentiques, transvasés à la main dans des vaporisateurs de 10 ml.</p>
     </div>
     <div class="tools">
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une marque, un parfum, une note…" aria-label="Chercher un parfum"></label>
-      <select id="f-fam" aria-label="Famille olfactive"><option value="">Toutes les familles</option></select>
-      <select id="f-sort" aria-label="Trier"><option value="pop">Les plus populaires</option><option value="new">Nouveautés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une marque, un parfum, une note…" aria-label="Chercher un parfum" data-tp="search" data-ta="searchAria"></label>
+      <select id="f-fam" aria-label="Famille olfactive" data-ta="famAria"></select>
+      <select id="f-sort" aria-label="Trier" data-ta="sortAria"><option value="pop" data-t="sPop">Les plus populaires</option><option value="new" data-t="sNew">Nouveautés</option><option value="asc" data-t="sAsc">Prix croissant</option><option value="desc" data-t="sDesc">Prix décroissant</option></select>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Pour qui">
-      <button class="chip" data-g="" aria-pressed="true">Tous</button>
-      <button class="chip" data-g="homme" aria-pressed="false">Homme</button>
-      <button class="chip" data-g="femme" aria-pressed="false">Femme</button>
-      <button class="chip" data-g="unisexe" aria-pressed="false">Unisexe</button>
+    <div class="chips" id="chips" role="group" aria-label="Pour qui" data-ta="forWho">
+      <button class="chip" data-g="" aria-pressed="true" data-t="gAll">Tous</button>
+      <button class="chip" data-g="homme" aria-pressed="false" data-t="homme">Homme</button>
+      <button class="chip" data-g="femme" aria-pressed="false" data-t="femme">Femme</button>
+      <button class="chip" data-g="unisexe" aria-pressed="false" data-t="unisexe">Unisexe</button>
       <span class="count" id="count"></span>
     </div>
     <div class="grid" id="grid"></div>
@@ -333,25 +374,25 @@
 
 <section id="comment" class="how">
   <div class="container">
-    <div class="head"><div><span class="eyebrow">Simple et sans paiement en ligne</span><h2>Comment ça marche</h2></div><p>Pas de paiement en ligne : on confirme tout avec toi avant la remise.</p></div>
+    <div class="head"><div><span class="eyebrow" data-t="howEyebrow">Simple et sans paiement en ligne</span><h2 data-t="howH">Comment ça marche</h2></div><p data-t="howP">Pas de paiement en ligne : on confirme tout avec toi avant la remise.</p></div>
     <div class="steps">
-      <div class="st"><span>1</span><h3>Choisis tes parfums</h3><p>Ajoute un ou plusieurs décants de 10 ml à ton panier.</p></div>
-      <div class="st"><span>2</span><h3>Envoie ta commande</h3><p>Ton nom, ton numéro, et ramassage ou livraison. C'est tout.</p></div>
-      <div class="st"><span>3</span><h3>On te contacte</h3><p id="how-delay">On te contacte rapidement pour confirmer ta commande et le paiement.</p></div>
-      <div class="st"><span>4</span><h3>Tu reçois tes parfums</h3><p id="how-get">Ramassage à Montréal ou livraison à ta porte.</p></div>
+      <div class="st"><span>1</span><h3 data-t="s1t">Choisis tes parfums</h3><p data-t="s1">Ajoute un ou plusieurs décants de 10 ml à ton panier.</p></div>
+      <div class="st"><span>2</span><h3 data-t="s2t">Envoie ta commande</h3><p data-t="s2">Ton nom, ton numéro, et ramassage ou livraison. C'est tout.</p></div>
+      <div class="st"><span>3</span><h3 data-t="s3t">On te contacte</h3><p id="how-delay">On te contacte rapidement pour confirmer ta commande et le paiement.</p></div>
+      <div class="st"><span>4</span><h3 data-t="s4t">Tu reçois tes parfums</h3><p id="how-get">Ramassage à Montréal ou livraison à ta porte.</p></div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="container faqwrap">
-    <div class="faq-side"><h2>Questions</h2><p>Une autre question ? On répond vite sur Instagram.</p><a class="btn gold" href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener">Écrire à @decantmtl_</a></div>
+    <div class="faq-side"><h2 data-t="faqH">Questions</h2><p data-t="faqP">Une autre question ? On répond vite sur Instagram.</p><a class="btn gold" href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" data-t="faqBtn">Écrire à @decantmtl_</a></div>
     <div class="faq">
-    <details><summary>C'est quoi, un décant ?</summary><p>Un décant, c'est une petite quantité d'un parfum authentique, transvasée de la bouteille d'origine dans un vaporisateur de 10 ml. Tu portes le vrai parfum, sans payer le grand format.</p></details>
-    <details><summary>Les parfums sont-ils authentiques ?</summary><p>Oui. Chaque décant vient d'une bouteille originale achetée chez un détaillant. DecantMTL n'est affilié à aucune des maisons de parfum présentées.</p></details>
-    <details><summary>Combien de temps dure un décant de 10 ml ?</summary><p>Environ une centaine de vaporisations, soit plusieurs semaines si tu le portes tous les jours. Parfait pour varier tes parfums sans acheter plusieurs flacons complets.</p></details>
-    <details><summary>Ramassage et livraison</summary><p id="faq-ship">Ramassage à Montréal, ou livraison à Montréal.</p></details>
-    <details><summary>Comment je paie ?</summary><p>Aucun paiement sur le site. Après ta commande, on te contacte pour la confirmer et s'entendre sur le paiement et la remise.</p></details>
+    <details><summary data-t="q1">C'est quoi, un décant ?</summary><p data-t="a1">Un décant, c'est une petite quantité d'un parfum authentique, transvasée de la bouteille d'origine dans un vaporisateur de 10 ml. Tu portes le vrai parfum, sans payer le grand format.</p></details>
+    <details><summary data-t="q2">Les parfums sont-ils authentiques ?</summary><p data-t="a2">Oui. Chaque décant vient d'une bouteille originale achetée chez un détaillant. DecantMTL n'est affilié à aucune des maisons de parfum présentées.</p></details>
+    <details><summary data-t="q3">Combien de temps dure un décant de 10 ml ?</summary><p data-t="a3">Environ une centaine de vaporisations, soit plusieurs semaines si tu le portes tous les jours. Parfait pour varier tes parfums sans acheter plusieurs flacons complets.</p></details>
+    <details><summary data-t="q4">Ramassage et livraison</summary><p id="faq-ship">Ramassage à Montréal, ou livraison à Montréal.</p></details>
+    <details><summary data-t="q5">Comment je paie ?</summary><p data-t="a5">Aucun paiement sur le site. Après ta commande, on te contacte pour la confirmer et s'entendre sur le paiement et la remise.</p></details>
     </div>
   </div>
 </section>
@@ -360,23 +401,24 @@
   <div class="container">
     <div>
       <a href="#" class="logo"><b>DECANT</b><span>MTL</span></a>
-      <p style="margin-top:10px;max-width:320px">Décants de 10 ml de parfums authentiques. Ramassage et livraison à Montréal.</p>
+      <p style="margin-top:10px;max-width:320px" data-t="footP">Décants de 10 ml de parfums authentiques. Ramassage et livraison à Montréal.</p>
     </div>
-    <div><h4>Nous suivre</h4><a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener">Instagram @decantmtl_</a></div>
-    <div><h4>Boutique</h4><p><a href="#parfums">Tous les parfums</a><br><a href="#faq">Questions</a><br><a href="admin.html">Espace équipe</a></p></div>
-    <div class="legal"><span>© <span id="year"></span> DecantMTL. Les noms de marques appartiennent à leurs propriétaires ; DecantMTL n'est affilié à aucune maison de parfum.</span><span>Site par <a href="https://givrik.com/" target="_blank" rel="noopener">Givrik</a></span></div>
+    <div><h4 data-t="follow">Nous suivre</h4><a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener">Instagram @decantmtl_</a></div>
+    <div><h4 data-t="shop">Boutique</h4><p><a href="#parfums" data-t="allP">Tous les parfums</a><br><a href="#faq" data-t="navFaq">Questions</a><br><a href="admin.html" data-t="team">Espace équipe</a></p></div>
+    <div class="legal"><span>© <span id="year"></span> DecantMTL. <span data-t="legal">Les noms de marques appartiennent à leurs propriétaires ; DecantMTL n'est affilié à aucune maison de parfum.</span></span><span><span data-t="siteBy">Site par</span> <a href="https://givrik.com/" target="_blank" rel="noopener">Givrik</a></span></div>
   </div>
 </footer>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
-  <div class="d-head"><h3 id="d-title">Ton panier</h3><button id="d-close" aria-label="Fermer le panier">✕</button></div>
+<aside class="drawer" id="drawer" aria-label="Panier" data-ta="cartAria" aria-hidden="true">
+  <div class="d-head"><h3 id="d-title">Ton panier</h3><button id="d-close" aria-label="Fermer le panier" data-ta="close">✕</button></div>
   <div class="d-body" id="d-body"></div>
   <div class="d-foot" id="d-foot"></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script>
   const el = id => document.getElementById(id);
   let perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, view = 'cart', lastOrder = null;
@@ -384,39 +426,55 @@
   const cart = { get(){ try { return JSON.parse(localStorage.getItem('dm-cart')) || {}; } catch(e){ return {}; } }, set(c){ localStorage.setItem('dm-cart', JSON.stringify(c)); } };
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   el('year').textContent = new Date().getFullYear();
+  dmLang = dmLangPick(null); dmApplyStatic();
 
   // Familles dans le menu
-  el('f-fam').insertAdjacentHTML('beforeend', Object.entries(FAMILLES).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join(''));
+  function renderFams(){ el('f-fam').innerHTML = `<option value="">${dmT('famAll')}</option>` + Object.keys(FAMILLES).map(k => `<option value="${k}">${dmFamL(k)}</option>`).join(''); el('f-fam').value = filt.fam; }
+
+  // ---------- Langue ----------
+  let langReady = false;
+  function renderLangs(){
+    const on = dmLangsOn(settings), box = el('langs');
+    box.hidden = on.length < 2;
+    box.innerHTML = on.map(k => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k === dmLang}" title="${DM_LANGS[k].label}">${DM_LANGS[k].short}</button>`).join('');
+  }
+  function setLang(l, save){
+    dmLang = l; if (save) dmLangSave(l);
+    dmApplyStatic(); renderLangs(); renderFams(); renderShip(); renderHero(); renderGrid(); renderCartCount();
+    if (el('drawer').classList.contains('on')) renderDrawer();
+  }
+  renderFams();
+  el('langs').onclick = e => { const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== dmLang) setLang(b.dataset.lang, true); };
 
   // ---------- Catalogue ----------
   function visible(){
     const q = norm(filt.q);
     let list = perfumes.filter(p => (!filt.g || p.genre === filt.g) && (!filt.fam || p.famille === filt.fam) &&
-      (!q || norm(`${p.brand} ${p.name} ${p.notes} ${FAMILLES[p.famille]?.label}`).includes(q)));
+      (!q || norm(`${p.brand} ${p.name} ${p.notes} ${dmNotesL(p.notes)} ${FAMILLES[p.famille]?.label} ${dmFamL(p.famille)}`).includes(q)));
     const s = filt.sort;
     list.sort((a, b) => s === 'asc' ? a.price - b.price : s === 'desc' ? b.price - a.price : s === 'new' ? (b.createdAt || 0) - (a.createdAt || 0) : (b.stock - a.stock) || (b.pop || 0) - (a.pop || 0));
     return list;
   }
   function cardActions(p){
     const c = cart.get(), n = c[p.id] || 0;
-    if (!p.stock) return `<button class="add" disabled>Rupture</button>`;
-    return n ? `<div class="stepper" aria-label="Quantité de ${dmEsc(p.name)}"><button data-dec="${p.id}" aria-label="Retirer un">−</button><span>${n}</span><button data-inc="${p.id}" aria-label="Ajouter un">+</button></div>`
-             : `<button class="add" data-inc="${p.id}">Ajouter</button>`;
+    if (!p.stock) return `<button class="add" disabled>${dmT('out')}</button>`;
+    return n ? `<div class="stepper" aria-label="${dmEsc(dmT('qtyOf', { x: p.name }))}"><button data-dec="${p.id}" aria-label="${dmT('minus1')}">−</button><span>${n}</span><button data-inc="${p.id}" aria-label="${dmT('plus1')}">+</button></div>`
+             : `<button class="add" data-inc="${p.id}">${dmT('add')}</button>`;
   }
   function renderGrid(){
     const list = visible();
-    el('count').textContent = `${list.length} parfum${list.length > 1 ? 's' : ''}`;
+    el('count').textContent = dmT(list.length === 1 ? 'count1' : 'countN', { n: list.length });
     el('grid').innerHTML = list.length ? list.map(p => `
       <article class="card" data-id="${p.id}">
-        <div class="img" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, 'g' + p.id)}${!p.stock ? '<span class="badge out">Rupture</span>' : p.nouveau ? '<span class="badge">Nouveau</span>' : ''}</div>
+        <div class="img" style="--tint:${(FAMILLES[p.famille] || FAMILLES.muse).tint}">${dmVisual(p, 'g' + p.id)}${!p.stock ? `<span class="badge out">${dmT('out')}</span>` : p.nouveau ? `<span class="badge">${dmT('isNew')}</span>` : ''}</div>
         <div class="body">
           <span class="brand">${dmEsc(p.brand)}</span>
           <h3>${dmEsc(p.name)}</h3>
-          <p class="notes">${dmEsc(p.notes)}</p>
-          <span class="fam"><i style="background:${(FAMILLES[p.famille] || FAMILLES.muse).tint}"></i>${(FAMILLES[p.famille] || FAMILLES.muse).label} · ${GENRES[p.genre] || ''}</span>
-          <div class="row"><span class="price">${dmMoney(p.price)}<small>10 ml</small></span><span class="act">${cardActions(p)}</span></div>
+          <p class="notes">${dmEsc(dmNotesL(p.notes))}</p>
+          <span class="fam"><i style="background:${(FAMILLES[p.famille] || FAMILLES.muse).tint}"></i>${dmFamL(p.famille)} · ${dmGenreL(p.genre)}</span>
+          <div class="row"><span class="price">${dmMoneyL(p.price)}<small>${dmT('ml')}</small></span><span class="act">${cardActions(p)}</span></div>
         </div>
-      </article>`).join('') : `<div class="empty">Aucun parfum ne correspond à ta recherche.<br><button class="back" id="reset">Tout afficher</button></div>`;
+      </article>`).join('') : `<div class="empty">${dmT('none')}<br><button class="back" id="reset">${dmT('showAll')}</button></div>`;
   }
   function refreshActions(){
     document.querySelectorAll('.card').forEach(c => { const p = perfumes.find(x => x.id === c.dataset.id); if (p) c.querySelector('.act').innerHTML = cardActions(p); });
@@ -424,20 +482,20 @@
   function renderHero(){
     const inStock = perfumes.filter(p => p.stock);
     el('f-count').textContent = inStock.length;
-    el('f-from').textContent = inStock.length ? 'dès ' + dmMoney(Math.min(...inStock.map(p => p.price))) : '—';
+    el('f-from').textContent = inStock.length ? dmT('from', { x: dmMoneyL(Math.min(...inStock.map(p => p.price))) }) : '—';
     const pick = [...perfumes].sort((a, b) => (b.pop || 0) - (a.pop || 0));
     const trio = [pick.find(p => p.famille === 'frais') || pick[2], pick[0], pick.find(p => p.famille === 'floral') || pick[1]].filter(Boolean);
     el('stage').innerHTML = trio.map((p, i) => dmVial(p, 'h' + i).replace('class="vial"', `class="vial v${i + 1}"`)).join('') +
-      '<div class="seal"><span><b>100 %</b>AUTHENTIQUE</span></div>' + (trio[1] ? `<div class="tag"><small>Le plus demandé</small><b>${dmEsc(trio[1].name)}</b></div>` : '');
+      `<div class="seal"><span><b>100 %</b>${dmT('seal')}</span></div>` + (trio[1] ? `<div class="tag"><small>${dmT('most')}</small><b>${dmEsc(trio[1].name)}</b></div>` : '');
     const brands = [...new Set(perfumes.map(p => p.brand))];
     el('brands').innerHTML = [...brands, ...brands].map(b => `<span>${dmEsc(b)}</span><span class="dot">✦</span>`).join('');
   }
   function renderShip(){
-    const fee = settings.deliveryFee ? `${dmMoney(settings.deliveryFee)}${settings.freeFrom ? `, gratuite dès ${dmMoney(settings.freeFrom)} d'achat` : ''}` : 'gratuite';
-    el('faq-ship').textContent = `Ramassage : ${settings.pickup}. Livraison (${settings.zone}) : ${fee}. Tu choisis en envoyant ta commande.`;
-    el('how-delay').textContent = `On te contacte d'ici ${settings.delay} pour confirmer ta commande et le paiement.`;
-    el('topbar').innerHTML = settings.freeFrom && settings.deliveryFee ? `Décants authentiques en 10 ml · <b>Livraison gratuite dès ${dmMoney(settings.freeFrom)}</b> à Montréal` : 'Décants authentiques en 10 ml · Ramassage et livraison à Montréal';
-    el('how-get').textContent = `Ramassage à Montréal, ou livraison à ta porte (${settings.zone}).`;
+    const fee = settings.deliveryFee ? (settings.freeFrom ? dmT('feeFrom', { x: dmMoneyL(settings.deliveryFee), y: dmMoneyL(settings.freeFrom) }) : dmMoneyL(settings.deliveryFee)) : dmT('feeFree');
+    el('faq-ship').textContent = dmT('a4', { p: dmSet('pickup', settings.pickup), z: dmSet('zone', settings.zone), fee });
+    el('how-delay').textContent = dmT('s3', { d: dmSet('delay', settings.delay) });
+    el('topbar').innerHTML = settings.freeFrom && settings.deliveryFee ? dmT('topFree', { x: dmMoneyL(settings.freeFrom) }) : dmT('top');
+    el('how-get').textContent = dmT('s4', { z: dmSet('zone', settings.zone) });
   }
 
   el('q').addEventListener('input', e => { filt.q = e.target.value; renderGrid(); });
@@ -456,7 +514,7 @@
     const c = cart.get(), n = Math.max(0, Math.min(9, (c[id] || 0) + d));
     if (n) c[id] = n; else delete c[id];
     cart.set(c); refreshActions(); renderCartCount(); if (el('drawer').classList.contains('on')) renderDrawer();
-    if (fromCard && d > 0 && n === 1) { const p = perfumes.find(x => x.id === id); toast(`${p.name} ajouté au panier`); const b = el('cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+    if (fromCard && d > 0 && n === 1) { const p = perfumes.find(x => x.id === id); toast(dmT('added', { x: p.name })); const b = el('cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   }
   const cartLines = () => Object.entries(cart.get()).map(([id, qty]) => ({ p: perfumes.find(x => x.id === id), id, qty })).filter(l => l.p);
   function totals(mode){
@@ -474,47 +532,48 @@
 
   function renderDrawer(){
     const body = el('d-body'), foot = el('d-foot');
-    if (view === 'done') { el('d-title').textContent = 'Merci !'; body.innerHTML = doneHTML(); foot.innerHTML = '<button class="btn" style="width:100%" id="d-ok">Continuer à magasiner</button>'; el('d-ok').onclick = closeDrawer; return; }
+    if (view === 'done') { el('d-title').textContent = dmT('thanks'); body.innerHTML = doneHTML(); foot.innerHTML = `<button class="btn" style="width:100%" id="d-ok">${dmT('keepShop')}</button>`; el('d-ok').onclick = closeDrawer; return; }
     const all = cartLines(), t = totals(view === 'checkout' ? (document.querySelector('input[name=mode]:checked') || {}).value : 'ramassage');
-    if (!all.length) { el('d-title').textContent = 'Ton panier'; body.innerHTML = `<div class="d-empty">${dmVial({ famille: 'muse', brand: '' }, 'e')}<p>Ton panier est vide.</p></div>`; foot.innerHTML = '<a href="#parfums" class="btn" style="width:100%" id="d-shop">Voir les parfums</a>'; el('d-shop').onclick = closeDrawer; return; }
+    if (!all.length) { el('d-title').textContent = dmT('yourCart'); body.innerHTML = `<div class="d-empty">${dmVial({ famille: 'muse', brand: '' }, 'e')}<p>${dmT('empty')}</p></div>`; foot.innerHTML = `<a href="#parfums" class="btn" style="width:100%" id="d-shop">${dmT('seeAll')}</a>`; el('d-shop').onclick = closeDrawer; return; }
     if (view === 'cart') {
-      el('d-title').textContent = 'Ton panier';
+      el('d-title').textContent = dmT('yourCart');
       body.innerHTML = all.map(l => `<div class="line"><div class="th" style="--tint:${(FAMILLES[l.p.famille] || FAMILLES.muse).tint}">${dmVisual(l.p, 'c' + l.id)}</div>
-        <div><span class="brand">${dmEsc(l.p.brand)}</span><b>${dmEsc(l.p.name)}</b><small style="color:var(--muted)">10 ml · ${dmMoney(l.p.price)}</small>${l.p.stock ? '' : '<div class="warn">Plus en stock : retiré de la commande</div>'}</div>
-        <div class="right"><div class="stepper"><button data-dec="${l.id}" aria-label="Retirer un">−</button><span>${l.qty}</span><button data-inc="${l.id}" aria-label="Ajouter un">+</button></div><b style="font-size:.95rem">${dmMoney(l.p.price * l.qty)}</b></div></div>`).join('');
-      foot.innerHTML = `<div class="tot"><span>Sous-total (${t.qty} décant${t.qty > 1 ? 's' : ''})</span><b class="big">${dmMoney(t.sub)}</b></div>
-        <button class="btn" style="width:100%" id="d-next" ${t.qty ? '' : 'disabled'}>Passer la commande</button>
-        <p class="hint">Aucun paiement maintenant : on te contacte pour confirmer.</p>`;
+        <div><span class="brand">${dmEsc(l.p.brand)}</span><b>${dmEsc(l.p.name)}</b><small style="color:var(--muted)">${dmT('ml')} · ${dmMoneyL(l.p.price)}</small>${l.p.stock ? '' : `<div class="warn">${dmT('gone')}</div>`}</div>
+        <div class="right"><div class="stepper"><button data-dec="${l.id}" aria-label="${dmT('minus1')}">−</button><span>${l.qty}</span><button data-inc="${l.id}" aria-label="${dmT('plus1')}">+</button></div><b style="font-size:.95rem">${dmMoneyL(l.p.price * l.qty)}</b></div></div>`).join('');
+      foot.innerHTML = `<div class="tot"><span>${dmT(t.qty === 1 ? 'subN1' : 'subNN', { n: t.qty })}</span><b class="big">${dmMoneyL(t.sub)}</b></div>
+        <button class="btn" style="width:100%" id="d-next" ${t.qty ? '' : 'disabled'}>${dmT('checkout')}</button>
+        <p class="hint">${dmT('payLater')}</p>`;
       el('d-next').onclick = () => { view = 'checkout'; renderDrawer(); el('d-body').scrollTop = 0; };
       return;
     }
     // Étape commande
-    el('d-title').textContent = 'Ta commande';
+    el('d-title').textContent = dmT('yourOrder');
     const keep = id => (document.getElementById(id) || {}).value || '';
     const prev = { name: keep('o-name'), phone: keep('o-phone'), email: keep('o-email'), insta: keep('o-insta'), addr: keep('o-addr'), note: keep('o-note'),
                    mode: (document.querySelector('input[name=mode]:checked') || {}).value || 'ramassage', contact: (document.querySelector('input[name=contact]:checked') || {}).value || 'texto' };
-    const feeTxt = settings.deliveryFee ? `${dmMoney(settings.deliveryFee)}${settings.freeFrom ? ` · gratuite dès ${dmMoney(settings.freeFrom)}` : ''}` : 'gratuite';
+    const feeTxt = settings.deliveryFee ? (settings.freeFrom ? dmT('feeShort', { x: dmMoneyL(settings.deliveryFee), y: dmMoneyL(settings.freeFrom) }) : dmMoneyL(settings.deliveryFee)) : dmT('feeFree');
+    const opt = `<small>${dmT('optional')}</small>`;
     body.innerHTML = `
-      <button class="back" id="d-back">← Modifier le panier</button>
-      <div class="field"><label for="o-name">Nom</label><input id="o-name" autocomplete="name" maxlength="60" value="${dmEsc(prev.name)}"></div>
-      <div class="field"><label for="o-phone">Cellulaire</label><input id="o-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="000 000-0000" value="${dmEsc(prev.phone)}"></div>
-      <div class="field"><label for="o-email">Courriel <small>(facultatif)</small></label><input id="o-email" type="email" autocomplete="email" value="${dmEsc(prev.email)}"></div>
-      <div class="field"><label for="o-insta">Instagram <small>(facultatif)</small></label><input id="o-insta" placeholder="@toncompte" maxlength="40" value="${dmEsc(prev.insta)}"></div>
-      <div class="field"><span class="legend" id="lg-contact">On te contacte par</span>
+      <button class="back" id="d-back">${dmT('back')}</button>
+      <div class="field"><label for="o-name">${dmT('name')}</label><input id="o-name" autocomplete="name" maxlength="60" value="${dmEsc(prev.name)}"></div>
+      <div class="field"><label for="o-phone">${dmT('phone')}</label><input id="o-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="000 000-0000" value="${dmEsc(prev.phone)}"></div>
+      <div class="field"><label for="o-email">${dmT('email')} ${opt}</label><input id="o-email" type="email" autocomplete="email" value="${dmEsc(prev.email)}"></div>
+      <div class="field"><label for="o-insta">${dmT('insta')} ${opt}</label><input id="o-insta" placeholder="${dmT('instaPh')}" maxlength="40" value="${dmEsc(prev.insta)}"></div>
+      <div class="field"><span class="legend" id="lg-contact">${dmT('contactBy')}</span>
         <div class="seg" role="radiogroup" aria-labelledby="lg-contact">
-          ${[['texto', 'Texto'], ['appel', 'Appel'], ['instagram', 'Instagram']].map(([v, l]) => `<input type="radio" name="contact" id="c-${v}" value="${v}" ${prev.contact === v ? 'checked' : ''}><label for="c-${v}">${l}</label>`).join('')}
+          ${['texto', 'appel', 'instagram'].map(v => [v, dmT(v)]).map(([v, l]) => `<input type="radio" name="contact" id="c-${v}" value="${v}" ${prev.contact === v ? 'checked' : ''}><label for="c-${v}">${l}</label>`).join('')}
         </div></div>
-      <div class="field"><span class="legend" id="lg-mode">Remise</span>
+      <div class="field"><span class="legend" id="lg-mode">${dmT('mode')}</span>
         <div class="seg" role="radiogroup" aria-labelledby="lg-mode">
-          <input type="radio" name="mode" id="m-pick" value="ramassage" ${prev.mode === 'ramassage' ? 'checked' : ''}><label for="m-pick">Ramassage<small>Gratuit · Montréal</small></label>
-          <input type="radio" name="mode" id="m-ship" value="livraison" ${prev.mode === 'livraison' ? 'checked' : ''}><label for="m-ship">Livraison<small>${feeTxt}</small></label>
+          <input type="radio" name="mode" id="m-pick" value="ramassage" ${prev.mode === 'ramassage' ? 'checked' : ''}><label for="m-pick">${dmT('pickup')}<small>${dmT('pickupSub')}</small></label>
+          <input type="radio" name="mode" id="m-ship" value="livraison" ${prev.mode === 'livraison' ? 'checked' : ''}><label for="m-ship">${dmT('delivery')}<small>${feeTxt}</small></label>
         </div></div>
-      <div class="field" id="addr-wrap" ${prev.mode === 'livraison' ? '' : 'hidden'}><label for="o-addr">Adresse de livraison <small>(${dmEsc(settings.zone)})</small></label><input id="o-addr" autocomplete="street-address" placeholder="Numéro, rue, appartement, code postal" value="${dmEsc(prev.addr)}"></div>
-      <div class="field"><label for="o-note">Note <small>(facultatif)</small></label><textarea id="o-note" maxlength="300" placeholder="Disponibilités, questions…">${dmEsc(prev.note)}</textarea></div>
+      <div class="field" id="addr-wrap" ${prev.mode === 'livraison' ? '' : 'hidden'}><label for="o-addr">${dmT('addr')} <small>(${dmEsc(dmSet('zone', settings.zone))})</small></label><input id="o-addr" autocomplete="street-address" placeholder="${dmT('addrPh')}" value="${dmEsc(prev.addr)}"></div>
+      <div class="field"><label for="o-note">${dmT('note')} ${opt}</label><textarea id="o-note" maxlength="300" placeholder="${dmT('notePh')}">${dmEsc(prev.note)}</textarea></div>
       <div class="form-err" id="o-err" role="alert"></div>`;
-    foot.innerHTML = `<div class="tot"><span>Sous-total</span><b>${dmMoney(t.sub)}</b><span>${prev.mode === 'livraison' ? 'Livraison' : 'Ramassage'}</span><b>${t.fee ? dmMoney(t.fee) : 'Gratuit'}</b><span style="color:var(--ink);font-weight:600">Total</span><b class="big">${dmMoney(t.total)}</b></div>
-      <button class="btn" style="width:100%" id="d-send">Envoyer ma commande</button>
-      <p class="hint">Rien à payer maintenant. On te contacte d'ici ${dmEsc(settings.delay)}.</p>`;
+    foot.innerHTML = `<div class="tot"><span>${dmT('sub')}</span><b>${dmMoneyL(t.sub)}</b><span>${prev.mode === 'livraison' ? dmT('delivery') : dmT('pickup')}</span><b>${t.fee ? dmMoneyL(t.fee) : dmT('free')}</b><span style="color:var(--ink);font-weight:600">${dmT('total')}</span><b class="big">${dmMoneyL(t.total)}</b></div>
+      <button class="btn" style="width:100%" id="d-send">${dmT('send')}</button>
+      <p class="hint">${dmEsc(dmT('nothingNow', { d: dmSet('delay', settings.delay) }))}</p>`;
     el('o-phone').addEventListener('input', dmFmtPhone);
     el('d-back').onclick = () => { view = 'cart'; renderDrawer(); };
     body.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => renderDrawer());
@@ -530,40 +589,45 @@
     const mode = document.querySelector('input[name=mode]:checked').value, contact = document.querySelector('input[name=contact]:checked').value;
     const name = v('o-name'), phone = v('o-phone'), addr = mode === 'livraison' ? v('o-addr') : '';
     const bad = [];
-    el('o-name').classList.toggle('err', !name); if (!name) bad.push('ton nom');
-    const okPhone = phone.replace(/\D/g, '').length === 10; el('o-phone').classList.toggle('err', !okPhone); if (!okPhone) bad.push('un numéro de cellulaire à 10 chiffres');
-    if (mode === 'livraison') { el('o-addr').classList.toggle('err', addr.length < 6); if (addr.length < 6) bad.push('ton adresse de livraison'); }
-    if (contact === 'instagram' && !v('o-insta')) { el('o-insta').classList.add('err'); bad.push('ton Instagram'); }
+    el('o-name').classList.toggle('err', !name); if (!name) bad.push(dmT('mName'));
+    const okPhone = phone.replace(/\D/g, '').length === 10; el('o-phone').classList.toggle('err', !okPhone); if (!okPhone) bad.push(dmT('mPhone'));
+    if (mode === 'livraison') { el('o-addr').classList.toggle('err', addr.length < 6); if (addr.length < 6) bad.push(dmT('mAddr')); }
+    if (contact === 'instagram' && !v('o-insta')) { el('o-insta').classList.add('err'); bad.push(dmT('mInsta')); }
     const t = totals(mode);
-    if (!t.qty) bad.push('au moins un parfum en stock');
-    if (bad.length) { err.textContent = 'Il manque ' + bad.join(', ') + '.'; err.style.display = 'block'; return; }
-    const btn = el('d-send'); btn.disabled = true; btn.textContent = 'Envoi…';
+    if (!t.qty) bad.push(dmT('mItem'));
+    if (bad.length) { err.textContent = dmT('missing', { x: bad.join(dmT('sep')) }); err.style.display = 'block'; return; }
+    const btn = el('d-send'); btn.disabled = true; btn.textContent = dmT('sending');
     const ref = 'DM-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const order = { ref, name: name.slice(0, 60), phone, email: v('o-email').slice(0, 80), insta: v('o-insta').slice(0, 40), contact, mode, address: addr.slice(0, 160), note: v('o-note').slice(0, 300),
+    const order = { ref, name: name.slice(0, 60), phone, email: v('o-email').slice(0, 80), insta: v('o-insta').slice(0, 40), contact, mode, address: addr.slice(0, 160), note: v('o-note').slice(0, 300), lang: dmLang,
       items: t.lines.map(l => ({ id: l.id, brand: l.p.brand, name: l.p.name, price: l.p.price, qty: l.qty })), subtotal: t.sub, deliveryFee: t.fee, total: t.total };
     try {
       await DB.placeOrder(order);
       lastOrder = order; cart.set({}); renderCartCount(); refreshActions(); view = 'done'; renderDrawer(); el('d-body').scrollTop = 0;
     } catch (ex) {
-      console.error(ex); err.textContent = "La commande n'a pas pu être envoyée. Vérifie ta connexion et réessaie."; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Envoyer ma commande';
+      console.error(ex); err.textContent = dmT('fail'); err.style.display = 'block'; btn.disabled = false; btn.textContent = dmT('send');
     }
   }
   function doneHTML(){
     const o = lastOrder;
-    const how = { texto: 'par texto', appel: 'par téléphone', instagram: 'sur Instagram' }[o.contact];
-    return `<div class="done"><div class="ok">✓</div><h3>Commande envoyée</h3><div class="ref">#${o.ref}</div>
-      <p>On te contacte ${how} d'ici ${dmEsc(settings.delay)} pour confirmer ta commande, le paiement et la ${o.mode === 'livraison' ? 'livraison' : 'date de ramassage'}.</p>
-      <div class="recap">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
-        ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}
-        <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600"><span>Total</span><span>${dmMoney(o.total)}</span></div></div>
-      <p>Une question ? Écris-nous sur Instagram <a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" style="text-decoration:underline">@decantmtl_</a>.</p></div>`;
+    const how = dmT({ texto: 'byTexto', appel: 'byAppel', instagram: 'byInstagram' }[o.contact]);
+    return `<div class="done"><div class="ok">✓</div><h3>${dmT('sent')}</h3><div class="ref">#${o.ref}</div>
+      <p>${dmEsc(dmT('doneP', { how, d: dmSet('delay', settings.delay), what: dmT(o.mode === 'livraison' ? 'whatShip' : 'whatPick') }))}</p>
+      <div class="recap">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.name)}</span><span>${dmMoneyL(i.price * i.qty)}</span></div>`).join('')}
+        ${o.deliveryFee ? `<div><span>${dmT('delivery')}</span><span>${dmMoneyL(o.deliveryFee)}</span></div>` : ''}
+        <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600"><span>${dmT('total')}</span><span>${dmMoneyL(o.total)}</span></div></div>
+      <p>${dmT('ask')} <a href="https://www.instagram.com/decantmtl_/" target="_blank" rel="noopener" style="text-decoration:underline">@decantmtl_</a>.</p></div>`;
   }
 
   function toast(t){ const x = el('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 2200); }
 
   // ---------- Données en direct ----------
   DB.watchPerfumes(list => { perfumes = list; renderHero(); renderGrid(); renderCartCount(); if (el('drawer').classList.contains('on') && view !== 'done') renderDrawer(); });
-  DB.watchSettings(s => { settings = s; renderShip(); if (el('drawer').classList.contains('on') && view === 'checkout') renderDrawer(); });
+  DB.watchSettings(s => {
+    settings = s;
+    const want = dmLangsOn(s).includes(dmLang) && langReady ? dmLang : dmLangPick(s);
+    if (!langReady || want !== dmLang) { langReady = true; setLang(want); return; }
+    renderLangs(); renderShip(); if (el('drawer').classList.contains('on') && view === 'checkout') renderDrawer();
+  });
 </script>
 </body>
 </html>
