@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="marine">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DecantMTL — Parfums de luxe en décants de 10 ml · Montréal</title>
 <meta name="description" content="DecantMTL : décants de 10 ml de parfums authentiques (Dior, Chanel, Creed, Tom Ford…). Commande en ligne, ramassage ou livraison à Montréal.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#6d1f33">
+<meta name="theme-color" content="#0f1b2d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DecantMTL">
 <meta property="og:title" content="DecantMTL — Parfums de luxe en décants de 10 ml">
@@ -14,7 +14,6 @@
 <meta property="og:image" content="https://givrik.com/decantmtl/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>(function(){try{var t=new URLSearchParams(location.search).get("theme");if(/^(studio|marine|sable)$/.test(t||""))document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -342,7 +341,7 @@
     footer .container{grid-template-columns:1fr}
     section{padding:60px 0}
   }
-  /* ===== Palettes proposées (html[data-theme]) ===== */
+  /* ===== Palette Marine : blanc, bleu nuit, or champagne ===== */
   html[data-theme]{--topfg:#fff}
   html[data-theme] .topbar{background:var(--topbg);color:var(--topfg)}
   html[data-theme] nav{background:var(--navbg)}
@@ -361,29 +360,16 @@
   html[data-theme] .card .img{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.8),rgba(255,255,255,0) 62%),linear-gradient(var(--tintveil),var(--tintveil)),var(--tint,#eee)}
   html[data-theme] .card:hover{box-shadow:0 22px 40px -24px rgba(15,20,30,.28)}
   /* Titres en sans-serif moderne */
-  html[data-theme="studio"],html[data-theme="marine"]{--serif:'Manrope','Tajawal',system-ui,sans-serif}
-  html[data-theme="studio"] h1,html[data-theme="studio"] h2,html[data-theme="studio"] h3,
+  html[data-theme="marine"]{--serif:'Manrope','Tajawal',system-ui,sans-serif}
   html[data-theme="marine"] h1,html[data-theme="marine"] h2,html[data-theme="marine"] h3{font-weight:700;letter-spacing:-.035em}
-  html[data-theme="studio"] .hero h1,html[data-theme="marine"] .hero h1{font-weight:800;letter-spacing:-.045em;line-height:1.04}
-  html[data-theme="studio"] .hero h1 em{color:#8d8d88}
+  html[data-theme="marine"] .hero h1{font-weight:800;letter-spacing:-.045em;line-height:1.04}
   html[data-theme] .stage{box-shadow:0 30px 60px -36px rgba(15,20,30,.4)}
-  html[data-theme="studio"] .hero h1 em,html[data-theme="marine"] .hero h1 em{font-style:normal}
-  html[data-theme="studio"] .logo b,html[data-theme="marine"] .logo b{font-weight:800;letter-spacing:.2em;font-size:1.35rem}
-  html[data-theme="studio"] .st span,html[data-theme="marine"] .st span{font-style:normal;font-weight:700;font-size:1.1rem}
-  html[data-theme="studio"] .faq summary,html[data-theme="marine"] .faq summary{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
-  html[data-theme="studio"] .card .price,html[data-theme="marine"] .card .price{font-weight:700;font-size:1.2rem}
-  html[data-theme="studio"] .facts b,html[data-theme="marine"] .facts b{font-weight:700;letter-spacing:-.02em}
-
-  /* A · Studio : blanc pur, noir, touche champagne */
-  html[data-theme="studio"]{
-    --bg:#ffffff; --paper:#ffffff; --soft:#f5f5f3; --soft2:#ebebe8; --ink:#111111; --ink2:#222; --muted:#6b6b6b; --line:#e6e6e3;
-    --wine:#111111; --wine-d:#000; --wine-l:#f2f2f0; --gold:#e8e1d3; --gold-d:#6b5d43; --gold-l:#f4f0e8;
-    --topbg:#111; --navbg:rgba(255,255,255,.92); --stage:radial-gradient(circle at 50% 36%,#ffffff 0%,#f3f3f1 45%,#e2e2de 100%);
-    --glow:rgba(255,255,255,.9); --sealc:#8a8a86; --dark:#111111; --darkfg:#ededeb; --darkmuted:#8a8a86; --howglow:rgba(255,255,255,.07); --tintveil:rgba(255,255,255,.5)}
-  html[data-theme="studio"] .stage{box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
-  html[data-theme="studio"] .stage .seal{color:#555;border-color:#bdbdb8}
-  html[data-theme="studio"] .faq-side{background:#111}
-  html[data-theme="studio"] .badge{background:#111;color:#fff}
+  html[data-theme="marine"] .hero h1 em{font-style:normal}
+  html[data-theme="marine"] .logo b{font-weight:800;letter-spacing:.2em;font-size:1.35rem}
+  html[data-theme="marine"] .st span{font-style:normal;font-weight:700;font-size:1.1rem}
+  html[data-theme="marine"] .faq summary{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
+  html[data-theme="marine"] .card .price{font-weight:700;font-size:1.2rem}
+  html[data-theme="marine"] .facts b{font-weight:700;letter-spacing:-.02em}
 
   /* B · Marine : blanc, bleu nuit, or champagne */
   html[data-theme="marine"]{
@@ -392,14 +378,6 @@
     --topbg:#0f1b2d; --navbg:rgba(247,248,250,.92); --stage:radial-gradient(circle at 50% 36%,#2c4d7c 0%,#1d3a63 40%,#12284a 72%,#0a1628 100%);
     --glow:rgba(200,169,106,.35); --sealc:#d9c08c; --dark:#0f1b2d; --darkfg:#e6ebf2; --darkmuted:#8592a6; --howglow:rgba(44,77,124,.75); --tintveil:rgba(255,255,255,.35)}
 
-  /* C · Sable : blanc chaud, noir, vert profond, titres à empattements */
-  html[data-theme="sable"]{
-    --bg:#faf8f5; --paper:#ffffff; --soft:#f1ede6; --soft2:#e7e1d7; --ink:#141414; --ink2:#262626; --muted:#6e6a63; --line:#e8e3da;
-    --wine:#2e4a3e; --wine-d:#1f352c; --wine-l:#e6eee9; --gold:#d8c7a3; --gold-d:#7a6640; --gold-l:#f3ede0;
-    --topbg:#2e4a3e; --navbg:rgba(250,248,245,.92); --stage:radial-gradient(circle at 50% 36%,#fdfcf9 0%,#efeae1 50%,#dfd7c9 100%);
-    --glow:rgba(255,255,255,.85); --sealc:#7a6640; --dark:#161616; --darkfg:#ece8e1; --darkmuted:#8d877d; --howglow:rgba(46,74,62,.7); --tintveil:rgba(255,255,255,.45)}
-  html[data-theme="sable"] .stage{box-shadow:0 30px 60px -40px rgba(60,50,30,.4)}
-  html[data-theme="sable"] h1,html[data-theme="sable"] h2,html[data-theme="sable"] h3{font-weight:400}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
