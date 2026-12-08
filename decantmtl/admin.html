@@ -823,9 +823,9 @@
   const openO = new Set();
   function orderHTML(o){
     const tel = o.phone.replace(/\D/g, ''), how = { texto: 'Texto', appel: 'Appel', instagram: 'Instagram', whatsapp: 'WhatsApp' }[o.contact], nItems = o.items.reduce((s, i) => s + i.qty, 0);
-    const sms = `sms:+1${tel}?&body=${encodeURIComponent(`Salut ${o.name.split(' ')[0]} ! C'est DecantMTL pour ta commande #${o.ref} (${dmMoney(o.total)}).`)}`;
+    const sms = `sms:+1${tel}?&body=${encodeURIComponent(`Bonjour ${o.name.split(' ')[0]}, ici DecantMTL au sujet de votre commande #${o.ref} (${dmMoney(o.total)}).`)}`;
     const idx = FLOW.indexOf(o.status), nx = NEXT[o.status];
-    const contactBtns = `<a class="btn ghost sm" href="${sms}">${ic('chat')}Texto</a><a class="btn ghost sm" href="tel:+1${tel}">${ic('phone')}Appeler</a>${o.contact === 'whatsapp' ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/1${tel}?text=${encodeURIComponent(`Salut ${o.name.split(' ')[0]} ! C'est DecantMTL pour ta commande #${o.ref}.`)}">${ic('chat')}WhatsApp</a>` : ''}${o.insta ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(o.insta.replace(/^@/, ''))}">${ic('ig')}Instagram</a>` : ''}`;
+    const contactBtns = `<a class="btn ghost sm" href="${sms}">${ic('chat')}Texto</a><a class="btn ghost sm" href="tel:+1${tel}">${ic('phone')}Appeler</a>${o.contact === 'whatsapp' ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/1${tel}?text=${encodeURIComponent(`Bonjour ${o.name.split(' ')[0]}, ici DecantMTL au sujet de votre commande #${o.ref}.`)}">${ic('chat')}WhatsApp</a>` : ''}${o.insta ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(o.insta.replace(/^@/, ''))}">${ic('ig')}Instagram</a>` : ''}`;
     return `<details class="order${flashIds.includes(o.id) ? ' flash' : ''}" data-oid="${o.id}"${openO.has(o.id) ? ' open' : ''}>
       <summary class="o-head">
         <span class="av" style="--c:${colorOf(o.name)}">${dmEsc(initials(o.name))}</span>
