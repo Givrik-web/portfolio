@@ -244,15 +244,12 @@
   .t-commande i{background:var(--wine)}.t-vente i{background:var(--ok)}.t-achat i{background:var(--blue)}.t-depense i{background:var(--err)}.t-statut i{background:var(--ink)}.t-prix i,.t-parfum i{background:var(--gold)}
 
   /* ---------- Réglages ---------- */
-  .settings{display:grid;gap:14px;max-width:680px}
-  .settings .card{display:grid;gap:14px}
-  .settings .card h3{margin:0}
   .langs-pick{display:flex;gap:10px;flex-wrap:wrap}
   .langs-pick label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;background:var(--paper)}
   .langs-pick input{width:18px;height:18px;accent-color:var(--wine)}
   .o-lang b{color:var(--wine)}
   .promos{display:grid;gap:8px;margin:10px 0}
-  .promo{display:grid;grid-template-columns:minmax(0,1.4fr) 76px 64px auto auto;gap:8px;align-items:center}
+  .promo{display:grid;grid-template-columns:minmax(0,1.4fr) 76px 64px 52px 40px;gap:8px;align-items:center}
   .promo input[data-k="code"]{font-weight:800;letter-spacing:.04em;text-transform:uppercase}
   .promo .toggle{font-size:.8rem;gap:6px}
   .promo-head{font-size:.85rem}
@@ -263,7 +260,27 @@
   .seasons label:has(input:checked){background:var(--wine-l);border-color:var(--wine);color:var(--wine)}
   .seasons label:has(input:focus-visible){outline:2px solid var(--wine);outline-offset:2px}
   .xl-btn{margin-left:auto}
+  .settings{display:grid;gap:0;max-width:960px;padding-bottom:80px}
+  .set{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .set:first-child{padding-top:4px}
+  .set:last-of-type{border-bottom:0}
+  .set-h h3{font-size:1rem;margin:2px 0 6px}
+  .set-h p{color:var(--muted);font-size:.84rem;line-height:1.45}
+  .set-b{display:grid;gap:14px;padding:20px}
   .settings .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .settings .hint{color:var(--muted);font-size:.8rem;margin-top:-6px}
+  .settings .sep{height:1px;background:var(--line);margin:4px -20px}
+  .pre-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .pre-in:focus-within{border-color:var(--wine)}
+  .pre-in input{border:0;border-radius:0;min-width:0}
+  .pre-in input:focus{outline:none}
+  .pre-in i{font-style:normal;color:var(--muted);font-weight:600;padding:0 0 0 12px}
+  .pre-in.suf i{padding:0 12px 0 0}
+  .promo-cols{display:grid;grid-template-columns:minmax(0,1.4fr) 76px 64px 52px 40px;gap:8px;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:-8px}
+  .savebar{position:sticky;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 12px 30px rgba(0,0,0,.2);margin-top:12px;z-index:5}
+  .savebar span{flex:1;font-weight:700;font-size:.88rem}
+  .savebar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+  .savebar[hidden]{display:none}
 
   /* ---------- Fenêtres ---------- */
   .modal{position:fixed;inset:0;background:rgba(22,17,14,.5);z-index:50;display:grid;place-items:center;padding:16px}
@@ -345,8 +362,14 @@
     .sheet-actions .wine{flex:1}
     .settings{max-width:100%}
     .settings .card,.settings label{min-width:0}
-    .promo{grid-template-columns:72px 64px minmax(0,1fr) auto;border:1px solid var(--line);border-radius:12px;padding:8px}
+    .set{grid-template-columns:1fr;gap:10px;padding:18px 0}
+    .set-b{padding:16px}
+    .settings .sep{margin:4px -16px}
+    .promo-cols{display:none}
+    .promo{grid-template-columns:minmax(0,1fr) 64px 58px 44px 36px}
     .promo input[data-k="code"]{grid-column:1/-1}
+    .savebar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0;z-index:40}
+    .settings{padding-bottom:70px}
   }
   @media (max-width:820px){
     .login{grid-template-columns:1fr}
@@ -430,16 +453,16 @@
   <div class="login-art">
     <a class="logo" href="index.html" style="color:#fff"><b>DECANT</b><span>MTL</span></a>
     <div>
-      <h2>Ta boutique, simple à gérer.</h2>
-      <ul><li>Les commandes du site arrivent en direct</li><li>Prix et stock modifiables en un geste</li><li>Ventes, dépenses et profit calculés pour toi</li></ul>
+      <h2>Espace de gestion DecantMTL</h2>
+      <ul><li>Commandes du site en temps réel</li><li>Catalogue, prix et stock</li><li>Ventes, dépenses et bénéfices</li></ul>
     </div>
     <small style="opacity:.7">Espace réservé à l'équipe DecantMTL</small>
   </div>
   <div class="login-box">
     <form id="login-form">
       <h1>Connexion</h1>
-      <p class="muted">Entre ton courriel et ton mot de passe d'équipe.</p>
-      <div class="demo" id="demo-note" hidden>Version de démo : n'importe quel courriel et mot de passe fonctionnent.</div>
+      <p class="muted">Connectez-vous avec votre compte d'équipe.</p>
+      <div class="demo" id="demo-note" hidden>Version de démonstration : tout courriel et mot de passe sont acceptés.</div>
       <input type="email" id="email" placeholder="Courriel" required autocomplete="username">
       <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
       <div class="err" id="login-err"></div>
@@ -510,54 +533,72 @@
 
       <section class="panel" id="p-settings" hidden>
         <form class="settings" id="settings">
-          <div class="card">
-            <h3>Livraison et ramassage</h3>
-            <div class="two">
-              <label>Frais de livraison ($)<input type="number" id="st-fee" min="0" step="0.5"></label>
-              <label>Livraison gratuite dès ($)<input type="number" id="st-free" min="0" step="1"></label>
+          <section class="set">
+            <div class="set-h"><h3>Coordonnées</h3><p>Moyens de contact affichés sur le site. Les champs vides ne sont pas affichés.</p></div>
+            <div class="card set-b">
+              <label>Compte Instagram<span class="pre-in"><i>@</i><input id="st-ig" maxlength="40" placeholder="decantmtl_"></span></label>
+              <div class="two">
+                <label>Téléphone<input id="st-phone" type="tel" inputmode="tel" placeholder="514 555-0000"></label>
+                <label>WhatsApp<input id="st-wa" type="tel" inputmode="tel" placeholder="514 555-0000"></label>
+              </div>
+              <p class="hint">Un numéro WhatsApp ajoute un bouton de contact WhatsApp sur le site.</p>
             </div>
-            <p class="muted">Mets 0 dans « gratuite dès » pour ne jamais offrir la livraison.</p>
-            <label>Zone de livraison<input id="st-zone" maxlength="60"></label>
-            <label>Ramassage (affiché sur le site)<input id="st-pick" maxlength="100"></label>
-            <label>Délai pour contacter le client<input id="st-delay" maxlength="20" placeholder="24 h"></label>
-          </div>
-          <div class="card">
-            <h3>Ta boutique</h3>
-            <p class="muted">Ces infos s'affichent sur le site. Laisse vide ce que tu ne veux pas montrer.</p>
-            <div class="two">
-              <label>Instagram<input id="st-ig" maxlength="40" placeholder="decantmtl_"></label>
-              <label>Téléphone (appel ou texto)<input id="st-phone" type="tel" inputmode="tel" placeholder="514 555-0000"></label>
+          </section>
+          <section class="set">
+            <div class="set-h"><h3>Site</h3><p>Bandeau d'annonce et langues proposées aux clients.</p></div>
+            <div class="card set-b">
+              <label>Bandeau d'annonce<input id="st-ann" maxlength="90" placeholder="Ex. : Nouveautés d'hiver disponibles ✦"></label>
+              <p class="hint">Laisser vide pour afficher le message de livraison par défaut.</p>
+              <div class="sep"></div>
+              <span class="lbl">Langues du site</span>
+              <div class="langs-pick" id="st-langs">
+                <label><input type="checkbox" value="fr"> Français</label>
+                <label><input type="checkbox" value="en"> English</label>
+                <label><input type="checkbox" value="ar"> العربية</label>
+              </div>
+              <p class="hint">Le site s'affiche dans la langue du téléphone du client, ou en français si cette langue n'est pas proposée.</p>
             </div>
-            <label>WhatsApp <small>(un bouton WhatsApp apparaît sur le site)</small><input id="st-wa" type="tel" inputmode="tel" placeholder="514 555-0000"></label>
-            <label>Message en haut du site <small>(vide = message automatique sur la livraison)</small><input id="st-ann" maxlength="90" placeholder="Ex. : Nouveaux parfums d'hiver cette semaine ✦"></label>
-          </div>
-          <div class="card">
-            <h3>Commandes et codes promo</h3>
-            <label>Commande minimum ($) <small>(0 = pas de minimum)</small><input type="number" id="st-min" min="0" step="1"></label>
-            <div>
-              <div class="promo-head"><b>Codes promo</b><span class="muted" style="font-weight:500;font-size:.8rem"> · le client le tape dans son panier</span></div>
+          </section>
+          <section class="set">
+            <div class="set-h"><h3>Livraison et ramassage</h3><p>Frais, zone desservie et délai de prise de contact.</p></div>
+            <div class="card set-b">
+              <div class="two">
+                <label>Frais de livraison<span class="pre-in suf"><input type="number" id="st-fee" min="0" step="0.5"><i>$</i></span></label>
+                <label>Livraison gratuite à partir de<span class="pre-in suf"><input type="number" id="st-free" min="0" step="1"><i>$</i></span></label>
+              </div>
+              <p class="hint">Indiquer 0 pour ne jamais offrir la livraison.</p>
+              <label>Zone de livraison<input id="st-zone" maxlength="60"></label>
+              <label>Lieu de ramassage<input id="st-pick" maxlength="100"></label>
+              <label>Délai de prise de contact<input id="st-delay" maxlength="20" placeholder="24 h"></label>
+            </div>
+          </section>
+          <section class="set">
+            <div class="set-h"><h3>Commandes et réductions</h3><p>Montant minimum et codes promo utilisables dans le panier.</p></div>
+            <div class="card set-b">
+              <label>Commande minimum<span class="pre-in suf"><input type="number" id="st-min" min="0" step="1"><i>$</i></span></label>
+              <p class="hint">Indiquer 0 pour ne fixer aucun minimum.</p>
+              <div class="sep"></div>
+              <span class="lbl">Codes promo</span>
+              <div class="promo-cols" aria-hidden="true"><span>Code</span><span>Valeur</span><span>Type</span><span>Actif</span><span></span></div>
               <div id="st-promos" class="promos"></div>
-              <button type="button" class="btn ghost sm" id="st-promo-add">+ Ajouter un code</button>
+              <button type="button" class="btn ghost sm" id="st-promo-add" style="justify-self:start">+ Ajouter un code</button>
             </div>
-          </div>
-          <div class="card">
-            <h3>Langues du site</h3>
-            <p class="muted">Le site s'ouvre tout seul dans la langue du téléphone de chaque client (en français si sa langue n'est pas cochée). Il peut aussi changer avec le bouton FR / EN / ع en haut du site.</p>
-            <div class="langs-pick" id="st-langs">
-              <label><input type="checkbox" value="fr"> Français</label>
-              <label><input type="checkbox" value="en"> English</label>
-              <label><input type="checkbox" value="ar"> العربية (arabe)</label>
+          </section>
+          <section class="set">
+            <div class="set-h"><h3>Stock</h3><p>Paramètres utilisés pour calculer les niveaux de stock.</p></div>
+            <div class="card set-b">
+              <div class="two">
+                <label>Volume utilisé par décant<span class="pre-in suf"><input type="number" id="st-ml" min="5" max="20" step="0.5"><i>ml</i></span></label>
+                <label>Seuil de réapprovisionnement<span class="pre-in suf"><input type="number" id="st-low" min="0" step="5"><i>ml</i></span></label>
+              </div>
+              <p class="hint">10,5 ml par défaut pour un décant de 10 ml, perte au transvasement comprise.</p>
             </div>
-          </div>
-          <div class="card">
-            <h3>Calculs du stock</h3>
-            <div class="two">
-              <label>ml utilisés par décant<input type="number" id="st-ml" min="5" max="20" step="0.5"></label>
-              <label>Alerte « à racheter » sous (ml)<input type="number" id="st-low" min="0" step="5"></label>
-            </div>
-            <p class="muted">Un décant de 10 ml prend un peu plus que 10 ml avec la perte au transvasement : 10,5 ml par défaut.</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wine" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="logout2">Se déconnecter</button></div>
+          </section>
+          <section class="set">
+            <div class="set-h"><h3>Compte</h3><p>Session de l'équipe sur cet appareil.</p></div>
+            <div class="card set-b"><button class="btn ghost" type="button" id="logout2" style="justify-self:start">Se déconnecter</button></div>
+          </section>
+          <div class="savebar" id="savebar" hidden><span>Modifications non enregistrées</span><button class="btn ghost sm" type="button" id="st-discard">Annuler</button><button class="btn wine sm" type="submit">Enregistrer</button></div>
         </form>
       </section>
     </main>
@@ -571,7 +612,7 @@
       <label>Marque<input id="pf-brand" required maxlength="40" placeholder="Dior"></label>
       <label>Nom du parfum<input id="pf-name" required maxlength="60" placeholder="Sauvage Eau de Parfum"></label>
       <label>Prix du décant de 10 ml ($)<input id="pf-price" type="number" required min="1" step="0.5" placeholder="25"></label>
-      <label>Ton gain sur un décant ($) <small>(ce que tu gagnes)</small><input id="pf-gain" type="number" min="0" step="0.5" placeholder="12"></label>
+      <label>Bénéfice par décant ($) <small>(facultatif, calculé à partir des achats si vide)</small><input id="pf-gain" type="number" min="0" step="0.5" placeholder="12"></label>
       <label>Pour qui<select id="pf-genre"><option value="homme">Homme</option><option value="femme">Femme</option><option value="unisexe">Unisexe</option></select></label>
       <label>Famille<select id="pf-fam"></select></label>
       <label>Popularité (1 à 10)<input id="pf-pop" type="number" min="1" max="10" value="5"></label>
@@ -580,12 +621,12 @@
         <label class="toggle"><input type="checkbox" id="pf-stock" checked><span class="sw"></span>En stock</label>
         <label class="toggle"><input type="checkbox" id="pf-new"><span class="sw"></span>Badge « Nouveau »</label>
       </div>
-      <div class="full"><span class="lbl">Saisons <small class="muted">(le site met en avant les parfums de la saison en cours)</small></span>
+      <div class="full"><span class="lbl">Saisons <small class="muted">(mis en avant sur le site pendant la saison)</small></span>
         <div class="seasons" id="pf-seasons"><label><input type="checkbox" value="hiver">❄ Hiver</label><label><input type="checkbox" value="printemps">✿ Printemps</label><label><input type="checkbox" value="ete">☀ Été</label><label><input type="checkbox" value="automne">❦ Automne</label></div></div>
       <div class="full preview">
         <div class="pv" id="pf-pv"></div>
         <div style="display:grid;gap:8px">
-          <small>Sans photo, le site affiche un flacon dessiné à la couleur de la famille.</small>
+          <small>Sans photo, un flacon illustré à la couleur de la famille est affiché.</small>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <label class="btn ghost sm" style="display:inline-flex">Ajouter une photo<input type="file" id="pf-photo" accept="image/*" hidden></label>
             <button type="button" class="btn ghost sm" id="pf-nophoto" hidden>Retirer la photo</button>
@@ -623,13 +664,13 @@
   const el = id => document.getElementById(id);
   const STATUTS = { nouvelle: 'Nouvelle', contactee: 'Contactée', confirmee: 'Confirmée', remise: 'Remise', annulee: 'Annulée' };
   const FLOW = ['nouvelle', 'contactee', 'confirmee', 'remise'];
-  const NEXT = { nouvelle: ["J'ai contacté le client", 'contactee'], contactee: ['Commande confirmée', 'confirmee'], confirmee: ['Commande remise ✓', 'remise'] };
+  const NEXT = { nouvelle: ['Marquer comme contactée', 'contactee'], contactee: ['Marquer comme confirmée', 'confirmee'], confirmee: ['Marquer comme remise', 'remise'] };
   const PAGES = {
-    home: ['Accueil', "Ce qu'il faut faire, et comment vont les ventes."],
-    orders: ['Commandes', 'Touche une commande pour voir les détails.'],
-    stock: ['Parfums', 'Touche un parfum pour changer son prix, son gain ou sa photo.'],
+    home: ['Accueil', 'Tâches en attente et résumé des ventes.'],
+    orders: ['Commandes', 'Commandes reçues sur le site.'],
+    stock: ['Parfums', 'Catalogue, prix et disponibilité.'],
     money: ['Argent', 'Ventes, achats et dépenses.'],
-    settings: ['Réglages', 'Ta boutique, livraison, codes promo et langues.']
+    settings: ['Réglages', 'Coordonnées, site, livraison, réductions et stock.']
   };
   const AVC = ['#1a73e8', '#188038', '#e37400', '#a142f4', '#d93025', '#12807a'];
   let orders = [], perfumes = [], settings = { ...DM_SETTINGS_DEFAULT }, oFilter = 'open', pFilter = 'tout', firstOrders = true, seen = new Set(), flashIds = [], editing = null, photo = null, tab = 'home';
@@ -723,29 +764,29 @@
     const CHC = { Site: 'var(--wine)', Instagram: '#b0577a', 'En personne': 'var(--gold)', Autre: 'var(--muted)' };
     // Valeur du stock
     const vCost = rows.filter(r => r.left > 0 && r.unit).reduce((s, r) => s + r.left / per() * r.unit, 0), vSell = rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()) * r.p.price, 0);
-    const h = new Date().getHours(), hello = h < 12 ? 'Bon matin' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+    const h = new Date().getHours(), hello = 'Accueil';
     el('pg-title').textContent = hello;
     const todos = [[nNew, 'orders:nouvelle', `Commande${s(nNew)} à contacter`, 't1'], [nConf, 'orders:open', `Commande${s(nConf)} en cours`, 't2'], [low.length, 'stock:low', `Parfum${s(low.length)} à racheter`, 't3']].filter(x => x[0]);
     box.innerHTML = `
       <div class="dash">
         <div class="card todo2"><h3>À faire</h3>
-          ${todos.length ? `<ul class="tlist">${todos.map(([n, go, l, c]) => `<li><button data-go="${go}"><b class="${c}">${n}</b><span>${l}</span><i aria-hidden="true">›</i></button></li>`).join('')}</ul>` : '<p class="alldone">✓ Tout est à jour.</p>'}
+          ${todos.length ? `<ul class="tlist">${todos.map(([n, go, l, c]) => `<li><button data-go="${go}"><b class="${c}">${n}</b><span>${l}</span><i aria-hidden="true">›</i></button></li>`).join('')}</ul>` : '<p class="alldone">Aucune tâche en attente.</p>'}
           <div class="quick"><button class="btn wine" data-new="vente">+ Noter une vente</button><button class="btn ghost sm" data-new="achat">+ Achat</button><button class="btn ghost sm" data-new="depense">+ Dépense</button></div>
         </div>
-        <div class="sec-title"><h2>Tes ventes</h2>${periodChips(homeP, ['jour', 'semaine', 'mois'])}</div>
+        <div class="sec-title"><h2>Ventes</h2>${periodChips(homeP, ['jour', 'semaine', 'mois'])}</div>
         <div class="kpis two">
           <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(cur.entre))}</b><div>${delta(cur.entre, old && old.entre, homeP)}</div></div>
-          <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain ${tip("Ce que vous gagnez vraiment : le gain de chaque parfum × décants vendus, moins les rabais.")}</small><b>${dmMoney(Math.round(cur.gain))}</b><div>${delta(cur.gain, old && old.gain, homeP)}</div></div>
+          <div class="kpi pos" style="--c:var(--ok)"><small>Bénéfice ${tip("Bénéfice par décant × décants vendus, rabais déduits.")}</small><b>${dmMoney(Math.round(cur.gain))}</b><div>${delta(cur.gain, old && old.gain, homeP)}</div></div>
         </div>
         <div class="card"><h3>Meilleurs vendeurs</h3>${topL.length ? `<ol class="bars">${topL.slice(0, 3).map(t => `<li><div><b>${dmEsc(t.name)}</b><small>${dmEsc(t.brand)}</small></div><span class="tb"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></span><em>${t.qty}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-        <details class="more"><summary>Voir plus de chiffres</summary>
+        <details class="more"><summary>Voir plus de statistiques</summary>
         <div class="grid2">
           <div class="card"><h3>${{ jour: 'Les 7 derniers jours', semaine: 'Par semaine', mois: 'Par mois' }[homeP]}</h3>${trendChart(homeP)}</div>
-          <div class="card"><h3>Ce qui s'est vendu</h3><div class="value"><div><small>Décants vendus</small><b>${cur.nDec}</b></div><div><small>Panier moyen</small><b>${dmMoney(Math.round(cur.panier))}</b></div></div>
+          <div class="card"><h3>Volume des ventes</h3><div class="value"><div><small>Décants vendus</small><b>${cur.nDec}</b></div><div><small>Panier moyen</small><b>${dmMoney(Math.round(cur.panier))}</b></div></div>
             <p class="muted" style="margin-top:10px">${cur.S.length} vente${s(cur.S.length)}${cur.rabais ? ` · ${dmMoney(Math.round(cur.rabais))} de rabais` : ''}</p></div>
-          <div class="card"><h3>Meilleurs clients</h3>${clL.length ? `<ul class="clients">${clL.map(c => `<li><span class="av" style="--c:${colorOf(c.name)}">${dmEsc(initials(c.name))}</span><div><b>${dmEsc(c.name)}</b><small>${c.n} achat${s(c.n)} · dernier ${ago(c.last)}</small></div><em>${dmMoney(Math.round(c.tot))}</em></li>`).join('')}</ul>` : '<p class="muted">Écris le nom du client quand tu notes une vente pour le voir ici.</p>'}</div>
-          <div class="card"><h3>D'où viennent les ventes</h3>${chL.length ? `<ul class="bars">${chL.map(([k, v]) => `<li><div><b>${dmEsc(k)}</b><small>${dmMoney(Math.round(v))}</small></div><span class="tb"><i style="width:${Math.round(v / chT * 100)}%;--c:${CHC[k] || 'var(--muted)'}"></i></span><em>${Math.round(v / chT * 100)} %</em></li>`).join('')}</ul>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-          <div class="card wide"><h3>Ce qui reste en stock</h3><div class="value"><div><small>Valeur payée</small><b>${dmMoney(Math.round(vCost))}</b></div><div><small>Si tout est vendu</small><b style="color:var(--ok)">${dmMoney(Math.round(vSell))}</b></div></div>
+          <div class="card"><h3>Meilleurs clients</h3>${clL.length ? `<ul class="clients">${clL.map(c => `<li><span class="av" style="--c:${colorOf(c.name)}">${dmEsc(initials(c.name))}</span><div><b>${dmEsc(c.name)}</b><small>${c.n} achat${s(c.n)} · dernier ${ago(c.last)}</small></div><em>${dmMoney(Math.round(c.tot))}</em></li>`).join('')}</ul>` : '<p class="muted">Les clients apparaissent ici lorsque leur nom est indiqué sur une vente.</p>'}</div>
+          <div class="card"><h3>Canaux de vente</h3>${chL.length ? `<ul class="bars">${chL.map(([k, v]) => `<li><div><b>${dmEsc(k)}</b><small>${dmMoney(Math.round(v))}</small></div><span class="tb"><i style="width:${Math.round(v / chT * 100)}%;--c:${CHC[k] || 'var(--muted)'}"></i></span><em>${Math.round(v / chT * 100)} %</em></li>`).join('')}</ul>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+          <div class="card wide"><h3>Valeur du stock</h3><div class="value"><div><small>Valeur payée</small><b>${dmMoney(Math.round(vCost))}</b></div><div><small>Valeur à la vente</small><b style="color:var(--ok)">${dmMoney(Math.round(vSell))}</b></div></div>
             <p class="muted" style="margin-top:10px">≈ ${rows.filter(r => r.left > 0).reduce((s, r) => s + Math.floor(r.left / per()), 0)} décants encore possibles avec les bouteilles entamées.</p></div>
         </div></details>
       </div>`;
@@ -758,7 +799,7 @@
     B.forEach(x => { x.in = 0; x.g = 0; });
     sales.forEach(s => { const x = B.find(b => s.date >= b.a && s.date < b.b); if (x) { x.in += s.total; x.g += saleGain(s); } });
     const max = Math.max(20, ...B.map(x => x.in)), h = v => Math.max(v > 0 ? 2 : 0, Math.round(v / max * 100));
-    return `<div class="legend"><span><i class="in"></i>Ventes</span><span><i class="out"></i>Ton gain</span></div>
+    return `<div class="legend"><span><i class="in"></i>Ventes</span><span><i class="out"></i>Bénéfice</span></div>
       <div class="mchart" role="img" aria-label="Ventes et gain">${B.map(x => `<div class="mc">
         <div class="mc-bars"><div class="mb in" style="height:${h(x.in)}%" title="${x.l} : ${dmMoney(Math.round(x.in))} de ventes"><span>${x.in ? Math.round(x.in) : ''}</span></div><div class="mb out" style="height:${h(x.g)}%" title="${x.l} : ${dmMoney(Math.round(x.g))} de gain"></div></div>
         <b>${x.l}</b></div>`).join('')}</div>`;
@@ -777,7 +818,7 @@
     const F = [['open', 'À traiter', isOpen], ['nouvelle', 'Nouvelles', o => o.status === 'nouvelle'], ['remise', 'Remises', o => o.status === 'remise'], ['all', 'Toutes', () => true]];
     el('o-filters').innerHTML = F.map(([k, l, f]) => `<button class="chip" data-f="${k}" aria-pressed="${oFilter === k}">${l}<span class="c">${orders.filter(f).length}</span></button>`).join('');
     const list = orders.filter((F.find(x => x[0] === oFilter) || F[0])[2]);
-    el('orders').innerHTML = list.length ? list.map(orderHTML).join('') : `<div class="empty">${oFilter === 'open' ? '🎉 Rien à traiter pour le moment. Les nouvelles commandes arrivent ici en direct, avec un son.' : 'Aucune commande ici.'}</div>`;
+    el('orders').innerHTML = list.length ? list.map(orderHTML).join('') : `<div class="empty">${oFilter === 'open' ? "Aucune commande à traiter. Les nouvelles commandes s'affichent ici en temps réel." : 'Aucune commande ici.'}</div>`;
   }
   const openO = new Set();
   function orderHTML(o){
@@ -797,10 +838,10 @@
       <div class="o-body">
         <div class="o-items">${o.items.map(i => `<div><span>${i.qty} × ${dmEsc(i.brand)} ${dmEsc(i.name)}</span><span>${dmMoney(i.price * i.qty)}</span></div>`).join('')}
           ${o.deliveryFee ? `<div><span>Livraison</span><span>${dmMoney(o.deliveryFee)}</span></div>` : ''}${o.discount ? `<div style="color:var(--ok)"><span>Rabais${o.promo ? ` (code ${dmEsc(o.promo)})` : ''}</span><span>−${dmMoney(o.discount)}</span></div>` : ''}<div class="t"><span>Total à encaisser</span><span>${dmMoney(o.total)}</span></div>
-          ${o.status === 'annulee' ? '' : `<label class="o-disc">Rabais pour ce client<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>`}</div>
+          ${o.status === 'annulee' ? '' : `<label class="o-disc">Rabais sur la commande<span class="price-in"><input type="number" min="0" step="0.5" value="${o.discount || ''}" placeholder="0" data-disc="${o.id}" aria-label="Rabais sur la commande ${dmEsc(o.ref)}"></span></label>`}</div>
         <div class="o-info">
-          <span>${ic('phone')}<span><a href="tel:+1${tel}"><b>${dmEsc(o.phone)}</b></a> · préfère <b>${how}</b></span></span>
-          ${o.lang && o.lang !== 'fr' ? `<span class="o-lang">${ic('globe')}<span>A commandé en <b>${{ en: 'anglais', ar: 'arabe' }[o.lang] || o.lang}</b> : réponds-lui dans sa langue</span></span>` : ''}
+          <span>${ic('phone')}<span><a href="tel:+1${tel}"><b>${dmEsc(o.phone)}</b></a> · contact : <b>${how}</b></span></span>
+          ${o.lang && o.lang !== 'fr' ? `<span class="o-lang">${ic('globe')}<span>Langue du client : <b>${{ en: 'anglais', ar: 'arabe' }[o.lang] || o.lang}</b> </span></span>` : ''}
           ${o.insta ? `<span>${ic('ig')}${dmEsc(o.insta)}</span>` : ''}
           <span>${o.mode === 'livraison' ? `${ic('pin')}<span>Livraison : <b>${dmEsc(o.address)}</b></span>` : `${ic('bag')}<span>Ramassage</span>`}</span>
           ${o.note ? `<div class="o-note">💬 ${dmEsc(o.note)}</div>` : ''}
@@ -808,8 +849,8 @@
         </div>
       </div>
       <div class="o-act"><small class="muted">#${dmEsc(o.ref)}</small><span style="flex:1"></span>
-        ${o.status === 'annulee' || o.status === 'remise' ? `<button class="btn ghost sm" data-set="${o.id}:${o.status === 'remise' ? 'confirmee' : 'nouvelle'}">↺ ${o.status === 'remise' ? 'Pas encore remise' : 'Réactiver'}</button>`
-        : `${idx > 0 ? `<button class="btn ghost sm" data-set="${o.id}:${FLOW[idx - 1]}">← Étape d'avant</button>` : ''}<button class="btn danger sm" data-cancel="${o.id}">Annuler la commande</button>`}</div>
+        ${o.status === 'annulee' || o.status === 'remise' ? `<button class="btn ghost sm" data-set="${o.id}:${o.status === 'remise' ? 'confirmee' : 'nouvelle'}">↺ ${o.status === 'remise' ? 'Annuler la remise' : 'Réactiver'}</button>`
+        : `${idx > 0 ? `<button class="btn ghost sm" data-set="${o.id}:${FLOW[idx - 1]}">← Étape précédente</button>` : ''}<button class="btn danger sm" data-cancel="${o.id}">Annuler la commande</button>`}</div>
     </details>`;
   }
   el('orders').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details.order'); if (d) d.open ? openO.add(d.dataset.oid) : openO.delete(d.dataset.oid); }, true);
@@ -873,7 +914,7 @@
       const p = perfumes.find(x => x.id === gn.dataset.gain), v = gn.value === '' ? 0 : Math.round(Number(gn.value) * 2) / 2;
       if (!p || v < 0 || v >= p.price) { gn.value = Number(p && p.gain) > 0 ? p.gain : ''; toast('Le gain doit être plus petit que le prix.'); return; }
       if (v === Number(p.gain || 0)) return;
-      await DB.savePerfume({ ...p, gain: v }); toast(v ? `${p.name} : tu gagnes ${dmMoney(v)} par décant` : `${p.name} : gain calculé automatiquement`); log('prix', `Gain sur ${p.brand} ${p.name} : ${dmMoney(v)} par décant`);
+      await DB.savePerfume({ ...p, gain: v }); toast(v ? `${p.name} : bénéfice de ${dmMoney(v)} par décant` : `${p.name} : bénéfice calculé automatiquement`); log('prix', `Gain sur ${p.brand} ${p.name} : ${dmMoney(v)} par décant`);
     }
     if (st) { const p = perfumes.find(x => x.id === st.dataset.stock); await DB.savePerfume({ ...p, stock: st.checked }); toast(`${p.name} : ${st.checked ? 'en vente' : 'rupture de stock'}`); log('prix', `${p.brand} ${p.name} : ${st.checked ? 'remis en stock' : 'mis en rupture'}`); }
   });
@@ -885,7 +926,7 @@
   function draft(){ return { brand: el('pf-brand').value.trim() || 'Marque', name: el('pf-name').value.trim(), famille: el('pf-fam').value, photo }; }
   function drawPreview(){ el('pf-pv').innerHTML = dmVisual(draft(), 'pv'); el('pf-nophoto').hidden = !photo; }
   ['pf-brand', 'pf-fam'].forEach(id => el(id).addEventListener('input', drawPreview));
-  el('pf-photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { photo = await dmResizePhoto(f); drawPreview(); } catch (err) { toast('Photo illisible, essaie un autre fichier.'); } e.target.value = ''; };
+  el('pf-photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { photo = await dmResizePhoto(f); drawPreview(); } catch (err) { toast('Photo illisible. Essayez un autre fichier.'); } e.target.value = ''; };
   el('pf-nophoto').onclick = () => { photo = null; drawPreview(); };
   function openModal(p){
     editing = p; photo = p ? p.photo || null : null;
@@ -908,7 +949,7 @@
     el('pf-save').disabled = true;
     try { await DB.savePerfume(p); toast(editing ? 'Parfum modifié' : `${name} ajouté au site`);
       log('parfum', editing ? `${brand} ${name} modifié${editing.price !== price ? ` (prix ${dmMoney(editing.price)} → ${dmMoney(price)})` : ''}` : `${brand} ${name} ajouté au catalogue à ${dmMoney(price)}`); closeModal(); }
-    catch (err) { el('pf-err').textContent = "Pas enregistré : vérifie la connexion (ou une photo trop lourde)."; }
+    catch (err) { el('pf-err').textContent = "Enregistrement impossible. Vérifiez la connexion ou la taille de la photo."; }
     el('pf-save').disabled = false;
   };
   el('pf-del').onclick = async () => {
@@ -930,14 +971,14 @@
     return `<div class="list-top">${periodChips(moneyP, ['semaine', 'mois', 'tout'])}</div>
       <div class="kpis">
         <div class="kpi" style="--c:var(--wine)"><small>Ventes</small><b>${dmMoney(Math.round(c.entre))}</b><span>${c.S.length} vente${c.S.length > 1 ? 's' : ''} · ${dmMoney(Math.round(c.rabais))} de rabais</span></div>
-        <div class="kpi pos" style="--c:var(--ok)"><small>Ton gain</small><b>${dmMoney(Math.round(c.gain))}</b><span>rabais déjà enlevés</span></div>
-        <div class="kpi ${reste >= 0 ? 'pos' : 'neg'}" style="--c:var(--gold)"><small>Il te reste ${tip("Ton gain moins les autres dépenses (flacons vides, étiquettes, pub, livraison). C'est le vrai profit de la période.")}</small><b>${reste < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(reste)))}</b><span>gain − ${dmMoney(Math.round(c.autres))} d'autres dépenses</span></div>
+        <div class="kpi pos" style="--c:var(--ok)"><small>Bénéfice</small><b>${dmMoney(Math.round(c.gain))}</b><span>rabais déduits</span></div>
+        <div class="kpi ${reste >= 0 ? 'pos' : 'neg'}" style="--c:var(--gold)"><small>Bénéfice net ${tip("Bénéfice moins les autres dépenses de la période (flacons, étiquettes, publicité, livraison).")}</small><b>${reste < 0 ? '−' : ''}${dmMoney(Math.abs(Math.round(reste)))}</b><span>gain − ${dmMoney(Math.round(c.autres))} d'autres dépenses</span></div>
       </div>
-      <div class="card"><h3>Ce qui a rapporté <small>${PER_L[moneyP].toLowerCase()}</small></h3>
-        ${sold.length ? `<ol class="bars">${sold.slice(0, 5).map(r => `<li><div><b>${dmEsc(r.p.name)}</b><small>${r.n} vendu${r.n > 1 ? 's' : ''} · ${r.g != null ? dmMoney(r.g) + ' / décant' : 'gain à inscrire'}</small></div><span class="tb"><i style="width:${Math.round(r.tot / maxT * 100)}%;--c:var(--ok)"></i></span><em>${dmMoney(Math.round(r.tot))}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
-      <details class="more"><summary>Voir le gain de tous les parfums</summary><div class="card">
-        <div class="tbl-wrap"><table class="tbl stack cmp"><thead><tr><th>Parfum</th><th>Prix</th><th>Ton gain / décant</th><th>Vendus</th><th>Gain total</th></tr></thead><tbody>
-        ${rows.map(r => `<tr><td class="m"><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td class="x" data-l="Prix">${dmMoney(r.p.price)}</td><td class="x" data-l="Gain par décant">${r.g != null ? `<span class="pill ok">${dmMoney(r.g)}</span>${Number(r.p.gain) > 0 ? '' : ' <small style="display:inline">calculé</small>'}` : '<span class="pill warn">à inscrire</span>'}</td><td class="x" data-l="Vendus">${r.n}</td><td class="t"><b>${dmMoney(Math.round(r.tot))}</b></td></tr>`).join('')}
+      <div class="card"><h3>Parfums les plus rentables <small>${PER_L[moneyP].toLowerCase()}</small></h3>
+        ${sold.length ? `<ol class="bars">${sold.slice(0, 5).map(r => `<li><div><b>${dmEsc(r.p.name)}</b><small>${r.n} vendu${r.n > 1 ? 's' : ''} · ${r.g != null ? dmMoney(r.g) + ' / décant' : 'bénéfice non renseigné'}</small></div><span class="tb"><i style="width:${Math.round(r.tot / maxT * 100)}%;--c:var(--ok)"></i></span><em>${dmMoney(Math.round(r.tot))}</em></li>`).join('')}</ol>` : '<p class="muted">Aucune vente sur cette période.</p>'}</div>
+      <details class="more"><summary>Voir le bénéfice de tous les parfums</summary><div class="card">
+        <div class="tbl-wrap"><table class="tbl stack cmp"><thead><tr><th>Parfum</th><th>Prix</th><th>Bénéfice / décant</th><th>Vendus</th><th>Bénéfice total</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td class="m"><b>${dmEsc(r.p.name)}</b><small>${dmEsc(r.p.brand)}</small></td><td class="x" data-l="Prix">${dmMoney(r.p.price)}</td><td class="x" data-l="Bénéfice par décant">${r.g != null ? `<span class="pill ok">${dmMoney(r.g)}</span>${Number(r.p.gain) > 0 ? '' : ' <small style="display:inline">calculé</small>'}` : '<span class="pill warn">à inscrire</span>'}</td><td class="x" data-l="Vendus">${r.n}</td><td class="t"><b>${dmMoney(Math.round(r.tot))}</b></td></tr>`).join('')}
         </tbody></table></div></div></details>`;
   }
   const itemsTxt = items => items.map(i => `${i.qty} × ${dmEsc(i.name)}`).join(', ');
@@ -945,8 +986,8 @@
   const sumLine = (items) => `<div class="sumline">${items.map(([k, v, c]) => `<span><small>${k}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b></span>`).join('')}</div>`;
   function ventesHTML(){
     const r = range(listP), l = allSales().filter(x => inR(x.date, r));
-    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Les commandes du site marquées « Remise » s'ajoutent toutes seules. Note ici les ventes faites par DM ou en personne, avec le rabais donné au client.")}${xlBtn('ventes')}</div>
-      ${sumLine([['Ventes', l.length], ['Payé', dmMoney(Math.round(l.reduce((s, x) => s + x.total, 0)))], ['Rabais', dmMoney(Math.round(l.reduce((s, x) => s + (x.discount || 0), 0)))], ['Ton gain', dmMoney(Math.round(l.reduce((s, x) => s + saleGain(x), 0))), 'var(--ok)']])}
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Les commandes du site marquées « Remise » sont ajoutées automatiquement. Les ventes faites par message ou en personne s'ajoutent avec « Noter une vente ».")}${xlBtn('ventes')}</div>
+      ${sumLine([['Ventes', l.length], ['Payé', dmMoney(Math.round(l.reduce((s, x) => s + x.total, 0)))], ['Rabais', dmMoney(Math.round(l.reduce((s, x) => s + (x.discount || 0), 0)))], ['Bénéfice', dmMoney(Math.round(l.reduce((s, x) => s + saleGain(x), 0))), 'var(--ok)']])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Client</th><th>Décants</th><th>Rabais</th><th>Gain</th><th>Payé</th><th></th></tr></thead><tbody>
       ${l.map(s => `<tr><td class="d">${dayStr(s.date)}</td><td class="m">${chPill(s.channel)}${s.client ? `<small>${dmEsc(s.client)}</small>` : ''}</td><td class="x">${itemsTxt(s.items)}</td><td class="x" data-l="Rabais">${s.discount ? `<span class="pill warn">−${dmMoney(s.discount)}</span>` : ''}</td><td class="x" data-l="Gain"><b style="color:var(--ok)">${dmMoney(Math.round(saleGain(s) * 100) / 100)}</b></td><td class="t"><b>${dmMoney(s.total)}</b></td>
         <td class="a">${s.site ? '' : `<button class="btn danger sm" data-del="ventes:${s.id}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune vente sur cette période.</div>'}`;
@@ -962,18 +1003,18 @@
   }
   function exportList(kind){
     const r = range(listP), f = `decantmtl-${kind}-${{ jour: 'aujourdhui', semaine: 'semaine', mois: 'mois', tout: 'tout' }[listP] || 'tout'}-${csvDate(Date.now())}.csv`;
-    if (kind === 'ventes') downloadCSV(f, ['Date', 'Canal', 'Client', 'Décants', 'Nombre', 'Rabais ($)', 'Payé ($)', 'Ton gain ($)'],
+    if (kind === 'ventes') downloadCSV(f, ['Date', 'Canal', 'Client', 'Décants', 'Nombre', 'Rabais ($)', 'Payé ($)', 'Bénéfice ($)'],
       allSales().filter(x => inR(x.date, r)).map(s => [csvDate(s.date), s.channel, s.client || '', s.items.map(i => `${i.qty} x ${i.brand} ${i.name}`).join(', '), s.items.reduce((a, i) => a + i.qty, 0), csvNum(s.discount), csvNum(s.total), csvNum(saleGain(s))]));
     if (kind === 'achats') downloadCSV(f, ['Date', 'Marque', 'Parfum', 'Format (ml)', 'Prix payé ($)', 'Fournisseur'],
       achats.filter(x => inR(x.date, r)).map(a => [csvDate(a.date), a.brand, a.name, a.ml, csvNum(a.cost), a.supplier || '']));
     if (kind === 'depenses') downloadCSV(f, ['Date', 'Catégorie', 'Détail', 'Montant ($)'],
       depenses.filter(x => inR(x.date, r)).map(d => [csvDate(d.date), d.category, d.note || '', csvNum(d.amount)]));
-    toast('Fichier téléchargé : il s\'ouvre dans Excel ou Numbers');
+    toast('Fichier téléchargé (compatible Excel et Numbers)');
   }
   const xlBtn = k => `<button class="btn ghost sm xl-btn" data-xl="${k}">${ic('down')}Télécharger (Excel)</button>`;
   function achatsHTML(){
     const r = range(listP), l = achats.filter(x => inR(x.date, r)).sort((a, b) => b.date - a.date);
-    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Note chaque grande bouteille achetée : le niveau de stock et le coût d'un décant se calculent tout seuls.")}${xlBtn('achats')}</div>
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Chaque bouteille achetée met à jour le niveau de stock et le coût d'un décant.")}${xlBtn('achats')}</div>
       ${sumLine([['Bouteilles', l.length], ['Payé', dmMoney(Math.round(l.reduce((s, x) => s + Number(x.cost), 0)))], ['Achetés', l.reduce((s, x) => s + Number(x.ml), 0) + ' ml']])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Parfum</th><th>Format</th><th>Prix payé</th><th>Coût d'un décant</th><th></th></tr></thead><tbody>
       ${l.map(a => `<tr><td class="d">${dayStr(a.date)}</td><td class="m"><b>${dmEsc(a.name)}</b><small>${dmEsc(a.brand)}${a.supplier ? ' · ' + dmEsc(a.supplier) : ''}</small></td><td class="x" data-l="Format">${a.ml} ml</td><td class="t"><b>${dmMoney(a.cost)}</b></td>
@@ -981,7 +1022,7 @@
   }
   function depensesHTML(){
     const r = range(listP), l = depenses.filter(x => inR(x.date, r)).sort((a, b) => b.date - a.date), tot = l.reduce((s, d) => s + Number(d.amount), 0);
-    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Tout ce qui n'est pas un parfum : flacons vides, étiquettes, livraison, publicité…")}${xlBtn('depenses')}</div>
+    return `<div class="list-top">${periodChips(listP, ['semaine', 'mois', 'tout'], 'lp')}${tip("Frais hors parfums : flacons, étiquettes, livraison, publicité…")}${xlBtn('depenses')}</div>
       ${sumLine([['Dépenses', l.length], ['Total', dmMoney(Math.round(tot))]])}
       ${l.length ? `<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Date</th><th>Catégorie</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>
       ${l.map(d => `<tr><td class="d">${dayStr(d.date)}</td><td class="x"><span class="pill">${dmEsc(d.category)}</span></td><td class="m">${dmEsc(d.note) || '<span class="muted">—</span>'}</td><td class="t"><b>${dmMoney(d.amount)}</b></td><td class="a"><button class="btn danger sm" data-del="depenses:${d.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aucune dépense sur cette période.</div>'}`;
@@ -1033,17 +1074,17 @@
     el('gm-err').textContent = '';
     if (kind === 'vente') {
       el('gm-title').textContent = 'Noter une vente';
-      body.innerHTML = `<p class="muted" style="margin:-6px 0 12px">Pour une vente faite par DM ou en personne (les commandes du site se comptent toutes seules).</p><div class="form">
+      body.innerHTML = `<p class="muted" style="margin:-6px 0 12px">Vente faite par message ou en personne. Les commandes du site sont comptées automatiquement.</p><div class="form">
         <label>Date<input type="date" id="v-date" value="${today}"></label>
         <label>Canal<select id="v-ch"><option>Instagram</option><option>En personne</option><option>Autre</option></select></label>
-        <label class="full">Client <small>(facultatif, pour voir tes meilleurs clients)</small><input id="v-client" maxlength="60"></label>
+        <label class="full">Client <small>(facultatif)</small><input id="v-client" maxlength="60"></label>
         <div class="full"><div class="sl head"><span>Parfum</span><span>Qté</span><span>Prix ($)</span><span></span></div><div id="v-lines">${saleLine()}</div>
           <button type="button" class="btn ghost sm" id="v-addline" style="margin-top:8px">+ Un autre parfum</button></div>
-        <label>Rabais donné au client ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
+        <label>Rabais accordé ($)<input type="number" id="v-disc" min="0" step="0.5" value="0"></label>
         <div class="vt"><small>Total payé</small><b id="v-total">0 $</b><small id="v-gain" style="color:var(--ok);font-weight:800"></small></div>
         <label class="full">Note<input id="v-note" maxlength="120"></label></div>`;
       const calc = () => { let t = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => t += (Number(l.querySelector('.sl-q').value) || 0) * (Number(l.querySelector('.sl-u').value) || 0)); let g = 0; body.querySelectorAll('.sl:not(.head)').forEach(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value), u = gainOf(p); if (u != null) g += (Number(l.querySelector('.sl-q').value) || 0) * (u - (p.price - (Number(l.querySelector('.sl-u').value) || 0))); });
-        const dsc = Number(el('v-disc').value) || 0; t -= dsc; el('v-total').textContent = dmMoney(Math.max(0, t)); el('v-gain').textContent = `Ton gain : ${dmMoney(Math.round((g - dsc) * 100) / 100)}`; };
+        const dsc = Number(el('v-disc').value) || 0; t -= dsc; el('v-total').textContent = dmMoney(Math.max(0, t)); el('v-gain').textContent = `Bénéfice : ${dmMoney(Math.round((g - dsc) * 100) / 100)}`; };
       body.oninput = e => { if (e.target.classList.contains('sl-p')) { const p = perfumes.find(x => x.id === e.target.value); e.target.parentNode.querySelector('.sl-u').value = p.price; } calc(); };
       body.onchange = body.oninput;
       body.onclick = e => { if (e.target.id === 'v-addline') { el('v-lines').insertAdjacentHTML('beforeend', saleLine()); calc(); } if (e.target.closest('.sl-x') && body.querySelectorAll('.sl:not(.head)').length > 1) { e.target.closest('.sl').remove(); calc(); } };
@@ -1058,7 +1099,7 @@
         <label>Date<input type="date" id="a-date" value="${today}"></label>
         <label>Où <small>(facultatif)</small><input id="a-sup" maxlength="40" placeholder="Sephora, Costco…"></label>
         <p class="full help" id="a-hint" style="margin:0" hidden></p></div>
-        <p class="muted" style="font-size:.8rem;margin-top:10px">Le parfum n'est pas dans la liste ? Ajoute-le d'abord dans Parfums (tu peux le laisser en rupture).</p>`;
+        <p class="muted" style="font-size:.8rem;margin-top:10px">Parfum absent de la liste : l'ajouter d'abord dans Parfums (il peut rester en rupture).</p>`;
       const hint = () => { const ml = Number(el('a-ml').value), c = Number(el('a-cost').value), h = el('a-hint');
         h.hidden = !(ml && c); h.textContent = ml && c ? `≈ ${Math.floor(ml / per())} décants · ${dmMoney(Math.round(c / ml * per() * 100) / 100)} de coût par décant` : ''; };
       body.oninput = hint; body.onchange = null; body.onclick = null;
@@ -1082,7 +1123,7 @@
       if (kind === 'vente') {
         const items = [...g.querySelectorAll('.sl:not(.head)')].map(l => { const p = perfumes.find(x => x.id === l.querySelector('.sl-p').value); return { perfumeId: p.id, brand: p.brand, name: p.name, qty: Math.max(1, Number(l.querySelector('.sl-q').value) || 1), price: Number(l.querySelector('.sl-u').value) || 0 }; });
         const sub = items.reduce((s, i) => s + i.qty * i.price, 0), discount = Math.max(0, Number(v('v-disc')) || 0);
-        if (!items.length || !sub) { err.textContent = 'Ajoute au moins un parfum avec un prix.'; return; }
+        if (!items.length || !sub) { err.textContent = 'Ajoutez au moins un parfum avec un prix.'; return; }
         await DB.addDoc('ventes', { date: fromInput(v('v-date')), channel: v('v-ch'), client: v('v-client').trim(), items, discount, total: Math.max(0, sub - discount), note: v('v-note').trim() });
         toast(`Vente ajoutée : ${dmMoney(Math.max(0, sub - discount))}`);
       }
@@ -1098,7 +1139,7 @@
         toast(`Dépense ajoutée : ${dmMoney(amount)}`);
       }
       g.hidden = true;
-    } catch (ex) { console.error(ex); err.textContent = 'Pas enregistré : vérifie la connexion.'; }
+    } catch (ex) { console.error(ex); err.textContent = 'Enregistrement impossible. Vérifiez la connexion.'; }
   };
 
   /* ---------- Connexion ---------- */
@@ -1162,8 +1203,9 @@
     const r = b.getBoundingClientRect(); b.classList.toggle('r', r.left > innerWidth - 140); b.classList.toggle('on');
   });
   /* ---------- Réglages ---------- */
-  function fillSettings(){
-    if (document.activeElement && document.activeElement.closest('#settings')) return;
+  const dirty = on => { el('savebar').hidden = !on; };
+  function fillSettings(force){
+    if (!force && (!el('savebar').hidden || (document.activeElement && document.activeElement.closest('#settings')))) return;
     el('st-fee').value = settings.deliveryFee; el('st-free').value = settings.freeFrom; el('st-zone').value = settings.zone; el('st-pick').value = settings.pickup; el('st-delay').value = settings.delay; el('st-ml').value = settings.mlPerDecant || 10.5; el('st-low').value = settings.lowStock ?? 30;
     const on = Array.isArray(settings.langs) ? settings.langs : ['fr', 'en', 'ar'];
     el('st-langs').querySelectorAll('input').forEach(c => c.checked = on.includes(c.value));
@@ -1172,23 +1214,26 @@
     promoRows = (settings.promos || []).map(x => ({ ...x })); renderPromos();
   }
   let promoRows = [];
+  el('settings').addEventListener('input', () => dirty(true));
+  el('settings').addEventListener('change', () => dirty(true));
+  el('st-discard').onclick = () => { dirty(false); fillSettings(true); };
   function renderPromos(){
     el('st-promos').innerHTML = promoRows.length ? promoRows.map((x, i) => `<div class="promo" data-pi="${i}">
       <input data-k="code" value="${dmEsc(x.code)}" maxlength="20" placeholder="CODE" aria-label="Code">
       <input data-k="value" type="number" min="1" step="1" value="${x.value || ''}" placeholder="10" aria-label="Valeur">
       <select data-k="type" aria-label="Type"><option value="pct"${x.type === 'pct' ? ' selected' : ''}>%</option><option value="amt"${x.type === 'amt' ? ' selected' : ''}>$</option></select>
-      <label class="toggle"><input type="checkbox" data-k="on"${x.on !== false ? ' checked' : ''}><span class="sw"></span><span class="tl">Actif</span></label>
-      <button type="button" class="btn ghost sm" data-prm="${i}" aria-label="Retirer ce code">✕</button></div>`).join('') : '<p class="muted">Aucun code pour l\'instant.</p>';
+      <label class="toggle"><input type="checkbox" data-k="on"${x.on !== false ? ' checked' : ''}><span class="sw"></span></label>
+      <button type="button" class="btn ghost sm" data-prm="${i}" aria-label="Retirer ce code">✕</button></div>`).join('') : '<p class="muted">Aucun code promo.</p>';
   }
   el('st-promos').addEventListener('input', e => { const r = e.target.closest('[data-pi]'), k = e.target.dataset.k; if (!r || !k) return; const x = promoRows[r.dataset.pi];
     x[k] = k === 'on' ? e.target.checked : k === 'value' ? Number(e.target.value) : k === 'code' ? e.target.value.toUpperCase().replace(/\s+/g, '') : e.target.value;
     if (k === 'code') e.target.value = x[k]; });
-  el('st-promos').addEventListener('click', e => { const b = e.target.closest('[data-prm]'); if (b) { promoRows.splice(Number(b.dataset.prm), 1); renderPromos(); } });
-  el('st-promo-add').onclick = () => { promoRows.push({ code: '', type: 'pct', value: 10, on: true }); renderPromos(); el('st-promos').querySelector('.promo:last-child input').focus(); };
+  el('st-promos').addEventListener('click', e => { const b = e.target.closest('[data-prm]'); if (b) { promoRows.splice(Number(b.dataset.prm), 1); renderPromos(); dirty(true); } });
+  el('st-promo-add').onclick = () => { dirty(true); promoRows.push({ code: '', type: 'pct', value: 10, on: true }); renderPromos(); el('st-promos').querySelector('.promo:last-child input').focus(); };
   el('settings').onsubmit = async e => {
     e.preventDefault();
     const langs = [...el('st-langs').querySelectorAll('input:checked')].map(c => c.value);
-    if (!langs.length) { toast('Coche au moins une langue pour le site'); return; }
+    if (!langs.length) { toast('Sélectionnez au moins une langue.'); return; }
     el('st-promos').querySelectorAll('[data-pi]').forEach(r => { const x = promoRows[r.dataset.pi]; r.querySelectorAll('[data-k]').forEach(f => { const k = f.dataset.k; x[k] = k === 'on' ? f.checked : k === 'value' ? Number(f.value) : k === 'code' ? f.value.toUpperCase().replace(/\s+/g, '') : f.value; }); });
     const promos = promoRows.filter(x => x.code && x.value > 0).map(x => ({ code: x.code.slice(0, 20), type: x.type === 'amt' ? 'amt' : 'pct', value: x.type === 'pct' ? Math.min(90, x.value) : x.value, on: x.on !== false }));
     if (new Set(promos.map(x => x.code)).size < promos.length) { toast('Deux codes promo ont le même nom'); return; }
@@ -1196,7 +1241,7 @@
       announce: el('st-ann').value.trim(), minOrder: Math.max(0, Number(el('st-min').value) || 0), promos };
     await DB.saveSettings({ ...settings, ...shop, langs, mlPerDecant: Math.min(20, Math.max(5, Number(el('st-ml').value) || 10.5)), lowStock: Math.max(0, Number(el('st-low').value) || 0), deliveryFee: Math.max(0, Number(el('st-fee').value) || 0), freeFrom: Math.max(0, Number(el('st-free').value) || 0),
       zone: el('st-zone').value.trim() || DM_SETTINGS_DEFAULT.zone, pickup: el('st-pick').value.trim() || DM_SETTINGS_DEFAULT.pickup, delay: el('st-delay').value.trim() || '24 h' });
-    toast('Réglages enregistrés : le site est à jour');
+    dirty(false); toast('Réglages enregistrés');
   };
 </script>
 </body>
